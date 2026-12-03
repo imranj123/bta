@@ -60,7 +60,7 @@ export default function Home({ nav }) {
           return (
             <FadeIn key={l.id} delay={320 + i * 70} from={20}><PressScale onPress={() => nav.push('Surah', { n: 1 })} style={{ width: 150 }}>
               <View style={st.card}>
-                <Image source={artFor(1, l)} style={StyleSheet.absoluteFill} />
+                <Image source={artFor(1, l)} resizeMode="cover" style={{ position: 'absolute', top: 0, left: 0, width: 150, height: 150 }} />
                 <LinearGradient colors={['transparent', 'rgba(11,12,16,0.85)']} style={[StyleSheet.absoluteFill, { borderRadius: 20 }]} />
                 <View style={{ flex: 1 }} />
                 <Text style={{ fontFamily: F.semi, fontSize: 11, color: ink }}>{l.label}</Text>
