@@ -3,7 +3,7 @@ import { ScrollView, View, Text, Pressable, Image, StyleSheet, ActivityIndicator
 import { LinearGradient } from 'expo-linear-gradient';
 import { C, F } from '../theme';
 import { T, Icon, IconButton, Button, PlayIcon } from '../ui';
-import { liveSurahs, surahIndex, playableLessons, lessonTrack, recitationTrack, covers } from '../catalog';
+import { liveSurahs, surahIndex, playableLessons, lessonTrack, recitationTrack, covers, artFor } from '../catalog';
 import { usePlayer } from '../player';
 import { canDownload } from '../downloads';
 import { FadeIn } from '../motion';
@@ -58,7 +58,7 @@ export default function Surah({ nav, params, user }) {
             <FadeIn key={l.id} delay={200 + i * 45} from={10}><Pressable disabled={!l.hasAudio} accessibilityRole="button"
               onPress={() => { p.playQueue(tracks, tracks.findIndex((x) => x.key === t.key)); nav.push('Player'); }}
               style={[st.row, !l.hasAudio && { opacity: 0.45 }]}>
-              <Text style={{ width: 34, fontFamily: F.semi, fontSize: 13, color: active ? C.gold : C.faint }}>{l.id}</Text>
+              <Image source={artFor(s.surah, l)} style={{ width: 48, height: 48, borderRadius: 10, borderWidth: active ? 2 : 0, borderColor: C.gold }} />
               <View style={{ flex: 1 }}>
                 <Text numberOfLines={1} style={{ fontFamily: active ? F.semi : F.medium, fontSize: 14, color: active ? C.gold : C.text }}>{l.title}</Text>
                 <Text style={[T.small, { marginTop: 2 }]}>{l.label}{l.ayahs.length ? ` · Ayah ${l.ayahs.join(', ')}` : ''}{l.hasAudio ? '' : ' · Coming soon'}</Text>
@@ -76,7 +76,7 @@ export default function Surah({ nav, params, user }) {
       <View style={{ paddingHorizontal: 20 }}>
         {s.ayahs.map((a) => (
           <Pressable key={a.n} onPress={() => p.playQueue([recitationTrack(s, a.n)], 0)} style={[st.row, { alignItems: 'flex-start', paddingVertical: 14 }]} accessibilityRole="button" accessibilityLabel={`Play ayah ${a.n}`}>
-            <Text style={{ width: 34, fontFamily: F.semi, fontSize: 13, color: C.faint, marginTop: 4 }}>{a.n}</Text>
+            <Image source={artFor(s.surah, null, a.n)} style={{ width: 48, height: 48, borderRadius: 10, marginTop: 4 }} />
             <View style={{ flex: 1 }}>
               <Text style={[T.arabic, { fontSize: 24, lineHeight: 42, textAlign: 'right' }]}>{a.arabic}</Text>
               <Text style={[T.small, { color: C.muted, marginTop: 4, lineHeight: 18 }]}>{a.translation}</Text>

@@ -3,7 +3,7 @@ import { ScrollView, View, Text, Pressable, Image, StyleSheet } from 'react-nati
 import { LinearGradient } from 'expo-linear-gradient';
 import { C, F } from '../theme';
 import { T, Icon, IconButton, PlayIcon, PauseIcon } from '../ui';
-import { liveSurahs, playableLessons, covers } from '../catalog';
+import { liveSurahs, playableLessons, covers, artFor } from '../catalog';
 import { usePlayer } from '../player';
 import { FadeIn, PressScale } from '../motion';
 
@@ -38,7 +38,7 @@ export default function Home({ nav }) {
               <Text style={[T.h2, { marginTop: 8, fontSize: 18 }]} numberOfLines={2}>{cur ? cur.title : 'Al-Fatihah · Introduction'}</Text>
               <Text style={[T.muted, { marginTop: 4 }]}>{cur ? `${cur.subtitle}${left ? ` · ${left} min left` : ''}` : 'The Opening · 7 ayahs'}</Text>
             </View>
-            <Image source={covers['001']} style={{ width: 64, height: 64, borderRadius: 14 }} />
+            <Image source={cur ? cur.cover : covers['001']} style={{ width: 64, height: 64, borderRadius: 14 }} />
           </View>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 18 }}>
             <Pressable accessibilityRole="button" accessibilityLabel={p.status.playing ? 'Pause' : 'Play'}
@@ -56,14 +56,15 @@ export default function Home({ nav }) {
       </View>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 20, gap: 12 }}>
         {fatiha.lessons.map((l, i) => {
-          const [a, b, ink] = cardTints[i % 3];
-          const ay = l.ayahs[0] ? fatiha.ayahs[l.ayahs[0] - 1] : null;
+          const ink = C.goldSoft;
           return (
             <FadeIn key={l.id} delay={320 + i * 70} from={20}><PressScale onPress={() => nav.push('Surah', { n: 1 })} style={{ width: 150 }}>
-              <LinearGradient colors={[a, b]} style={st.card}>
-                <Text style={[T.arabic, { color: ink, fontSize: 22, lineHeight: 34 }]} numberOfLines={2}>{ay ? ay.arabic : 'الفاتحة'}</Text>
-                <Text style={{ fontFamily: F.medium, fontSize: 11, color: ink }}>{l.label}{l.hasAudio ? '' : ' · soon'}</Text>
-              </LinearGradient>
+              <View style={st.card}>
+                <Image source={artFor(1, l)} style={StyleSheet.absoluteFill} />
+                <LinearGradient colors={['transparent', 'rgba(11,12,16,0.85)']} style={[StyleSheet.absoluteFill, { borderRadius: 20 }]} />
+                <View style={{ flex: 1 }} />
+                <Text style={{ fontFamily: F.semi, fontSize: 11, color: ink }}>{l.label}</Text>
+              </View>
               <Text style={[T.body, { fontFamily: F.semi, marginTop: 8 }]} numberOfLines={2}>{l.title}</Text>
             </PressScale></FadeIn>
           );
@@ -90,6 +91,6 @@ const st = StyleSheet.create({
   track: { flex: 1, height: 4, borderRadius: 2, backgroundColor: C.line },
   fill: { height: 4, borderRadius: 2, backgroundColor: C.gold },
   rowHead: { paddingHorizontal: 20, paddingTop: 24, paddingBottom: 10, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' },
-  card: { height: 140, borderRadius: 20, padding: 14, justifyContent: 'space-between' },
+  card: { height: 150, borderRadius: 20, padding: 12, overflow: 'hidden', backgroundColor: '#1D1E26' },
   tile: { flex: 1, borderRadius: 18, backgroundColor: C.surface, borderWidth: 1, borderColor: C.line, padding: 14 },
 });
