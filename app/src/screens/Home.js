@@ -5,6 +5,7 @@ import { C, F } from '../theme';
 import { T, Icon, IconButton, PlayIcon, PauseIcon } from '../ui';
 import { liveSurahs, playableLessons, covers } from '../catalog';
 import { usePlayer } from '../player';
+import { FadeIn, PressScale } from '../motion';
 
 const fatiha = liveSurahs[1];
 const cardTints = [['#2D4A44', '#162320', '#BFE3D2'], ['#5A3B2C', '#21170F', '#F3D9A4'], ['#2F3556', '#14162A', '#C9CCF2']];
@@ -24,12 +25,12 @@ export default function Home({ nav }) {
         </View>
         <IconButton name="user" label="Profile" onPress={() => nav.push('Account')} style={st.ring} size={20} />
       </View>
-      <View style={{ paddingHorizontal: 20, paddingTop: 18 }}>
+      <FadeIn style={{ paddingHorizontal: 20, paddingTop: 18 }}>
         <Text style={T.muted}>Assalamu alaikum</Text>
         <Text style={[T.h1, { marginTop: 4, lineHeight: 34 }]}>Understand what you recite.</Text>
-      </View>
+      </FadeIn>
 
-      <Pressable onPress={() => (cur ? nav.push('Player') : p.playQueue(tracks, 0))} accessibilityRole="button">
+      <FadeIn delay={120}><PressScale onPress={() => (cur ? nav.push('Player') : p.playQueue(tracks, 0))} accessibilityRole="button" scale={0.985}>
         <LinearGradient colors={[C.plum, C.plumDeep, '#14151B']} start={{ x: 1, y: 0 }} end={{ x: 0, y: 1 }} style={st.hero}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 12 }}>
             <View style={{ flex: 1 }}>
@@ -47,9 +48,9 @@ export default function Home({ nav }) {
             <View style={st.track}><View style={[st.fill, { width: `${Math.round(progress * 100)}%` }]} /></View>
           </View>
         </LinearGradient>
-      </Pressable>
+      </PressScale></FadeIn>
 
-      <View style={st.rowHead}>
+      <FadeIn delay={260}><View style={st.rowHead}>
         <Text style={T.h2}>Start with Al-Fatihah</Text>
         <Pressable onPress={() => nav.push('Surah', { n: 1 })} hitSlop={10}><Text style={{ fontFamily: F.medium, color: C.gold, fontSize: 13 }}>See all</Text></Pressable>
       </View>
@@ -58,25 +59,25 @@ export default function Home({ nav }) {
           const [a, b, ink] = cardTints[i % 3];
           const ay = l.ayahs[0] ? fatiha.ayahs[l.ayahs[0] - 1] : null;
           return (
-            <Pressable key={l.id} onPress={() => nav.push('Surah', { n: 1 })} style={{ width: 150 }}>
+            <FadeIn key={l.id} delay={320 + i * 70} from={20}><PressScale onPress={() => nav.push('Surah', { n: 1 })} style={{ width: 150 }}>
               <LinearGradient colors={[a, b]} style={st.card}>
                 <Text style={[T.arabic, { color: ink, fontSize: 22, lineHeight: 34 }]} numberOfLines={2}>{ay ? ay.arabic : 'الفاتحة'}</Text>
                 <Text style={{ fontFamily: F.medium, fontSize: 11, color: ink }}>{l.label}{l.hasAudio ? '' : ' · soon'}</Text>
               </LinearGradient>
               <Text style={[T.body, { fontFamily: F.semi, marginTop: 8 }]} numberOfLines={2}>{l.title}</Text>
-            </Pressable>
+            </PressScale></FadeIn>
           );
         })}
-      </ScrollView>
+      </ScrollView></FadeIn>
 
-      <Text style={[T.h2, { paddingHorizontal: 20, marginTop: 24, marginBottom: 10 }]}>Browse</Text>
+      <FadeIn delay={520}><Text style={[T.h2, { paddingHorizontal: 20, marginTop: 24, marginBottom: 10 }]}>Browse</Text>
       <View style={{ flexDirection: 'row', gap: 12, paddingHorizontal: 20 }}>
         {[['114', 'Surahs', 'surahs'], ['30', 'Juz', 'juz']].map(([n, l, tab]) => (
-          <Pressable key={l} onPress={() => nav.tab('Browse', { tab })} style={st.tile}>
+          <PressScale key={l} onPress={() => nav.tab('Browse', { tab })} style={st.tile} containerStyle={{ flex: 1 }}>
             <Text style={{ fontFamily: F.semi, fontSize: 22, color: C.text }}>{n}</Text><Text style={T.muted}>{l}</Text>
-          </Pressable>
+          </PressScale>
         ))}
-      </View>
+      </View></FadeIn>
     </ScrollView>
   );
 }

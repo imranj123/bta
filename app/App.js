@@ -9,6 +9,7 @@ import { C, F } from './src/theme';
 import { Icon, PlayIcon, PauseIcon } from './src/ui';
 import { PlayerProvider, usePlayer } from './src/player';
 import { supabase } from './src/supabase';
+import { ScreenTransition } from './src/motion';
 import Home from './src/screens/Home';
 import Browse from './src/screens/Browse';
 import Surah from './src/screens/Surah';
@@ -24,9 +25,9 @@ function Shell() {
   const [user, setUser] = useState(null);
   const top = stack[stack.length - 1];
   const nav = {
-    push: (name, params) => setStack((s) => [...s, { name, params }]),
+    push: (name, params) => setStack((s) => [...s, { name, params, kind: name === 'Player' ? 'modal' : 'page' }]),
     back: () => setStack((s) => (s.length > 1 ? s.slice(0, -1) : s)),
-    tab: (name, params) => setStack([{ name, params }]),
+    tab: (name, params) => setStack([{ name, params, kind: 'tab' }]),
   };
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => setUser(data.session?.user ?? null));
@@ -46,7 +47,9 @@ function Shell() {
     <SafeAreaView style={{ flex: 1, backgroundColor: C.bg }} edges={['top', 'bottom']}>
       <StatusBar style="light" />
       <View style={{ flex: 1 }}>
-        <Screen key={stack.length + top.name + JSON.stringify(top.params || {})} nav={nav} params={top.params || {}} user={user} />
+        <ScreenTransition key={stack.length + top.name + JSON.stringify(top.params || {})} kind={top.kind || 'tab'} canBack={stack.length > 1} onBack={nav.back}>
+          <Screen nav={nav} params={top.params || {}} user={user} />
+        </ScreenTransition>
       </View>
       {showChrome && p.current && (
         <Pressable onPress={() => nav.push('Player')} style={st.mini} accessibilityRole="button" accessibilityLabel="Open player">

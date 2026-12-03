@@ -1,15 +1,20 @@
-import React from 'react';
-import { View, Text, Pressable, Image, StyleSheet, useWindowDimensions, ScrollView } from 'react-native';
+import React, { useEffect, useRef } from 'react';
+import { View, Text, Pressable, Image, Animated, StyleSheet, useWindowDimensions, ScrollView } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { C, F } from '../theme';
 import { T, IconButton, PlayIcon, PauseIcon, fmt } from '../ui';
 import { liveSurahs, recitationTrack } from '../catalog';
 import { usePlayer } from '../player';
+import Seeker from '../Seeker';
+import { ease, FadeIn } from '../motion';
 
 export default function Player({ nav }) {
   const p = usePlayer();
   const { width } = useWindowDimensions();
-  const [barW, setBarW] = React.useState(1);
+  const art_v = useRef(new Animated.Value(p.status.playing ? 1 : 0)).current;
+  useEffect(() => {
+    Animated.timing(art_v, { toValue: p.status.playing ? 1 : 0, duration: 700, easing: ease, useNativeDriver: false }).start();
+  }, [p.status.playing]);
   const t = p.current;
   if (!t) return null;
   const s = liveSurahs[t.surah];
@@ -27,21 +32,18 @@ export default function Player({ nav }) {
           </View>
           <View style={{ width: 44 }} />
         </View>
-        <Image source={t.cover} style={{ width: art, height: art, borderRadius: 24, marginTop: 16 }} />
-        <View style={{ alignSelf: 'stretch', marginTop: 18 }}>
+        <Animated.View style={{ marginTop: 16, transform: [{ scale: art_v.interpolate({ inputRange: [0, 1], outputRange: [0.9, 1] }) }], shadowColor: '#000', shadowOpacity: 0.5, shadowRadius: 30, shadowOffset: { width: 0, height: 18 }, elevation: 16, borderRadius: 24 }}>
+          <Image source={t.cover} style={{ width: art, height: art, borderRadius: 24 }} />
+        </Animated.View>
+        <FadeIn key={t.key} delay={150} style={{ alignSelf: 'stretch', marginTop: 18 }}>
           <Text style={T.eyebrow}>{t.kind === 'tafsir' ? t.subtitle.split(' · ')[1] : 'Recitation'}</Text>
           <Text style={{ fontFamily: F.display, fontSize: 20, color: C.text, marginTop: 4, lineHeight: 26 }}>{t.title}</Text>
           {t.kind === 'recitation' && <Text style={[T.muted, { marginTop: 2 }]}>{t.subtitle}</Text>}
-        </View>
-        <Pressable style={{ alignSelf: 'stretch', marginTop: 18, paddingVertical: 8 }} onLayout={(e) => setBarW(e.nativeEvent.layout.width)}
-          onPress={(e) => dur && p.seekTo((e.nativeEvent.locationX / barW) * dur)} accessibilityLabel="Seek">
-          <View style={st.bar}><View style={[st.fill, { width: `${dur ? (pos / dur) * 100 : 0}%` }]} /></View>
-        </Pressable>
-        <View style={{ alignSelf: 'stretch', flexDirection: 'row', justifyContent: 'space-between' }}>
-          <Text style={T.small}>{fmt(pos)}</Text><Text style={T.small}>-{fmt(dur - pos)}</Text>
-        </View>
+        </FadeIn>
+        <Seeker position={pos} duration={dur} onSeek={p.seekTo} />
         <View style={st.controls}>
           <IconButton label="Playback speed" onPress={p.cycleRate}><Text style={{ fontFamily: F.semi, color: C.text, fontSize: 13 }}>{p.rate}x</Text></IconButton>
+          <IconButton name="rewind" size={22} label="Back 15 seconds" onPress={() => p.seekBy(-15)} />
           <IconButton name="prev" size={26} label="Previous" onPress={p.prev} />
           <Pressable onPress={p.toggle} style={st.big} accessibilityRole="button" accessibilityLabel={p.status.playing ? 'Pause' : 'Play'}>
             {p.status.playing ? <PauseIcon size={28} /> : <PlayIcon size={28} />}

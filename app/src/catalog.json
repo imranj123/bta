@@ -72,28 +72,28 @@
      "ayahs": [
       2
      ],
-     "hasAudio": false
+     "hasAudio": true
     },
     {
      "id": "02",
      "label": "Lesson 2",
      "title": "The Virtues and Names of Al-Fatihah",
      "ayahs": [],
-     "hasAudio": false
+     "hasAudio": true
     },
     {
      "id": "03",
      "label": "Lesson 3",
      "title": "Seeking Refuge from Shaytan",
      "ayahs": [],
-     "hasAudio": false
+     "hasAudio": true
     },
     {
      "id": "04",
      "label": "Lesson 4",
      "title": "The Meaning of Shaytan and Ar-Rajeem",
      "ayahs": [],
-     "hasAudio": false
+     "hasAudio": true
     },
     {
      "id": "05",
@@ -121,7 +121,7 @@
      "ayahs": [
       2
      ],
-     "hasAudio": false
+     "hasAudio": true
     },
     {
      "id": "08",
@@ -131,7 +131,7 @@
       3,
       4
      ],
-     "hasAudio": false
+     "hasAudio": true
     },
     {
      "id": "09",
@@ -140,7 +140,7 @@
      "ayahs": [
       5
      ],
-     "hasAudio": false
+     "hasAudio": true
     },
     {
      "id": "10",
@@ -149,7 +149,7 @@
      "ayahs": [
       6
      ],
-     "hasAudio": false
+     "hasAudio": true
     },
     {
      "id": "11",
@@ -158,14 +158,14 @@
      "ayahs": [
       7
      ],
-     "hasAudio": false
+     "hasAudio": true
     },
     {
      "id": "12",
      "label": "Closing",
      "title": "Ameen and the Complete Message",
      "ayahs": [],
-     "hasAudio": false
+     "hasAudio": true
     }
    ],
    "cover": "001"

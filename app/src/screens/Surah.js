@@ -6,6 +6,7 @@ import { T, Icon, IconButton, Button, PlayIcon } from '../ui';
 import { liveSurahs, surahIndex, playableLessons, lessonTrack, recitationTrack, covers } from '../catalog';
 import { usePlayer } from '../player';
 import { canDownload } from '../downloads';
+import { FadeIn } from '../motion';
 
 export default function Surah({ nav, params, user }) {
   const p = usePlayer();
@@ -49,12 +50,12 @@ export default function Surah({ nav, params, user }) {
         <Text style={T.small}>Mishary Alafasy · Tafsir Ibn Kathir</Text>
       </View>
       <View style={{ paddingHorizontal: 20, paddingTop: 4 }}>
-        {s.lessons.map((l) => {
+        {s.lessons.map((l, i) => {
           const t = lessonTrack(s, l);
           const active = p.current?.key === t.key;
           const done = !!p.downloads[t.key];
           return (
-            <Pressable key={l.id} disabled={!l.hasAudio} accessibilityRole="button"
+            <FadeIn key={l.id} delay={200 + i * 45} from={10}><Pressable disabled={!l.hasAudio} accessibilityRole="button"
               onPress={() => { p.playQueue(tracks, tracks.findIndex((x) => x.key === t.key)); nav.push('Player'); }}
               style={[st.row, !l.hasAudio && { opacity: 0.45 }]}>
               <Text style={{ width: 34, fontFamily: F.semi, fontSize: 13, color: active ? C.gold : C.faint }}>{l.id}</Text>
@@ -67,7 +68,7 @@ export default function Surah({ nav, params, user }) {
                 <IconButton name={done ? 'check' : 'download'} size={18} color={done ? C.ok : C.faint}
                   label={done ? 'Remove download' : 'Download'} onPress={() => (done ? p.remove(t) : needAuth(() => p.download(t)))} />
               )}
-            </Pressable>
+            </Pressable></FadeIn>
           );
         })}
       </View>
