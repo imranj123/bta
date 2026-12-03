@@ -16,3 +16,6 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           local-dir: ./public/
           server-dir: ./
+          exclude: |
+            **/.git*
+            **/.git*/**
