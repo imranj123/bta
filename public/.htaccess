@@ -1,0 +1,7 @@
+AddType audio/mpeg .mp3
+AddType application/json .json
+<IfModule mod_headers.c>
+  Header set Access-Control-Allow-Origin "*"
+  Header set Access-Control-Allow-Headers "Range"
+  Header set Access-Control-Expose-Headers "Content-Length, Content-Range, Accept-Ranges"
+</IfModule>

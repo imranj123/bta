@@ -1,0 +1,36 @@
+name: Generate audio and deploy
+on:
+  workflow_dispatch:
+    inputs:
+      surah: { description: "Surah number (3 digits)", default: "001" }
+      lessons: { description: "Lesson ids, comma separated, or all", default: "00" }
+      voice: { description: "Gemini voice", default: "Charon" }
+      recitation: { description: "Also fetch Mishary recitation (ayah count, 0 = skip)", default: "0" }
+permissions:
+  contents: write
+jobs:
+  audio:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Tafsir (Gemini TTS)
+        if: inputs.lessons != 'none'
+        env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
+        run: python scripts/generate_tafsir.py --surah "${{ inputs.surah }}" --lessons "${{ inputs.lessons }}" --voice "${{ inputs.voice }}"
+      - name: Recitation (Mishary Alafasy)
+        if: inputs.recitation != '0'
+        run: scripts/fetch_recitation.sh "${{ inputs.surah }}" "${{ inputs.recitation }}"
+      - name: Commit audio
+        run: |
+          git config user.name "bta-bot"; git config user.email "bta-bot@users.noreply.github.com"
+          git add public && git commit -m "Audio: surah ${{ inputs.surah }} lessons ${{ inputs.lessons }} (${{ inputs.voice }})" || echo "nothing new"
+          git push
+      - name: Upload to bta.thedifferencedigital.com
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./public/
+          server-dir: ./
