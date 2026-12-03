@@ -10,7 +10,10 @@ export const ayahArt = {
   '001': [null, require('../assets/001-ayah-1.jpg'), require('../assets/001-ayah-2.jpg'), require('../assets/001-ayah-3.jpg'),
     require('../assets/001-ayah-4.jpg'), require('../assets/001-ayah-5.jpg'), require('../assets/001-ayah-6.jpg'), require('../assets/001-ayah-7.jpg')],
 };
-export const lessonArt = { '001': {} };
+export const lessonArt = { '001': {
+  '02': require('../assets/001-lesson-02.jpg'), '03': require('../assets/001-lesson-03.jpg'),
+  '04': require('../assets/001-lesson-04.jpg'), '12': require('../assets/001-lesson-12.jpg'),
+} };
 export function artFor(surahNo, lesson, ayah) {
   const s = String(surahNo).padStart(3, '0');
   if (lesson && lessonArt[s]?.[lesson.id]) return lessonArt[s][lesson.id];
