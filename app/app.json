@@ -1,0 +1,38 @@
+{
+  "expo": {
+    "name": "Beyond the Ayah",
+    "slug": "beyond-the-ayah",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#0B0C10"
+      },
+      "package": "com.thedifferencedigital.beyondtheayah"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      [
+        "expo-audio",
+        {
+          "enableBackgroundPlayback": true
+        }
+      ],
+      "expo-font"
+    ],
+    "splash": {
+      "backgroundColor": "#0B0C10"
+    },
+    "experiments": {
+      "baseUrl": "/app"
+    }
+  }
+}

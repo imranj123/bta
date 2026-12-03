@@ -1,0 +1,174 @@
+{
+ "audioBase": "https://bta.thedifferencedigital.com/audio",
+ "surahs": [
+  {
+   "surah": 1,
+   "slug": "al-fatihah",
+   "name": "Al-Fatihah",
+   "arabicName": "الفاتحة",
+   "meaning": "The Opening",
+   "ayahCount": 7,
+   "juz": [
+    1
+   ],
+   "revelation": "Meccan",
+   "source": "Based on themes in Tafsir Ibn Kathir. A simplified study companion, not a full translation.",
+   "ayahs": [
+    {
+     "n": 1,
+     "translit": "Bismillahir-Rahmanir-Raheem",
+     "translation": "In the name of Allah, the Most Compassionate, the Most Merciful.",
+     "arabic": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ"
+    },
+    {
+     "n": 2,
+     "translit": "Alhamdu lillahi Rabbil-'Aalameen",
+     "translation": "All praise belongs to Allah, Lord of all the worlds.",
+     "arabic": "ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ"
+    },
+    {
+     "n": 3,
+     "translit": "Ar-Rahmanir-Raheem",
+     "translation": "The Most Compassionate, the Most Merciful.",
+     "arabic": "ٱلرَّحْمَٰنِ ٱلرَّحِيمِ"
+    },
+    {
+     "n": 4,
+     "translit": "Maliki Yawmid-Deen",
+     "translation": "Master of the Day of Recompense.",
+     "arabic": "مَٰلِكِ يَوْمِ ٱلدِّينِ"
+    },
+    {
+     "n": 5,
+     "translit": "Iyyaka na'budu wa iyyaka nasta'een",
+     "translation": "You alone we worship, and You alone we ask for help.",
+     "arabic": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ"
+    },
+    {
+     "n": 6,
+     "translit": "Ihdinas-Siratal-Mustaqeem",
+     "translation": "Guide us to the Straight Path.",
+     "arabic": "ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ"
+    },
+    {
+     "n": 7,
+     "translit": "Siratal-ladhina an'amta 'alayhim ghayril-maghdubi 'alayhim wa lad-dalleen",
+     "translation": "The path of those upon whom You have bestowed favour, not those who have earned anger, nor those who are astray.",
+     "arabic": "صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ"
+    }
+   ],
+   "lessons": [
+    {
+     "id": "00",
+     "label": "Introduction",
+     "title": "The Opening",
+     "ayahs": [],
+     "hasAudio": true
+    },
+    {
+     "id": "01",
+     "label": "Lesson 1",
+     "title": "The Conversation Between Allah and His Servant",
+     "ayahs": [
+      2
+     ],
+     "hasAudio": false
+    },
+    {
+     "id": "02",
+     "label": "Lesson 2",
+     "title": "The Virtues and Names of Al-Fatihah",
+     "ayahs": [],
+     "hasAudio": false
+    },
+    {
+     "id": "03",
+     "label": "Lesson 3",
+     "title": "Seeking Refuge from Shaytan",
+     "ayahs": [],
+     "hasAudio": false
+    },
+    {
+     "id": "04",
+     "label": "Lesson 4",
+     "title": "The Meaning of Shaytan and Ar-Rajeem",
+     "ayahs": [],
+     "hasAudio": false
+    },
+    {
+     "id": "05",
+     "label": "Lesson 5",
+     "title": "Bismillah: Beginning in Allah's Name",
+     "ayahs": [
+      1
+     ],
+     "hasAudio": true
+    },
+    {
+     "id": "06",
+     "label": "Lesson 6",
+     "title": "Allah, Ar-Rahman and Ar-Raheem",
+     "ayahs": [
+      1,
+      3
+     ],
+     "hasAudio": true
+    },
+    {
+     "id": "07",
+     "label": "Lesson 7",
+     "title": "Alhamdulillahi Rabbil-'Aalameen",
+     "ayahs": [
+      2
+     ],
+     "hasAudio": false
+    },
+    {
+     "id": "08",
+     "label": "Lesson 8",
+     "title": "Ar-Rahmanir-Raheem, Maliki Yawmid-Deen",
+     "ayahs": [
+      3,
+      4
+     ],
+     "hasAudio": false
+    },
+    {
+     "id": "09",
+     "label": "Lesson 9",
+     "title": "Iyyaka Na'budu Wa Iyyaka Nasta'een",
+     "ayahs": [
+      5
+     ],
+     "hasAudio": false
+    },
+    {
+     "id": "10",
+     "label": "Lesson 10",
+     "title": "Ihdinas-Siratal-Mustaqeem",
+     "ayahs": [
+      6
+     ],
+     "hasAudio": false
+    },
+    {
+     "id": "11",
+     "label": "Lesson 11",
+     "title": "The Favoured Path",
+     "ayahs": [
+      7
+     ],
+     "hasAudio": false
+    },
+    {
+     "id": "12",
+     "label": "Closing",
+     "title": "Ameen and the Complete Message",
+     "ayahs": [],
+     "hasAudio": false
+    }
+   ],
+   "cover": "001"
+  }
+ ]
+}

@@ -1,113 +1,168 @@
 {
-  "surah": 1,
-  "slug": "al-fatihah",
-  "name": "Al-Fatihah",
-  "arabicName": "الفاتحة",
-  "meaning": "The Opening",
-  "ayahCount": 7,
-  "juz": [1],
-  "revelation": "Meccan",
-  "source": "Based on themes in Tafsir Ibn Kathir. A simplified study companion, not a full translation.",
-  "ayahs": [
-    { "n": 1, "translit": "Bismillahir-Rahmanir-Raheem", "translation": "In the name of Allah, the Most Compassionate, the Most Merciful." },
-    { "n": 2, "translit": "Alhamdu lillahi Rabbil-'Aalameen", "translation": "All praise belongs to Allah, Lord of all the worlds." },
-    { "n": 3, "translit": "Ar-Rahmanir-Raheem", "translation": "The Most Compassionate, the Most Merciful." },
-    { "n": 4, "translit": "Maliki Yawmid-Deen", "translation": "Master of the Day of Recompense." },
-    { "n": 5, "translit": "Iyyaka na'budu wa iyyaka nasta'een", "translation": "You alone we worship, and You alone we ask for help." },
-    { "n": 6, "translit": "Ihdinas-Siratal-Mustaqeem", "translation": "Guide us to the Straight Path." },
-    { "n": 7, "translit": "Siratal-ladhina an'amta 'alayhim ghayril-maghdubi 'alayhim wa lad-dalleen", "translation": "The path of those upon whom You have bestowed favour, not those who have earned anger, nor those who are astray." }
-  ],
-  "lessons": [
-    {
-      "id": "00",
-      "label": "Introduction",
-      "title": "The Opening",
-      "ayahs": [],
-      "script": "Welcome to Beyond the Ayah. In this series we study Surah Al-Fatihah, the opening chapter of the Quran, drawing on themes from the Tafsir of Ibn Kathir. This is a simplified learning companion, not a complete translation of the original Tafsir, and where scholars differ, we will note the difference respectfully.\n\nAl-Fatihah has seven verses. It is known by several names: Al-Fatihah, The Opening; Umm Al-Kitab, The Mother of the Book; and As-Sab' Al-Mathani, the Seven Oft-Repeated Verses. These names point to its central place in worship, and to the way it gathers the core themes of the whole Quran.\n\nThe Surah teaches us to praise Allah, to recognise His mercy and His sovereignty, to affirm that worship belongs to Him alone, to seek His help, to ask for guidance, and to seek the path of those whom He has favoured. It moves from knowing and praising Allah, to making a direct request for guidance.\n\nIn a Hadith Qudsi recorded in Sahih Muslim, Allah says that He has divided the prayer between Himself and His servant, and that His servant will receive what he asks. This gives special meaning to reciting Al-Fatihah attentively in every prayer. Let us begin."
-    },
-    {
-      "id": "01",
-      "label": "Lesson 1",
-      "title": "The Conversation Between Allah and His Servant",
-      "ayahs": [2],
-      "script": "Lesson one. The conversation between Allah and His servant.\n\nAlhamdu lillahi Rabbil-'Aalameen. All praise belongs to Allah, Lord of all the worlds.\n\nThe Prophet, peace be upon him, conveyed that Allah describes the recitation of Al-Fatihah as a dialogue between the Lord and His servant. When the servant praises Allah, Allah responds that His servant has praised Him. When the servant glorifies Him, Allah acknowledges that glorification. When the servant declares exclusive worship and asks for help, Allah describes that as a matter between Him and His servant. And when the servant asks for guidance, Allah says that this is for His servant, and His servant will receive what he asks.\n\nThe Surah moves in three stages. The first is praise. The opening verses teach us who Allah is: the Lord of all worlds, the Most Compassionate, the Most Merciful, and Master of the Day of Recompense. We begin by recognising His greatness, before asking Him for anything.\n\nThe second is commitment. You alone we worship, and You alone we ask for help. This is not merely a statement. It is a commitment to direct our worship to Allah, and to rely on Him, while still taking the permissible practical means.\n\nThe third is supplication. The Surah reaches its peak in asking for guidance. This reminds us that guidance is our greatest need: knowing the truth, recognising it, acting upon it, and remaining steadfast upon it."
-    },
-    {
-      "id": "02",
-      "label": "Lesson 2",
-      "title": "The Virtues and Names of Al-Fatihah",
-      "ayahs": [],
-      "script": "Lesson two. The virtues and names of Al-Fatihah.\n\nAl-Fatihah is called Umm Al-Kitab, the Mother of the Book, because of its foundational place, and because it gathers central meanings found throughout the Quran: knowledge of Allah, worship, the Hereafter, guidance, and the distinction between the straight path and misguidance.\n\nIn Surah Al-Hijr, chapter fifteen, verse eighty-seven, Allah refers to the seven oft-repeated verses and the great Quran. The traditional explanation identifies these seven oft-repeated verses with Al-Fatihah. Muslims return to it in every unit of prayer, renewing their praise, their worship, and their request for guidance.\n\nA narration in Sahih al-Bukhari describes the Prophet, peace be upon him, telling a Companion that he would teach him the greatest Surah in the Quran, and then identifying it as Al-Fatihah.\n\nAnother well-known narration in Sahih al-Bukhari recounts a Companion reciting Al-Fatihah over a person who had been stung, after which the person recovered, and the Prophet approved of the recitation. Muslims may use Quranic recitation as ruqyah, while remembering that healing is from Allah, and that appropriate medical care should also be sought.\n\nAnd in Sahih Muslim, a narration describes an angel bringing the Prophet glad tidings of two lights: Al-Fatihah, and the concluding verses of Surah Al-Baqarah."
-    },
-    {
-      "id": "03",
-      "label": "Lesson 3",
-      "title": "Seeking Refuge from Shaytan",
-      "ayahs": [],
-      "script": "Lesson three. Seeking refuge from Shaytan.\n\nA'udhu billahi minash-shaytanir-rajeem. I seek refuge in Allah from Shaytan, the rejected one.\n\nA'udhu means I seek refuge, or protection. Billah means in Allah. Ash-shaytan refers to Satan. And ar-rajeem means rejected, expelled, or accursed. The phrase is an act of turning to Allah for protection, before reciting His words.\n\nIn Surah An-Nahl, verse ninety-eight, the believer is instructed to seek Allah's protection from Shaytan when reciting the Quran. We ask Allah to protect the heart and mind from distraction, from whispers, and from influences that block reflection and obedience.\n\nIbn Kathir discusses an important difference. With human beings who wrong us, we are taught in Surah Fussilat to respond with what is better. But Shaytan, as Surah Fatir tells us, is an enemy, and must be treated as one. Good character towards people does not mean trusting Shaytan's efforts to mislead.\n\nSurah Al-An'am speaks of devils from among both humans and jinn, who inspire one another with deceptive speech. The lesson is to judge advice and influence by truth and righteousness, not merely by how attractive or persuasive it sounds.\n\nFinally, a narration in Sahih al-Bukhari describes the Prophet, peace be upon him, teaching that a person overcome by anger should seek refuge in Allah from Shaytan. It is a practical reminder to pause, before speaking or acting in anger."
-    },
-    {
-      "id": "04",
-      "label": "Lesson 4",
-      "title": "The Meaning of Shaytan and Ar-Rajeem",
-      "ayahs": [],
-      "script": "Lesson four. The meaning of Shaytan and Ar-Rajeem.\n\nIbn Kathir discusses the Arabic root of the word Shaytan, including the explanation that it is connected with distance: being far removed from goodness and obedience. The term is used for Iblis, and can also describe rebellious devils among humans and jinn.\n\nAr-Rajeem carries the sense of being expelled, rejected, or accursed. It reminds the believer that Shaytan is an enemy who seeks to pull people away from guidance.\n\nThe story of Iblis teaches a powerful lesson. Knowledge alone does not protect a person if it comes with arrogance and disobedience. Iblis refused Allah's command concerning Adam out of pride. So the believer asks Allah for knowledge that is joined with humility and obedience.\n\nAnd a practical reminder: seeking refuge is not a claim that Shaytan controls a person. It is a request for Allah's protection, together with the believer's own responsibility to resist temptation, to repent, and to choose what is right."
-    },
-    {
-      "id": "05",
-      "label": "Lesson 5",
-      "title": "Bismillah: Beginning in Allah's Name",
-      "ayahs": [1],
-      "script": "Lesson five. Bismillah: beginning in Allah's name.\n\nBismillahir-Rahmanir-Raheem. In the name of Allah, the Most Compassionate, the Most Merciful.\n\nThe Basmalah teaches the believer to begin with Allah's name, seeking His blessing and remembering our dependence on Him. In Surah An-Naml, the letter of Prophet Sulayman begins with these very words: In the name of Allah, the Most Compassionate, the Most Merciful.\n\nIs the Basmalah a verse of Al-Fatihah? Scholars have differed on whether it is counted as the first verse, and on how it is counted at the beginning of other Surahs. This is a recognised difference in Islamic scholarship. Notably, Surah At-Tawbah is not preceded by a Basmalah in the written Quran.\n\nScholars also differed over whether the Basmalah is recited aloud or quietly in audible prayers. This is one reason practices differ between mosques and legal schools. It is not appropriate to treat this recognised difference as a reason to condemn another Muslim's prayer.\n\nThe Sunnah teaches us to mention Allah's name in everyday actions, such as eating. With the right intention, ordinary permissible work, caring for family, and serving others can become acts rewarded by Allah, when done sincerely and lawfully."
-    },
-    {
-      "id": "06",
-      "label": "Lesson 6",
-      "title": "Allah, Ar-Rahman and Ar-Raheem",
-      "ayahs": [1, 3],
-      "script": "Lesson six. Allah, Ar-Rahman, and Ar-Raheem.\n\nAllah is the proper name of the One true God: the Creator and Lord who alone deserves worship. His other beautiful names and perfect attributes belong to Him. At the end of Surah Al-Hashr, He is named the King, the Holy, the Source of Peace, the Almighty, the Creator, and the Fashioner, among other names.\n\nAr-Rahman and Ar-Raheem are both related to rahmah, mercy. Ibn Kathir explains a distinction discussed by scholars: Ar-Rahman carries a broad, all-encompassing meaning, while Ar-Raheem is associated with Allah's special mercy towards the believers. And Allah's mercy is perfect, unlike the mercy of His creation.\n\nLife, provision, opportunity, and the created world around us are all reminders of His mercy, and we respond with gratitude, worship, and obedience. Among the greatest of these blessings is guidance itself: being guided to faith, given the Quran, and enabled to repent. A believer should neither take these gifts for granted, nor ever despair of Allah's mercy.\n\nAuthentic narrations also connect the word rahim, meaning family ties, with the name Ar-Rahman, and strongly warn against cutting off family relationships. Maintaining family ties is an important act of obedience, while Islam also recognises the need to avoid harm and injustice."
-    },
-    {
-      "id": "07",
-      "label": "Lesson 7",
-      "title": "Alhamdulillahi Rabbil-'Aalameen",
-      "ayahs": [2],
-      "script": "Lesson seven. Alhamdu lillahi Rabbil-'Aalameen. All praise belongs to Allah, Lord of all the worlds.\n\nWhat is hamd? Hamd combines praise and gratitude. Shukr is usually used for thanking someone for a blessing, but hamd is broader. Allah is praised for who He is, for His perfect names and attributes, and for His blessings. He deserves praise in every circumstance.\n\nEvery ability and every blessing ultimately comes from Allah: life, health, understanding, family, provision, and opportunity. Recognising this protects the heart from arrogance, and nurtures gratitude.\n\nRabb includes the meanings of Lord, Master, Owner, Sustainer, and the One who manages and nurtures creation. Allah did not simply create the universe and leave it. All affairs remain under His knowledge, His power, and His care.\n\nAl-'Aalameen means the worlds: every category of creation. Human beings, jinn, angels, and the whole created order are all under His lordship, and creation itself points to its Creator.\n\nPraising Allah does not mean pretending that pain is not real. A believer may grieve, seek help, and ask for relief, while still knowing that Allah is worthy of praise, and that His wisdom is complete."
-    },
-    {
-      "id": "08",
-      "label": "Lesson 8",
-      "title": "Ar-Rahmanir-Raheem, Maliki Yawmid-Deen",
-      "ayahs": [3, 4],
-      "script": "Lesson eight. Ar-Rahmanir-Raheem. Maliki Yawmid-Deen. The Most Compassionate, the Most Merciful. Master of the Day of Recompense.\n\nThe repetition of the names of mercy reminds us how vast Allah's mercy is. Then the mention of the Day of Recompense reminds us that life has accountability. Islam balances hope in Allah's mercy with awareness of His judgement.\n\nMalik means Master, or Owner. Yawm ad-Deen is the Day of Recompense, when people are judged for their deeds. Allah is Master of every day, but this Day is singled out, because on it every worldly claim to power and ownership will be shown to be temporary.\n\nWealth, titles, influence, and social position will give no one independent authority before Allah. Every person is accountable, and no injustice is hidden from Him.\n\nSo a believer reviews their own life while there is still time to change: their prayers, their dealings, their family responsibilities, how they treat others, and their repentance. This reflection should lead to action, not despair.\n\nRemembering mercy protects us from despair. Remembering judgement protects us from carelessness. And between the two, the believer asks Allah for forgiveness, and strives to put things right."
-    },
-    {
-      "id": "09",
-      "label": "Lesson 9",
-      "title": "Iyyaka Na'budu Wa Iyyaka Nasta'een",
-      "ayahs": [5],
-      "script": "Lesson nine. Iyyaka na'budu wa iyyaka nasta'een. You alone we worship, and You alone we ask for help.\n\nIn Arabic, the words You alone come before the verbs. This conveys exclusivity: worship is directed to Allah alone, and our ultimate reliance is upon Him alone. It is a declaration of Tawheed, and of sincerity.\n\nWorship is not limited to ritual prayer. It includes every act of the heart, the tongue, and the body that Allah loves and is pleased with: prayer, fasting, dua, charity, honesty, kindness to parents, fulfilling trusts, and avoiding what Allah has forbidden.\n\nNasta'een means we seek help. We need Allah's help to worship Him, to resist sin, to remain patient, and to act on what we know. A believer never becomes self-sufficient from Allah.\n\nDoes this mean we cannot ask people for help? No. Asking people for ordinary help within their ability, such as medical care, advice, or practical support, is permissible. We use lawful means, while knowing that all power and every outcome is ultimately in Allah's hands.\n\nNotice that worship comes before asking for help. The verse joins our purpose with our need. In Surah Adh-Dhariyat, Allah tells us that jinn and humans were created to worship Him, and so we ask Him to enable us to fulfil that purpose. In the Hadith Qudsi, Allah describes this verse as a matter between Him and His servant, and says His servant will have what he asks."
-    },
-    {
-      "id": "10",
-      "label": "Lesson 10",
-      "title": "Ihdinas-Siratal-Mustaqeem",
-      "ayahs": [6],
-      "script": "Lesson ten. Ihdinas-Siratal-Mustaqeem. Guide us to the Straight Path.\n\nIhdina means guide us. The request includes showing us the truth, helping us recognise it, enabling us to follow it, increasing us in guidance, and keeping us steadfast until death.\n\nA Muslim never outgrows the need for guidance. We need it to preserve the faith we have, to grow in knowledge, to act on what we learn, to avoid sin, and to stay firm as our circumstances change.\n\nThe Straight Path is Allah's guidance: sincere worship of Him alone, following His revelation and the authentic Sunnah, fulfilling our obligations, avoiding what is prohibited, and living with righteousness and good character.\n\nA well-known narration describes Islam as a straight path with walls on either side, and open doors along those walls. The image teaches that Allah's guidance is clear, while forbidden paths can tempt people away from it. The Quran calls us along the path, and reminders warn us not to cross its limits.\n\nKnowing what is right is not the same as doing it. So we ask Allah for knowledge, sincerity, strength, and steadfastness. When we fall short, we repent and return, rather than giving in to despair.\n\nAs Allah teaches us in Surah Aal 'Imran: Our Lord, do not let our hearts deviate after You have guided us, and grant us mercy from Yourself. Indeed, You are the Bestower."
-    },
-    {
-      "id": "11",
-      "label": "Lesson 11",
-      "title": "The Favoured Path",
-      "ayahs": [7],
-      "script": "Lesson eleven. The favoured path, not the path of anger or misguidance.\n\nSiratal-ladhina an'amta 'alayhim, ghayril-maghdubi 'alayhim, wa lad-dalleen. The path of those upon whom You have bestowed favour, not those who have earned anger, nor those who are astray.\n\nWho are those favoured by Allah? Ibn Kathir connects this verse to Surah An-Nisa, verse sixty-nine: whoever obeys Allah and the Messenger will be with the Prophets, the truthful, the martyrs, and the righteous. These are the best of companions, and we ask to follow their way.\n\nAllah chose the Prophets to receive revelation and guide humanity, and their lives show trust, patience, and devotion. The truthful are people of deep sincerity and firm faith. The martyrs are those granted that rank by Allah. And the righteous are those who strive to obey Allah and live uprightly.\n\nThe traditional explanation cited by Ibn Kathir associates those who earned anger with people who knew the truth but rejected it, or failed to follow it. The lesson is that knowledge must lead to humility and action. And it associates those who went astray with people who lost the correct guidance. Sincerity alone is not enough if belief and practice are not grounded in revelation and sound knowledge.\n\nThese descriptions are not permission to mistreat or stereotype anyone. The Quran calls Muslims to justice. They are warnings about paths and conduct, and individuals are judged by Allah, who knows their hearts.\n\nSo there are two dangers: knowing the truth but refusing to act on it, and acting sincerely without sound knowledge. We ask Allah for both: beneficial knowledge, and the ability to act upon it."
-    },
-    {
-      "id": "12",
-      "label": "Closing",
-      "title": "Ameen and the Complete Message",
-      "ayahs": [],
-      "script": "Closing. Ameen, and the complete message of Al-Fatihah.\n\nAmeen means: O Allah, answer our supplication. It is not one of the seven verses. It is a supplication said after completing the Surah, asking Allah to accept what we have asked.\n\nAuthentic narrations in Sahih al-Bukhari and Sahih Muslim encourage saying Ameen with the congregation, and mention the virtue of one's Ameen coinciding with the Ameen of the angels, with forgiveness for previous sins.\n\nLook at the whole Surah as one movement. It begins by naming Allah and recognising His mercy. It praises Him as Lord of all the worlds. It remembers the Day of Recompense. It declares exclusive worship and reliance. It asks for the Straight Path. And it names the path of those favoured by Allah, while seeking protection from anger and misguidance.\n\nHere is a practical way to recite. When you say Alhamdulillah, remember His blessings. At Ar-Rahmanir-Raheem, remember His mercy. At Maliki Yawmid-Deen, remember accountability. At Iyyaka na'budu, renew your sincerity. At Iyyaka nasta'een, ask for His help. At Ihdinas-Siratal-Mustaqeem, ask for guidance in your beliefs and your daily decisions. And at the final verse, ask to follow the righteous.\n\nThe aim is not merely to finish the Tafsir. It is to understand the words we recite in every prayer, to live by them, and to return to Allah whenever we fall short. Before or after your next prayer, choose one phrase from Al-Fatihah, and reflect on how it should shape your actions today.\n\nMay Allah make the Quran the light of our hearts, guide us to the Straight Path, and keep us steadfast upon it. Ameen."
-    }
-  ]
+ "surah": 1,
+ "slug": "al-fatihah",
+ "name": "Al-Fatihah",
+ "arabicName": "الفاتحة",
+ "meaning": "The Opening",
+ "ayahCount": 7,
+ "juz": [
+  1
+ ],
+ "revelation": "Meccan",
+ "source": "Based on themes in Tafsir Ibn Kathir. A simplified study companion, not a full translation.",
+ "ayahs": [
+  {
+   "n": 1,
+   "translit": "Bismillahir-Rahmanir-Raheem",
+   "translation": "In the name of Allah, the Most Compassionate, the Most Merciful.",
+   "arabic": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ"
+  },
+  {
+   "n": 2,
+   "translit": "Alhamdu lillahi Rabbil-'Aalameen",
+   "translation": "All praise belongs to Allah, Lord of all the worlds.",
+   "arabic": "ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ"
+  },
+  {
+   "n": 3,
+   "translit": "Ar-Rahmanir-Raheem",
+   "translation": "The Most Compassionate, the Most Merciful.",
+   "arabic": "ٱلرَّحْمَٰنِ ٱلرَّحِيمِ"
+  },
+  {
+   "n": 4,
+   "translit": "Maliki Yawmid-Deen",
+   "translation": "Master of the Day of Recompense.",
+   "arabic": "مَٰلِكِ يَوْمِ ٱلدِّينِ"
+  },
+  {
+   "n": 5,
+   "translit": "Iyyaka na'budu wa iyyaka nasta'een",
+   "translation": "You alone we worship, and You alone we ask for help.",
+   "arabic": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ"
+  },
+  {
+   "n": 6,
+   "translit": "Ihdinas-Siratal-Mustaqeem",
+   "translation": "Guide us to the Straight Path.",
+   "arabic": "ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ"
+  },
+  {
+   "n": 7,
+   "translit": "Siratal-ladhina an'amta 'alayhim ghayril-maghdubi 'alayhim wa lad-dalleen",
+   "translation": "The path of those upon whom You have bestowed favour, not those who have earned anger, nor those who are astray.",
+   "arabic": "صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ"
+  }
+ ],
+ "lessons": [
+  {
+   "id": "00",
+   "label": "Introduction",
+   "title": "The Opening",
+   "ayahs": [],
+   "script": "Welcome to Beyond the Ayah. In this series we study Surah Al-Fatihah, the opening chapter of the Quran, drawing on themes from the Tafsir of Ibn Kathir. This is a simplified learning companion, not a complete translation of the original Tafsir, and where scholars differ, we will note the difference respectfully.\n\nAl-Fatihah has seven verses. It is known by several names: Al-Fatihah, The Opening; Umm Al-Kitab, The Mother of the Book; and As-Sab' Al-Mathani, the Seven Oft-Repeated Verses. These names point to its central place in worship, and to the way it gathers the core themes of the whole Quran.\n\nThe Surah teaches us to praise Allah, to recognise His mercy and His sovereignty, to affirm that worship belongs to Him alone, to seek His help, to ask for guidance, and to seek the path of those whom He has favoured. It moves from knowing and praising Allah, to making a direct request for guidance.\n\nIn a Hadith Qudsi recorded in Sahih Muslim, Allah says that He has divided the prayer between Himself and His servant, and that His servant will receive what he asks. This gives special meaning to reciting Al-Fatihah attentively in every prayer. Let us begin."
+  },
+  {
+   "id": "01",
+   "label": "Lesson 1",
+   "title": "The Conversation Between Allah and His Servant",
+   "ayahs": [
+    2
+   ],
+   "script": "Lesson one. The conversation between Allah and His servant.\n\nAlhamdu lillahi Rabbil-'Aalameen. All praise belongs to Allah, Lord of all the worlds.\n\nThe Prophet, peace be upon him, conveyed that Allah describes the recitation of Al-Fatihah as a dialogue between the Lord and His servant. When the servant praises Allah, Allah responds that His servant has praised Him. When the servant glorifies Him, Allah acknowledges that glorification. When the servant declares exclusive worship and asks for help, Allah describes that as a matter between Him and His servant. And when the servant asks for guidance, Allah says that this is for His servant, and His servant will receive what he asks.\n\nThe Surah moves in three stages. The first is praise. The opening verses teach us who Allah is: the Lord of all worlds, the Most Compassionate, the Most Merciful, and Master of the Day of Recompense. We begin by recognising His greatness, before asking Him for anything.\n\nThe second is commitment. You alone we worship, and You alone we ask for help. This is not merely a statement. It is a commitment to direct our worship to Allah, and to rely on Him, while still taking the permissible practical means.\n\nThe third is supplication. The Surah reaches its peak in asking for guidance. This reminds us that guidance is our greatest need: knowing the truth, recognising it, acting upon it, and remaining steadfast upon it."
+  },
+  {
+   "id": "02",
+   "label": "Lesson 2",
+   "title": "The Virtues and Names of Al-Fatihah",
+   "ayahs": [],
+   "script": "Lesson two. The virtues and names of Al-Fatihah.\n\nAl-Fatihah is called Umm Al-Kitab, the Mother of the Book, because of its foundational place, and because it gathers central meanings found throughout the Quran: knowledge of Allah, worship, the Hereafter, guidance, and the distinction between the straight path and misguidance.\n\nIn Surah Al-Hijr, chapter fifteen, verse eighty-seven, Allah refers to the seven oft-repeated verses and the great Quran. The traditional explanation identifies these seven oft-repeated verses with Al-Fatihah. Muslims return to it in every unit of prayer, renewing their praise, their worship, and their request for guidance.\n\nA narration in Sahih al-Bukhari describes the Prophet, peace be upon him, telling a Companion that he would teach him the greatest Surah in the Quran, and then identifying it as Al-Fatihah.\n\nAnother well-known narration in Sahih al-Bukhari recounts a Companion reciting Al-Fatihah over a person who had been stung, after which the person recovered, and the Prophet approved of the recitation. Muslims may use Quranic recitation as ruqyah, while remembering that healing is from Allah, and that appropriate medical care should also be sought.\n\nAnd in Sahih Muslim, a narration describes an angel bringing the Prophet glad tidings of two lights: Al-Fatihah, and the concluding verses of Surah Al-Baqarah."
+  },
+  {
+   "id": "03",
+   "label": "Lesson 3",
+   "title": "Seeking Refuge from Shaytan",
+   "ayahs": [],
+   "script": "Lesson three. Seeking refuge from Shaytan.\n\nA'udhu billahi minash-shaytanir-rajeem. I seek refuge in Allah from Shaytan, the rejected one.\n\nA'udhu means I seek refuge, or protection. Billah means in Allah. Ash-shaytan refers to Satan. And ar-rajeem means rejected, expelled, or accursed. The phrase is an act of turning to Allah for protection, before reciting His words.\n\nIn Surah An-Nahl, verse ninety-eight, the believer is instructed to seek Allah's protection from Shaytan when reciting the Quran. We ask Allah to protect the heart and mind from distraction, from whispers, and from influences that block reflection and obedience.\n\nIbn Kathir discusses an important difference. With human beings who wrong us, we are taught in Surah Fussilat to respond with what is better. But Shaytan, as Surah Fatir tells us, is an enemy, and must be treated as one. Good character towards people does not mean trusting Shaytan's efforts to mislead.\n\nSurah Al-An'am speaks of devils from among both humans and jinn, who inspire one another with deceptive speech. The lesson is to judge advice and influence by truth and righteousness, not merely by how attractive or persuasive it sounds.\n\nFinally, a narration in Sahih al-Bukhari describes the Prophet, peace be upon him, teaching that a person overcome by anger should seek refuge in Allah from Shaytan. It is a practical reminder to pause, before speaking or acting in anger."
+  },
+  {
+   "id": "04",
+   "label": "Lesson 4",
+   "title": "The Meaning of Shaytan and Ar-Rajeem",
+   "ayahs": [],
+   "script": "Lesson four. The meaning of Shaytan and Ar-Rajeem.\n\nIbn Kathir discusses the Arabic root of the word Shaytan, including the explanation that it is connected with distance: being far removed from goodness and obedience. The term is used for Iblis, and can also describe rebellious devils among humans and jinn.\n\nAr-Rajeem carries the sense of being expelled, rejected, or accursed. It reminds the believer that Shaytan is an enemy who seeks to pull people away from guidance.\n\nThe story of Iblis teaches a powerful lesson. Knowledge alone does not protect a person if it comes with arrogance and disobedience. Iblis refused Allah's command concerning Adam out of pride. So the believer asks Allah for knowledge that is joined with humility and obedience.\n\nAnd a practical reminder: seeking refuge is not a claim that Shaytan controls a person. It is a request for Allah's protection, together with the believer's own responsibility to resist temptation, to repent, and to choose what is right."
+  },
+  {
+   "id": "05",
+   "label": "Lesson 5",
+   "title": "Bismillah: Beginning in Allah's Name",
+   "ayahs": [
+    1
+   ],
+   "script": "Lesson five. Bismillah: beginning in Allah's name.\n\nBismillahir-Rahmanir-Raheem. In the name of Allah, the Most Compassionate, the Most Merciful.\n\nThe Basmalah teaches the believer to begin with Allah's name, seeking His blessing and remembering our dependence on Him. In Surah An-Naml, the letter of Prophet Sulayman begins with these very words: In the name of Allah, the Most Compassionate, the Most Merciful.\n\nIs the Basmalah a verse of Al-Fatihah? Scholars have differed on whether it is counted as the first verse, and on how it is counted at the beginning of other Surahs. This is a recognised difference in Islamic scholarship. Notably, Surah At-Tawbah is not preceded by a Basmalah in the written Quran.\n\nScholars also differed over whether the Basmalah is recited aloud or quietly in audible prayers. This is one reason practices differ between mosques and legal schools. It is not appropriate to treat this recognised difference as a reason to condemn another Muslim's prayer.\n\nThe Sunnah teaches us to mention Allah's name in everyday actions, such as eating. With the right intention, ordinary permissible work, caring for family, and serving others can become acts rewarded by Allah, when done sincerely and lawfully."
+  },
+  {
+   "id": "06",
+   "label": "Lesson 6",
+   "title": "Allah, Ar-Rahman and Ar-Raheem",
+   "ayahs": [
+    1,
+    3
+   ],
+   "script": "Lesson six. Allah, Ar-Rahman, and Ar-Raheem.\n\nAllah is the proper name of the One true God: the Creator and Lord who alone deserves worship. His other beautiful names and perfect attributes belong to Him. At the end of Surah Al-Hashr, He is named the King, the Holy, the Source of Peace, the Almighty, the Creator, and the Fashioner, among other names.\n\nAr-Rahman and Ar-Raheem are both related to rahmah, mercy. Ibn Kathir explains a distinction discussed by scholars: Ar-Rahman carries a broad, all-encompassing meaning, while Ar-Raheem is associated with Allah's special mercy towards the believers. And Allah's mercy is perfect, unlike the mercy of His creation.\n\nLife, provision, opportunity, and the created world around us are all reminders of His mercy, and we respond with gratitude, worship, and obedience. Among the greatest of these blessings is guidance itself: being guided to faith, given the Quran, and enabled to repent. A believer should neither take these gifts for granted, nor ever despair of Allah's mercy.\n\nAuthentic narrations also connect the word rahim, meaning family ties, with the name Ar-Rahman, and strongly warn against cutting off family relationships. Maintaining family ties is an important act of obedience, while Islam also recognises the need to avoid harm and injustice."
+  },
+  {
+   "id": "07",
+   "label": "Lesson 7",
+   "title": "Alhamdulillahi Rabbil-'Aalameen",
+   "ayahs": [
+    2
+   ],
+   "script": "Lesson seven. Alhamdu lillahi Rabbil-'Aalameen. All praise belongs to Allah, Lord of all the worlds.\n\nWhat is hamd? Hamd combines praise and gratitude. Shukr is usually used for thanking someone for a blessing, but hamd is broader. Allah is praised for who He is, for His perfect names and attributes, and for His blessings. He deserves praise in every circumstance.\n\nEvery ability and every blessing ultimately comes from Allah: life, health, understanding, family, provision, and opportunity. Recognising this protects the heart from arrogance, and nurtures gratitude.\n\nRabb includes the meanings of Lord, Master, Owner, Sustainer, and the One who manages and nurtures creation. Allah did not simply create the universe and leave it. All affairs remain under His knowledge, His power, and His care.\n\nAl-'Aalameen means the worlds: every category of creation. Human beings, jinn, angels, and the whole created order are all under His lordship, and creation itself points to its Creator.\n\nPraising Allah does not mean pretending that pain is not real. A believer may grieve, seek help, and ask for relief, while still knowing that Allah is worthy of praise, and that His wisdom is complete."
+  },
+  {
+   "id": "08",
+   "label": "Lesson 8",
+   "title": "Ar-Rahmanir-Raheem, Maliki Yawmid-Deen",
+   "ayahs": [
+    3,
+    4
+   ],
+   "script": "Lesson eight. Ar-Rahmanir-Raheem. Maliki Yawmid-Deen. The Most Compassionate, the Most Merciful. Master of the Day of Recompense.\n\nThe repetition of the names of mercy reminds us how vast Allah's mercy is. Then the mention of the Day of Recompense reminds us that life has accountability. Islam balances hope in Allah's mercy with awareness of His judgement.\n\nMalik means Master, or Owner. Yawm ad-Deen is the Day of Recompense, when people are judged for their deeds. Allah is Master of every day, but this Day is singled out, because on it every worldly claim to power and ownership will be shown to be temporary.\n\nWealth, titles, influence, and social position will give no one independent authority before Allah. Every person is accountable, and no injustice is hidden from Him.\n\nSo a believer reviews their own life while there is still time to change: their prayers, their dealings, their family responsibilities, how they treat others, and their repentance. This reflection should lead to action, not despair.\n\nRemembering mercy protects us from despair. Remembering judgement protects us from carelessness. And between the two, the believer asks Allah for forgiveness, and strives to put things right."
+  },
+  {
+   "id": "09",
+   "label": "Lesson 9",
+   "title": "Iyyaka Na'budu Wa Iyyaka Nasta'een",
+   "ayahs": [
+    5
+   ],
+   "script": "Lesson nine. Iyyaka na'budu wa iyyaka nasta'een. You alone we worship, and You alone we ask for help.\n\nIn Arabic, the words You alone come before the verbs. This conveys exclusivity: worship is directed to Allah alone, and our ultimate reliance is upon Him alone. It is a declaration of Tawheed, and of sincerity.\n\nWorship is not limited to ritual prayer. It includes every act of the heart, the tongue, and the body that Allah loves and is pleased with: prayer, fasting, dua, charity, honesty, kindness to parents, fulfilling trusts, and avoiding what Allah has forbidden.\n\nNasta'een means we seek help. We need Allah's help to worship Him, to resist sin, to remain patient, and to act on what we know. A believer never becomes self-sufficient from Allah.\n\nDoes this mean we cannot ask people for help? No. Asking people for ordinary help within their ability, such as medical care, advice, or practical support, is permissible. We use lawful means, while knowing that all power and every outcome is ultimately in Allah's hands.\n\nNotice that worship comes before asking for help. The verse joins our purpose with our need. In Surah Adh-Dhariyat, Allah tells us that jinn and humans were created to worship Him, and so we ask Him to enable us to fulfil that purpose. In the Hadith Qudsi, Allah describes this verse as a matter between Him and His servant, and says His servant will have what he asks."
+  },
+  {
+   "id": "10",
+   "label": "Lesson 10",
+   "title": "Ihdinas-Siratal-Mustaqeem",
+   "ayahs": [
+    6
+   ],
+   "script": "Lesson ten. Ihdinas-Siratal-Mustaqeem. Guide us to the Straight Path.\n\nIhdina means guide us. The request includes showing us the truth, helping us recognise it, enabling us to follow it, increasing us in guidance, and keeping us steadfast until death.\n\nA Muslim never outgrows the need for guidance. We need it to preserve the faith we have, to grow in knowledge, to act on what we learn, to avoid sin, and to stay firm as our circumstances change.\n\nThe Straight Path is Allah's guidance: sincere worship of Him alone, following His revelation and the authentic Sunnah, fulfilling our obligations, avoiding what is prohibited, and living with righteousness and good character.\n\nA well-known narration describes Islam as a straight path with walls on either side, and open doors along those walls. The image teaches that Allah's guidance is clear, while forbidden paths can tempt people away from it. The Quran calls us along the path, and reminders warn us not to cross its limits.\n\nKnowing what is right is not the same as doing it. So we ask Allah for knowledge, sincerity, strength, and steadfastness. When we fall short, we repent and return, rather than giving in to despair.\n\nAs Allah teaches us in Surah Aal 'Imran: Our Lord, do not let our hearts deviate after You have guided us, and grant us mercy from Yourself. Indeed, You are the Bestower."
+  },
+  {
+   "id": "11",
+   "label": "Lesson 11",
+   "title": "The Favoured Path",
+   "ayahs": [
+    7
+   ],
+   "script": "Lesson eleven. The favoured path, not the path of anger or misguidance.\n\nSiratal-ladhina an'amta 'alayhim, ghayril-maghdubi 'alayhim, wa lad-dalleen. The path of those upon whom You have bestowed favour, not those who have earned anger, nor those who are astray.\n\nWho are those favoured by Allah? Ibn Kathir connects this verse to Surah An-Nisa, verse sixty-nine: whoever obeys Allah and the Messenger will be with the Prophets, the truthful, the martyrs, and the righteous. These are the best of companions, and we ask to follow their way.\n\nAllah chose the Prophets to receive revelation and guide humanity, and their lives show trust, patience, and devotion. The truthful are people of deep sincerity and firm faith. The martyrs are those granted that rank by Allah. And the righteous are those who strive to obey Allah and live uprightly.\n\nThe traditional explanation cited by Ibn Kathir associates those who earned anger with people who knew the truth but rejected it, or failed to follow it. The lesson is that knowledge must lead to humility and action. And it associates those who went astray with people who lost the correct guidance. Sincerity alone is not enough if belief and practice are not grounded in revelation and sound knowledge.\n\nThese descriptions are not permission to mistreat or stereotype anyone. The Quran calls Muslims to justice. They are warnings about paths and conduct, and individuals are judged by Allah, who knows their hearts.\n\nSo there are two dangers: knowing the truth but refusing to act on it, and acting sincerely without sound knowledge. We ask Allah for both: beneficial knowledge, and the ability to act upon it."
+  },
+  {
+   "id": "12",
+   "label": "Closing",
+   "title": "Ameen and the Complete Message",
+   "ayahs": [],
+   "script": "Closing. Ameen, and the complete message of Al-Fatihah.\n\nAmeen means: O Allah, answer our supplication. It is not one of the seven verses. It is a supplication said after completing the Surah, asking Allah to accept what we have asked.\n\nAuthentic narrations in Sahih al-Bukhari and Sahih Muslim encourage saying Ameen with the congregation, and mention the virtue of one's Ameen coinciding with the Ameen of the angels, with forgiveness for previous sins.\n\nLook at the whole Surah as one movement. It begins by naming Allah and recognising His mercy. It praises Him as Lord of all the worlds. It remembers the Day of Recompense. It declares exclusive worship and reliance. It asks for the Straight Path. And it names the path of those favoured by Allah, while seeking protection from anger and misguidance.\n\nHere is a practical way to recite. When you say Alhamdulillah, remember His blessings. At Ar-Rahmanir-Raheem, remember His mercy. At Maliki Yawmid-Deen, remember accountability. At Iyyaka na'budu, renew your sincerity. At Iyyaka nasta'een, ask for His help. At Ihdinas-Siratal-Mustaqeem, ask for guidance in your beliefs and your daily decisions. And at the final verse, ask to follow the righteous.\n\nThe aim is not merely to finish the Tafsir. It is to understand the words we recite in every prayer, to live by them, and to return to Allah whenever we fall short. Before or after your next prayer, choose one phrase from Al-Fatihah, and reflect on how it should shape your actions today.\n\nMay Allah make the Quran the light of our hearts, guide us to the Straight Path, and keep us steadfast upon it. Ameen."
+  }
+ ]
 }

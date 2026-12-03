@@ -1,0 +1,94 @@
+import React from 'react';
+import { ScrollView, View, Text, Pressable, Image, StyleSheet } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
+import { C, F } from '../theme';
+import { T, Icon, IconButton, PlayIcon, PauseIcon } from '../ui';
+import { liveSurahs, playableLessons, covers } from '../catalog';
+import { usePlayer } from '../player';
+
+const fatiha = liveSurahs[1];
+const cardTints = [['#2D4A44', '#162320', '#BFE3D2'], ['#5A3B2C', '#21170F', '#F3D9A4'], ['#2F3556', '#14162A', '#C9CCF2']];
+
+export default function Home({ nav }) {
+  const p = usePlayer();
+  const tracks = playableLessons(fatiha);
+  const cur = p.current;
+  const progress = cur && p.status.duration ? p.status.currentTime / p.status.duration : 0;
+  const left = cur && p.status.duration ? Math.ceil((p.status.duration - p.status.currentTime) / 60) : null;
+  return (
+    <ScrollView contentContainerStyle={{ paddingBottom: 32 }}>
+      <View style={st.top}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+          <LinearGradient colors={[C.gold, '#B9835A']} style={st.logo}><Icon name="book" size={18} color={C.onGold} width={2} /></LinearGradient>
+          <Text style={{ fontFamily: F.display, fontSize: 20, color: C.text }}>Beyond the Ayah</Text>
+        </View>
+        <IconButton name="user" label="Profile" onPress={() => nav.push('Account')} style={st.ring} size={20} />
+      </View>
+      <View style={{ paddingHorizontal: 20, paddingTop: 18 }}>
+        <Text style={T.muted}>Assalamu alaikum</Text>
+        <Text style={[T.h1, { marginTop: 4, lineHeight: 34 }]}>Understand what you recite.</Text>
+      </View>
+
+      <Pressable onPress={() => (cur ? nav.push('Player') : p.playQueue(tracks, 0))} accessibilityRole="button">
+        <LinearGradient colors={[C.plum, C.plumDeep, '#14151B']} start={{ x: 1, y: 0 }} end={{ x: 0, y: 1 }} style={st.hero}>
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 12 }}>
+            <View style={{ flex: 1 }}>
+              <Text style={T.eyebrow}>{cur ? 'Continue listening' : 'Start here'}</Text>
+              <Text style={[T.h2, { marginTop: 8, fontSize: 18 }]} numberOfLines={2}>{cur ? cur.title : 'Al-Fatihah · Introduction'}</Text>
+              <Text style={[T.muted, { marginTop: 4 }]}>{cur ? `${cur.subtitle}${left ? ` · ${left} min left` : ''}` : 'The Opening · 7 ayahs'}</Text>
+            </View>
+            <Image source={covers['001']} style={{ width: 64, height: 64, borderRadius: 14 }} />
+          </View>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 18 }}>
+            <Pressable accessibilityRole="button" accessibilityLabel={p.status.playing ? 'Pause' : 'Play'}
+              onPress={() => (cur ? p.toggle() : p.playQueue(tracks, 0))} style={st.play}>
+              {p.status.playing ? <PauseIcon /> : <PlayIcon />}
+            </Pressable>
+            <View style={st.track}><View style={[st.fill, { width: `${Math.round(progress * 100)}%` }]} /></View>
+          </View>
+        </LinearGradient>
+      </Pressable>
+
+      <View style={st.rowHead}>
+        <Text style={T.h2}>Start with Al-Fatihah</Text>
+        <Pressable onPress={() => nav.push('Surah', { n: 1 })} hitSlop={10}><Text style={{ fontFamily: F.medium, color: C.gold, fontSize: 13 }}>See all</Text></Pressable>
+      </View>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 20, gap: 12 }}>
+        {fatiha.lessons.map((l, i) => {
+          const [a, b, ink] = cardTints[i % 3];
+          const ay = l.ayahs[0] ? fatiha.ayahs[l.ayahs[0] - 1] : null;
+          return (
+            <Pressable key={l.id} onPress={() => nav.push('Surah', { n: 1 })} style={{ width: 150 }}>
+              <LinearGradient colors={[a, b]} style={st.card}>
+                <Text style={[T.arabic, { color: ink, fontSize: 22, lineHeight: 34 }]} numberOfLines={2}>{ay ? ay.arabic : 'الفاتحة'}</Text>
+                <Text style={{ fontFamily: F.medium, fontSize: 11, color: ink }}>{l.label}{l.hasAudio ? '' : ' · soon'}</Text>
+              </LinearGradient>
+              <Text style={[T.body, { fontFamily: F.semi, marginTop: 8 }]} numberOfLines={2}>{l.title}</Text>
+            </Pressable>
+          );
+        })}
+      </ScrollView>
+
+      <Text style={[T.h2, { paddingHorizontal: 20, marginTop: 24, marginBottom: 10 }]}>Browse</Text>
+      <View style={{ flexDirection: 'row', gap: 12, paddingHorizontal: 20 }}>
+        {[['114', 'Surahs', 'surahs'], ['30', 'Juz', 'juz']].map(([n, l, tab]) => (
+          <Pressable key={l} onPress={() => nav.tab('Browse', { tab })} style={st.tile}>
+            <Text style={{ fontFamily: F.semi, fontSize: 22, color: C.text }}>{n}</Text><Text style={T.muted}>{l}</Text>
+          </Pressable>
+        ))}
+      </View>
+    </ScrollView>
+  );
+}
+const st = StyleSheet.create({
+  top: { paddingHorizontal: 20, paddingTop: 12, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  logo: { width: 32, height: 32, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
+  ring: { borderWidth: 1, borderColor: C.line, backgroundColor: C.surface },
+  hero: { marginHorizontal: 20, marginTop: 18, borderRadius: 24, padding: 18, borderWidth: 1, borderColor: C.line },
+  play: { width: 48, height: 48, borderRadius: 24, backgroundColor: C.text, alignItems: 'center', justifyContent: 'center' },
+  track: { flex: 1, height: 4, borderRadius: 2, backgroundColor: C.line },
+  fill: { height: 4, borderRadius: 2, backgroundColor: C.gold },
+  rowHead: { paddingHorizontal: 20, paddingTop: 24, paddingBottom: 10, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' },
+  card: { height: 140, borderRadius: 20, padding: 14, justifyContent: 'space-between' },
+  tile: { flex: 1, borderRadius: 18, backgroundColor: C.surface, borderWidth: 1, borderColor: C.line, padding: 14 },
+});

@@ -1,0 +1,92 @@
+import React, { useEffect, useState } from 'react';
+import { View, Text, Pressable, Image, StyleSheet, BackHandler, ActivityIndicator } from 'react-native';
+import { StatusBar } from 'expo-status-bar';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
+import { useFonts, Inter_400Regular, Inter_500Medium, Inter_600SemiBold } from '@expo-google-fonts/inter';
+import { Fraunces_500Medium } from '@expo-google-fonts/fraunces';
+import { Amiri_400Regular } from '@expo-google-fonts/amiri';
+import { C, F } from './src/theme';
+import { Icon, PlayIcon, PauseIcon } from './src/ui';
+import { PlayerProvider, usePlayer } from './src/player';
+import { supabase } from './src/supabase';
+import Home from './src/screens/Home';
+import Browse from './src/screens/Browse';
+import Surah from './src/screens/Surah';
+import Player from './src/screens/Player';
+import Account from './src/screens/Account';
+
+const SCREENS = { Home, Browse, Surah, Player, Account };
+const TABS = [['Home', 'home', 'Home'], ['Browse', 'list', 'Browse'], ['Downloads', 'download', 'Downloads'], ['Account', 'user', 'Profile']];
+
+function Shell() {
+  const p = usePlayer();
+  const [stack, setStack] = useState([{ name: 'Home' }]);
+  const [user, setUser] = useState(null);
+  const top = stack[stack.length - 1];
+  const nav = {
+    push: (name, params) => setStack((s) => [...s, { name, params }]),
+    back: () => setStack((s) => (s.length > 1 ? s.slice(0, -1) : s)),
+    tab: (name, params) => setStack([{ name, params }]),
+  };
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data }) => setUser(data.session?.user ?? null));
+    const { data } = supabase.auth.onAuthStateChange((_e, session) => setUser(session?.user ?? null));
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      let handled = false;
+      setStack((s) => { if (s.length > 1) { handled = true; return s.slice(0, -1); } return s; });
+      return handled;
+    });
+    return () => { data.subscription.unsubscribe(); sub.remove(); };
+  }, []);
+  const Screen = SCREENS[top.name];
+  const isPlayer = top.name === 'Player';
+  const showChrome = !isPlayer && top.name !== 'Account';
+  const activeTab = top.name === 'Browse' ? (top.params?.tab === 'downloads' ? 'Downloads' : 'Browse') : stack[0].name === 'Browse' ? 'Browse' : top.name === 'Account' ? 'Account' : 'Home';
+  return (
+    <SafeAreaView style={{ flex: 1, backgroundColor: C.bg }} edges={['top', 'bottom']}>
+      <StatusBar style="light" />
+      <View style={{ flex: 1 }}>
+        <Screen key={stack.length + top.name + JSON.stringify(top.params || {})} nav={nav} params={top.params || {}} user={user} />
+      </View>
+      {showChrome && p.current && (
+        <Pressable onPress={() => nav.push('Player')} style={st.mini} accessibilityRole="button" accessibilityLabel="Open player">
+          <Image source={p.current.cover} style={{ width: 40, height: 40, borderRadius: 10 }} />
+          <View style={{ flex: 1 }}>
+            <Text numberOfLines={1} style={{ fontFamily: F.semi, fontSize: 13, color: C.text }}>{p.current.title}</Text>
+            <Text numberOfLines={1} style={{ fontFamily: F.body, fontSize: 11, color: C.muted }}>{p.current.subtitle}</Text>
+          </View>
+          <Pressable onPress={p.toggle} style={{ width: 44, height: 44, alignItems: 'center', justifyContent: 'center' }} accessibilityLabel={p.status.playing ? 'Pause' : 'Play'}>
+            {p.status.playing ? <PauseIcon color={C.text} /> : <PlayIcon color={C.text} />}
+          </Pressable>
+          <View style={[st.miniBar, { width: `${p.status.duration ? (p.status.currentTime / p.status.duration) * 100 : 0}%` }]} />
+        </Pressable>
+      )}
+      {showChrome && (
+        <View style={st.tabs}>
+          {TABS.map(([key, icon, label]) => {
+            const on = activeTab === key;
+            return (
+              <Pressable key={key} accessibilityRole="tab" accessibilityState={{ selected: on }} style={st.tab}
+                onPress={() => (key === 'Downloads' ? nav.tab('Browse', { tab: 'downloads' }) : key === 'Account' ? nav.push('Account') : nav.tab(key))}>
+                <Icon name={icon} size={22} color={on ? C.gold : C.faint} />
+                <Text style={{ fontFamily: F.medium, fontSize: 11, color: on ? C.gold : C.faint }}>{label}</Text>
+              </Pressable>
+            );
+          })}
+        </View>
+      )}
+    </SafeAreaView>
+  );
+}
+
+export default function App() {
+  const [loaded] = useFonts({ Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Fraunces_500Medium, Amiri_400Regular });
+  if (!loaded) return <View style={{ flex: 1, backgroundColor: C.bg, alignItems: 'center', justifyContent: 'center' }}><ActivityIndicator color={C.gold} /></View>;
+  return <SafeAreaProvider><PlayerProvider><Shell /></PlayerProvider></SafeAreaProvider>;
+}
+const st = StyleSheet.create({
+  mini: { marginHorizontal: 12, marginBottom: 8, height: 60, borderRadius: 16, backgroundColor: C.surface2, borderWidth: 1, borderColor: '#2E3039', flexDirection: 'row', alignItems: 'center', gap: 12, paddingLeft: 10, paddingRight: 4, overflow: 'hidden' },
+  miniBar: { position: 'absolute', left: 0, bottom: 0, height: 2, backgroundColor: C.gold },
+  tabs: { height: 68, backgroundColor: '#0F1015', borderTopWidth: 1, borderTopColor: '#1F2027', flexDirection: 'row' },
+  tab: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 4 },
+});
