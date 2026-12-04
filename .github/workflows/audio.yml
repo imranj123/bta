@@ -39,3 +39,5 @@ jobs:
           exclude: |
             **/.git*
             **/.git*/**
+            art/**
+            samples/**
