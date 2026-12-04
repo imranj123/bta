@@ -5,7 +5,9 @@ Each lesson script is split into paragraph groups (~600 chars). Every chunk is r
 same voice and direction, then joined with natural pauses and loudness-normalised.
 Writes public/audio/<surah>/tafsir/<id>.mp3
 """
-import argparse, base64, glob, json, os, subprocess, time, urllib.request
+import argparse, base64, glob, hashlib, json, os, subprocess, time, urllib.request
+
+CACHE = '.tts-cache'  # finished chunks are kept here so a stopped run can resume
 
 # One model only: a fallback model would change the voice.
 MODELS = ["gemini-3.1-flash-tts-preview"]
@@ -31,6 +33,18 @@ def chunks(script):
 
 
 def tts(text, voice, key, style):
+    h = hashlib.sha1(f"{MODELS[0]}|{voice}|{style}|{text}".encode()).hexdigest()
+    cached = os.path.join(CACHE, h + ".pcm")
+    if os.path.exists(cached):
+        print("    cached")
+        return open(cached, "rb").read()
+    pcm = _tts(text, voice, key, style)
+    os.makedirs(CACHE, exist_ok=True)
+    open(cached, "wb").write(pcm)
+    return pcm
+
+
+def _tts(text, voice, key, style):
     body = {"contents": [{"parts": [{"text": f"{style}\n\n{text}"}]}],
             "generationConfig": {"responseModalities": ["AUDIO"], "temperature": 0.6,
                                  "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}

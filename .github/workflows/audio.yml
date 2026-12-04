@@ -16,10 +16,23 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Restore finished voice chunks
+        uses: actions/cache/restore@v4
+        with:
+          path: .tts-cache
+          key: tts-${{ github.run_id }}
+          restore-keys: tts-
       - name: Tafsir (Gemini TTS)
+        id: tafsir
         if: inputs.lessons != 'none'
         env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
         run: python scripts/generate_tafsir.py --surah "${{ inputs.surah }}" --lessons "${{ inputs.lessons }}" --voice "${{ inputs.voice }}" --style "${{ inputs.style }}" --samples "${{ inputs.samples }}"
+      - name: Save finished voice chunks (even if the run stopped)
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .tts-cache
+          key: tts-${{ github.run_id }}
       - name: Recitation (Mishary Alafasy)
         if: inputs.recitation != '0'
         run: scripts/fetch_recitation.sh "${{ inputs.surah }}" "${{ inputs.recitation }}" && python scripts/fetch_ayahs.py "${{ inputs.surah }}" "${{ inputs.recitation }}"
