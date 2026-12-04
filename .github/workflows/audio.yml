@@ -4,10 +4,10 @@ on:
     inputs:
       surah: { description: "Surah number (3 digits)", default: "001" }
       lessons: { description: "Lesson ids, comma separated, or all", default: "00" }
-      voice: { description: "Gemini voice", default: "Charon" }
+      voice: { description: "Gemini voice", default: "Sulafat" }
       style: { description: "Voice direction (blank = default)", default: "" }
       samples: { description: "Voices to sample, comma separated (blank = none)", default: "" }
-      recitation: { description: "Also fetch Mishary recitation (ayah count, 0 = skip)", default: "0" }
+      recitation: { description: "Ayah range for Arabic text + Mishary recitation, e.g. 1-7 (0 = skip)", default: "0" }
 permissions:
   contents: write
 jobs:
@@ -22,11 +22,11 @@ jobs:
         run: python scripts/generate_tafsir.py --surah "${{ inputs.surah }}" --lessons "${{ inputs.lessons }}" --voice "${{ inputs.voice }}" --style "${{ inputs.style }}" --samples "${{ inputs.samples }}"
       - name: Recitation (Mishary Alafasy)
         if: inputs.recitation != '0'
-        run: scripts/fetch_recitation.sh "${{ inputs.surah }}" "${{ inputs.recitation }}"
+        run: scripts/fetch_recitation.sh "${{ inputs.surah }}" "${{ inputs.recitation }}" && python scripts/fetch_ayahs.py "${{ inputs.surah }}" "${{ inputs.recitation }}"
       - name: Commit audio
         run: |
           git config user.name "bta-bot"; git config user.email "bta-bot@users.noreply.github.com"
-          git add public && git commit -m "Audio: surah ${{ inputs.surah }} lessons ${{ inputs.lessons }} (${{ inputs.voice }})" || echo "nothing new"
+          git add public content && git commit -m "Audio: surah ${{ inputs.surah }} lessons ${{ inputs.lessons }} (${{ inputs.voice }})" || echo "nothing new"
           git push
       - name: Upload to bta.thedifferencedigital.com
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
