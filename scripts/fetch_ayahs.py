@@ -12,7 +12,8 @@ for x in ayahs:
         t = x["text"]
         # The API prefixes ayah 1 of most surahs with the Basmalah; keep only the ayah itself.
         if x["numberInSurah"] == 1 and int(s) not in (1, 9):
-            t = t.replace("بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ", "").strip()
+            w = t.split()
+            if len(w) > 4 and w[0].startswith("بِسْمِ"): t = " ".join(w[4:])
         data[str(x["numberInSurah"])] = t
 json.dump(data, open(path, "w"), ensure_ascii=False, indent=1)
 print(f"{len(data)} ayahs in {path}")
