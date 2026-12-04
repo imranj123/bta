@@ -1,0 +1,16 @@
+"""Build app/src/catalog.json from content/*.json (scripts stripped), Arabic text and available audio."""
+import glob, json, os
+out = []
+for f in sorted(glob.glob("content/[0-9][0-9][0-9]-*.json")):
+    c = json.load(open(f)); s = f"{c['surah']:03d}"
+    arabic = json.load(open(f"content/quran/{s}.json")) if os.path.exists(f"content/quran/{s}.json") else {}
+    for a in c["ayahs"]:
+        if str(a["n"]) in arabic: a["arabic"] = arabic[str(a["n"])]
+    for l in c["lessons"]:
+        l.pop("script", None)
+        l["hasAudio"] = os.path.exists(f"public/audio/{s}/tafsir/{l['id']}.mp3")
+    c["hasRecitation"] = os.path.exists(f"public/audio/{s}/recitation/alafasy/full.mp3")
+    out.append(c)
+json.dump({"audioBase": "https://bta.thedifferencedigital.com/audio", "surahs": out},
+          open("app/src/catalog.json", "w"), ensure_ascii=False, indent=1)
+print([(c["name"], sum(l["hasAudio"] for l in c["lessons"]), len(c["ayahs"])) for c in out])

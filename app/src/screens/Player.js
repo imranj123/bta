@@ -6,6 +6,7 @@ import { T, IconButton, PlayIcon, PauseIcon, fmt } from '../ui';
 import { liveSurahs, recitationTrack } from '../catalog';
 import { usePlayer } from '../player';
 import Seeker from '../Seeker';
+import Art from '../Art';
 import { ease, FadeIn } from '../motion';
 
 export default function Player({ nav }) {
@@ -33,7 +34,7 @@ export default function Player({ nav }) {
           <View style={{ width: 44 }} />
         </View>
         <Animated.View style={{ marginTop: 16, transform: [{ scale: art_v.interpolate({ inputRange: [0, 1], outputRange: [0.9, 1] }) }], shadowColor: '#000', shadowOpacity: 0.5, shadowRadius: 30, shadowOffset: { width: 0, height: 18 }, elevation: 16, borderRadius: 24 }}>
-          <Image source={t.cover} style={{ width: art, height: art, borderRadius: 24 }} />
+          <Art source={t.cover} surah={t.surah} size={art} radius={24} />
         </Animated.View>
         <FadeIn key={t.key} delay={150} style={{ alignSelf: 'stretch', marginTop: 18 }}>
           <Text style={T.eyebrow}>{t.kind === 'tafsir' ? t.subtitle.split(' · ')[1] : 'Recitation'}</Text>
@@ -42,7 +43,6 @@ export default function Player({ nav }) {
         </FadeIn>
         <Seeker position={pos} duration={dur} onSeek={p.seekTo} />
         <View style={st.controls}>
-          <IconButton label="Playback speed" onPress={p.cycleRate}><Text style={{ fontFamily: F.semi, color: C.text, fontSize: 13 }}>{p.rate}x</Text></IconButton>
           <IconButton name="rewind" size={22} label="Back 15 seconds" onPress={() => p.seekBy(-15)} />
           <IconButton name="prev" size={26} label="Previous" onPress={p.prev} />
           <Pressable onPress={p.toggle} style={st.big} accessibilityRole="button" accessibilityLabel={p.status.playing ? 'Pause' : 'Play'}>
@@ -53,7 +53,7 @@ export default function Player({ nav }) {
         </View>
         {ayah && (
           <Pressable onPress={() => p.playQueue([recitationTrack(s, ayah.n), ...p.queue.slice(p.index)], 0)} style={st.ayah} accessibilityRole="button" accessibilityLabel={`Hear ayah ${ayah.n} recited`}>
-            <Text style={[T.arabic, { fontSize: 22, lineHeight: 38, textAlign: 'center' }]}>{ayah.arabic}</Text>
+            <Text style={[ayah.arabic ? T.arabic : T.body, { fontSize: ayah.arabic ? 22 : 15, lineHeight: 38, textAlign: 'center', color: C.goldSoft }]}>{ayah.arabic || ayah.translit}</Text>
             <Text style={[T.small, { color: C.muted, textAlign: 'center', marginTop: 4 }]}>Ayah {ayah.n} · {ayah.translation}</Text>
             <Text style={{ fontFamily: F.medium, color: C.gold, fontSize: 12, textAlign: 'center', marginTop: 8 }}>Tap to hear it recited</Text>
           </Pressable>
@@ -69,7 +69,7 @@ const st = StyleSheet.create({
   top: { alignSelf: 'stretch', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingTop: 12 },
   bar: { height: 4, borderRadius: 2, backgroundColor: '#2E2C3C' },
   fill: { height: 4, borderRadius: 2, backgroundColor: C.gold },
-  controls: { alignSelf: 'stretch', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 8 },
+  controls: { alignSelf: 'stretch', flexDirection: 'row', justifyContent: 'space-evenly', alignItems: 'center', marginTop: 8 },
   big: { width: 72, height: 72, borderRadius: 36, backgroundColor: C.text, alignItems: 'center', justifyContent: 'center' },
   ayah: { alignSelf: 'stretch', marginTop: 16, borderRadius: 16, backgroundColor: '#1D1C27', borderWidth: 1, borderColor: '#2E2C3C', padding: 14 },
   next: { marginTop: 14, fontFamily: F.body, fontSize: 12, color: C.muted, backgroundColor: '#1D1C27', borderRadius: 14, paddingHorizontal: 12, paddingVertical: 6, overflow: 'hidden' },

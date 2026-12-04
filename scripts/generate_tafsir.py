@@ -7,7 +7,8 @@ Writes public/audio/<surah>/tafsir/<id>.mp3
 """
 import argparse, base64, glob, json, os, subprocess, time, urllib.request
 
-MODELS = ["gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts"]
+# One model only: a fallback model would change the voice.
+MODELS = ["gemini-3.1-flash-tts-preview"]
 VOICE = "Sulafat"
 STYLE = ("Read this as a warm, gentle woman with a soft Middle Eastern (Levantine Arabic) accent, a calm and "
          "reflective Quran teacher. Keep exactly the same voice, pitch, pace and energy throughout; do not speed up, "
@@ -35,7 +36,7 @@ def tts(text, voice, key, style):
                                  "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}
     last = None
     for model in MODELS:
-        for attempt in range(4):
+        for attempt in range(12):
             req = urllib.request.Request(
                 f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
                 data=json.dumps(body).encode(), headers={"Content-Type": "application/json", "x-goog-api-key": key})
@@ -52,9 +53,10 @@ def tts(text, voice, key, style):
                 return pcm
             except Exception as e:
                 last = e
-                msg = e.read().decode()[:300] if hasattr(e, "read") else str(e)
-                print(f"    {model} attempt {attempt+1} failed: {msg}")
-                time.sleep(6 * (attempt + 1))
+                code = getattr(e, "code", "")
+                msg = " ".join(e.read().decode().split())[:200] if hasattr(e, "read") else str(e)
+                print(f"    attempt {attempt+1} failed {code}: {msg}")
+                time.sleep(min(30 * (attempt + 1), 180) if code in (429, 500, 503) else 8)
     raise SystemExit(f"TTS failed: {last}")
 
 

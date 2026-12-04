@@ -168,7 +168,77 @@
      "hasAudio": true
     }
    ],
-   "cover": "001"
+   "hasRecitation": true
+  },
+  {
+   "surah": 2,
+   "slug": "al-baqarah",
+   "name": "Al-Baqarah",
+   "arabicName": "البقرة",
+   "meaning": "The Cow",
+   "ayahCount": 286,
+   "juz": [
+    1,
+    2,
+    3
+   ],
+   "revelation": "Medinan",
+   "source": "Based on Tafsir Ibn Kathir (Abridged), explained in simple, conversational language.",
+   "ayahs": [
+    {
+     "n": 1,
+     "translit": "Alif Lam Meem",
+     "translation": "Alif, Lam, Meem."
+    },
+    {
+     "n": 2,
+     "translit": "Dhalikal-Kitabu la rayba feeh, hudal-lil-muttaqeen",
+     "translation": "This is the Book about which there is no doubt, a guidance for those conscious of Allah."
+    },
+    {
+     "n": 3,
+     "translit": "Alladheena yu'minoona bil-ghaybi wa yuqeemoonas-salata wa mimma razaqnahum yunfiqoon",
+     "translation": "Who believe in the unseen, establish prayer, and spend out of what We have provided for them."
+    },
+    {
+     "n": 4,
+     "translit": "Walladheena yu'minoona bima unzila ilayka wa ma unzila min qablik, wa bil-akhirati hum yooqinoon",
+     "translation": "And who believe in what has been revealed to you, and what was revealed before you, and of the Hereafter they are certain."
+    },
+    {
+     "n": 5,
+     "translit": "Ula'ika 'ala hudam-mir-Rabbihim, wa ula'ika humul-muflihoon",
+     "translation": "Those are upon guidance from their Lord, and it is those who are successful."
+    },
+    {
+     "n": 6,
+     "translit": "Innal-ladheena kafaroo sawa'un 'alayhim a-andhartahum am lam tundhirhum la yu'minoon",
+     "translation": "Indeed, those who disbelieve — it is all the same for them whether you warn them or do not warn them; they will not believe."
+    },
+    {
+     "n": 7,
+     "translit": "Khatamallahu 'ala quloobihim wa 'ala sam'ihim, wa 'ala absarihim ghishawah, wa lahum 'adhabun 'azeem",
+     "translation": "Allah has set a seal upon their hearts and upon their hearing, and over their vision is a covering. And for them is a great punishment."
+    }
+   ],
+   "lessons": [
+    {
+     "id": "01",
+     "label": "Lesson 1",
+     "title": "The Qualities of a Believer and the Warning of a Closed Heart",
+     "ayahs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "hasAudio": false
+    }
+   ],
+   "hasRecitation": false
   }
  ]
 }

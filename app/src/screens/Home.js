@@ -6,6 +6,7 @@ import { T, Icon, IconButton, PlayIcon, PauseIcon } from '../ui';
 import { liveSurahs, playableLessons, covers, artFor } from '../catalog';
 import { usePlayer } from '../player';
 import { FadeIn, PressScale } from '../motion';
+import Art from '../Art';
 
 const fatiha = liveSurahs[1];
 const cardTints = [['#2D4A44', '#162320', '#BFE3D2'], ['#5A3B2C', '#21170F', '#F3D9A4'], ['#2F3556', '#14162A', '#C9CCF2']];
@@ -38,7 +39,7 @@ export default function Home({ nav }) {
               <Text style={[T.h2, { marginTop: 8, fontSize: 18 }]} numberOfLines={2}>{cur ? cur.title : 'Al-Fatihah · Introduction'}</Text>
               <Text style={[T.muted, { marginTop: 4 }]}>{cur ? `${cur.subtitle}${left ? ` · ${left} min left` : ''}` : 'The Opening · 7 ayahs'}</Text>
             </View>
-            <Image source={cur ? cur.cover : covers['001']} style={{ width: 64, height: 64, borderRadius: 14 }} />
+            <Art source={cur ? cur.cover : covers['001']} surah={cur ? cur.surah : 1} size={64} radius={14} />
           </View>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 18 }}>
             <Pressable accessibilityRole="button" accessibilityLabel={p.status.playing ? 'Pause' : 'Play'}
@@ -60,7 +61,7 @@ export default function Home({ nav }) {
           return (
             <FadeIn key={l.id} delay={320 + i * 70} from={20}><PressScale onPress={() => nav.push('Surah', { n: 1 })} style={{ width: 150 }}>
               <View style={st.card}>
-                <Image source={artFor(1, l)} resizeMode="cover" style={{ position: 'absolute', top: 0, left: 0, width: 150, height: 150 }} />
+                <Art source={artFor(1, l)} surah={1} size={150} radius={20} style={{ position: 'absolute', top: 0, left: 0 }} />
                 <LinearGradient colors={['transparent', 'rgba(11,12,16,0.85)']} style={[StyleSheet.absoluteFill, { borderRadius: 20 }]} />
                 <View style={{ flex: 1 }} />
                 <Text style={{ fontFamily: F.semi, fontSize: 11, color: ink }}>{l.label}</Text>
@@ -70,6 +71,22 @@ export default function Home({ nav }) {
           );
         })}
       </ScrollView></FadeIn>
+
+      <FadeIn delay={440}>
+        <Text style={[T.h2, { paddingHorizontal: 20, marginTop: 24, marginBottom: 10 }]}>Continue the journey</Text>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 20, gap: 12 }}>
+          {Object.values(liveSurahs).filter((s) => s.surah !== 1).map((s) => {
+            const n = s.lessons.filter((l) => l.hasAudio).length;
+            return (
+              <PressScale key={s.surah} onPress={() => nav.push('Surah', { n: s.surah })} style={{ width: 150 }}>
+                <Art source={covers[String(s.surah).padStart(3, '0')]} surah={s.surah} size={150} radius={20} />
+                <Text style={[T.body, { fontFamily: F.semi, marginTop: 8 }]}>{s.name}</Text>
+                <Text style={T.small}>{n} lesson{n === 1 ? '' : 's'} · more coming</Text>
+              </PressScale>
+            );
+          })}
+        </ScrollView>
+      </FadeIn>
 
       <FadeIn delay={520}><Text style={[T.h2, { paddingHorizontal: 20, marginTop: 24, marginBottom: 10 }]}>Browse</Text>
       <View style={{ flexDirection: 'row', gap: 12, paddingHorizontal: 20 }}>

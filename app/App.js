@@ -10,6 +10,7 @@ import { Icon, PlayIcon, PauseIcon } from './src/ui';
 import { PlayerProvider, usePlayer } from './src/player';
 import { supabase } from './src/supabase';
 import { ScreenTransition } from './src/motion';
+import Art from './src/Art';
 import Home from './src/screens/Home';
 import Browse from './src/screens/Browse';
 import Surah from './src/screens/Surah';
@@ -53,7 +54,7 @@ function Shell() {
       </View>
       {showChrome && p.current && (
         <Pressable onPress={() => nav.push('Player')} style={st.mini} accessibilityRole="button" accessibilityLabel="Open player">
-          <Image source={p.current.cover} style={{ width: 40, height: 40, borderRadius: 10 }} />
+          <Art source={p.current.cover} surah={p.current.surah} size={40} />
           <View style={{ flex: 1 }}>
             <Text numberOfLines={1} style={{ fontFamily: F.semi, fontSize: 13, color: C.text }}>{p.current.title}</Text>
             <Text numberOfLines={1} style={{ fontFamily: F.body, fontSize: 11, color: C.muted }}>{p.current.subtitle}</Text>

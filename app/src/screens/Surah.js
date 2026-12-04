@@ -7,6 +7,7 @@ import { liveSurahs, surahIndex, playableLessons, lessonTrack, recitationTrack, 
 import { usePlayer } from '../player';
 import { canDownload } from '../downloads';
 import { FadeIn } from '../motion';
+import Art from '../Art';
 
 export default function Surah({ nav, params, user }) {
   const p = usePlayer();
@@ -36,17 +37,17 @@ export default function Surah({ nav, params, user }) {
           )}
         </View>
         <View style={{ alignItems: 'center', marginTop: 6 }}>
-          <Image source={covers['001']} style={{ width: 150, height: 150, borderRadius: 22 }} />
+          <Art source={covers[String(s.surah).padStart(3, '0')]} surah={s.surah} size={150} radius={22} />
           <Text style={[T.h1, { fontSize: 24, marginTop: 10 }]}>{s.name}</Text>
           <Text style={[T.muted, { marginTop: 4 }]}>{s.meaning} · {s.ayahCount} ayahs · Juz {s.juz.join(', ')} · {s.revelation}</Text>
         </View>
       </LinearGradient>
       <View style={{ flexDirection: 'row', gap: 10, paddingHorizontal: 20, marginTop: -30 }}>
         <Button title="Play tafsir" style={{ flex: 1 }} icon={<PlayIcon size={18} color={C.onGold} />} onPress={() => { p.playQueue(tracks, 0); nav.push('Player'); }} />
-        <Button title="Recitation" kind="ghost" style={{ flex: 1 }} icon={<Icon name="music" size={18} />} onPress={() => { p.playQueue([recitationTrack(s)], 0); nav.push('Player'); }} />
+        <Button title="Recitation" kind="ghost" style={{ flex: 1 }} disabled={!s.hasRecitation} icon={<Icon name="music" size={18} />} onPress={() => { p.playQueue([recitationTrack(s)], 0); nav.push('Player'); }} />
       </View>
       <View style={{ paddingHorizontal: 20, paddingTop: 20, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' }}>
-        <Text style={T.h2}>{s.lessons.length} lessons</Text>
+        <Text style={T.h2}>{s.lessons.length} lesson{s.lessons.length === 1 ? '' : 's'}</Text>
         <Text style={T.small}>Mishary Alafasy · Tafsir Ibn Kathir</Text>
       </View>
       <View style={{ paddingHorizontal: 20, paddingTop: 4 }}>
@@ -58,7 +59,7 @@ export default function Surah({ nav, params, user }) {
             <FadeIn key={l.id} delay={200 + i * 45} from={10}><Pressable disabled={!l.hasAudio} accessibilityRole="button"
               onPress={() => { p.playQueue(tracks, tracks.findIndex((x) => x.key === t.key)); nav.push('Player'); }}
               style={[st.row, !l.hasAudio && { opacity: 0.45 }]}>
-              <Image source={artFor(s.surah, l)} style={{ width: 48, height: 48, borderRadius: 10, borderWidth: active ? 2 : 0, borderColor: C.gold }} />
+              <Art source={artFor(s.surah, l)} surah={s.surah} size={48} style={{ borderWidth: active ? 2 : 0, borderColor: C.gold }} />
               <View style={{ flex: 1 }}>
                 <Text numberOfLines={1} style={{ fontFamily: active ? F.semi : F.medium, fontSize: 14, color: active ? C.gold : C.text }}>{l.title}</Text>
                 <Text style={[T.small, { marginTop: 2 }]}>{l.label}{l.ayahs.length ? ` · Ayah ${l.ayahs.join(', ')}` : ''}{l.hasAudio ? '' : ' · Coming soon'}</Text>
@@ -72,13 +73,14 @@ export default function Surah({ nav, params, user }) {
           );
         })}
       </View>
-      <Text style={[T.h2, { paddingHorizontal: 20, marginTop: 24 }]}>Ayahs</Text>
+      <Text style={[T.h2, { paddingHorizontal: 20, marginTop: 24 }]}>{s.ayahs.length < s.ayahCount ? `Ayahs 1–${s.ayahs.length}` : 'Ayahs'}</Text>
       <View style={{ paddingHorizontal: 20 }}>
         {s.ayahs.map((a) => (
           <Pressable key={a.n} onPress={() => p.playQueue([recitationTrack(s, a.n)], 0)} style={[st.row, { alignItems: 'flex-start', paddingVertical: 14 }]} accessibilityRole="button" accessibilityLabel={`Play ayah ${a.n}`}>
-            <Image source={artFor(s.surah, null, a.n)} style={{ width: 48, height: 48, borderRadius: 10, marginTop: 4 }} />
+            <Art source={artFor(s.surah, null, a.n)} surah={s.surah} size={48} style={{ marginTop: 4 }} />
             <View style={{ flex: 1 }}>
-              <Text style={[T.arabic, { fontSize: 24, lineHeight: 42, textAlign: 'right' }]}>{a.arabic}</Text>
+              {!!a.arabic && <Text style={[T.arabic, { fontSize: 24, lineHeight: 42, textAlign: 'right' }]}>{a.arabic}</Text>}
+              {!a.arabic && <Text style={[T.body, { fontStyle: 'italic', color: C.goldSoft }]}>{a.translit}</Text>}
               <Text style={[T.small, { color: C.muted, marginTop: 4, lineHeight: 18 }]}>{a.translation}</Text>
             </View>
           </Pressable>
