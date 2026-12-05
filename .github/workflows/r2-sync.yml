@@ -1,0 +1,30 @@
+name: Sync media to Cloudflare R2
+# Copies public/audio (from the repo) and the artwork JPGs (from bta.thedifferencedigital.com/art) into the R2 bucket.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["public/audio/**"]
+env:
+  AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+  AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+  AWS_DEFAULT_REGION: auto
+  R2: https://371b04c6b02e2884dd4a81faa9c24c92.r2.cloudflarestorage.com
+  BUCKET: beyond-the-ayah
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audio
+        run: aws s3 sync public/audio "s3://$BUCKET/audio" --endpoint-url "$R2" --content-type audio/mpeg --cache-control "public, max-age=31536000" --size-only --no-progress
+      - name: Artwork (from the cPanel art folder)
+        run: |
+          mkdir -p art
+          for n in 001 001-ayah-1 001-ayah-2 001-ayah-3 001-ayah-4 001-ayah-5 001-ayah-6 001-ayah-7 001-lesson-02 001-lesson-03 001-lesson-04 001-lesson-12 002 002-ayah-1 002-ayah-2 002-ayah-3 002-ayah-4 002-ayah-5 002-ayah-6 002-ayah-7; do
+            curl -sfL "https://bta.thedifferencedigital.com/art/$n.jpg" -o "art/$n.jpg" || rm -f "art/$n.jpg"
+          done
+          ls art
+          aws s3 sync art "s3://$BUCKET/art" --endpoint-url "$R2" --content-type image/jpeg --cache-control "public, max-age=86400" --no-progress
+      - name: What's in the bucket
+        run: aws s3 ls "s3://$BUCKET/" --recursive --endpoint-url "$R2" --summarize | tail -25
