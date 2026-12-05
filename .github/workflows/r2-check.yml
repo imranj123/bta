@@ -28,7 +28,7 @@ jobs:
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID || secrets.AWS_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY || secrets.AWS_SECRET_ACCESS_KEY }}
-          ACCT: ${{ secrets.R2_ACCOUNT_ID || secrets.CLOUDFLARE_ACCOUNT_ID || secrets.CF_ACCOUNT_ID }}
+          ACCT: 371b04c6b02e2884dd4a81faa9c24c92
           EP: ${{ secrets.R2_ENDPOINT }}
           BUCKET: ${{ secrets.R2_BUCKET || secrets.R2_BUCKET_NAME }}
           AWS_DEFAULT_REGION: auto
@@ -36,4 +36,5 @@ jobs:
           E=${EP:-https://$ACCT.r2.cloudflarestorage.com}
           if [ -z "$AWS_ACCESS_KEY_ID" ]; then echo "No R2 access key found"; exit 0; fi
           aws s3 ls --endpoint-url "$E" 2>&1 | head -20 || true
+          for b in beyond-the-ayah bta; do echo "-- try bucket $b"; aws s3 ls "s3://$b/" --endpoint-url "$E" 2>&1 | head -5; done
           [ -n "$BUCKET" ] && aws s3 ls "s3://$BUCKET/" --endpoint-url "$E" 2>&1 | head -20 || true
