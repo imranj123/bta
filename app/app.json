@@ -26,7 +26,13 @@
           "enableBackgroundPlayback": true
         }
       ],
-      "expo-font"
+      "expo-font",
+      [
+        "expo-notifications",
+        {
+          "color": "#E6C17A"
+        }
+      ]
     ],
     "splash": {
       "backgroundColor": "#0B0C10"

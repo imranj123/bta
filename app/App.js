@@ -16,9 +16,13 @@ import Browse from './src/screens/Browse';
 import Surah from './src/screens/Surah';
 import Player from './src/screens/Player';
 import Account from './src/screens/Account';
+import Adhkar from './src/screens/Adhkar';
+import AdhkarReader from './src/screens/AdhkarReader';
+import AdhkarReminders from './src/screens/AdhkarReminders';
+import { setupNotifications, loadReminders, saveReminders } from './src/reminders';
 
-const SCREENS = { Home, Browse, Surah, Player, Account };
-const TABS = [['Home', 'home', 'Home'], ['Browse', 'list', 'Browse'], ['Downloads', 'download', 'Downloads'], ['Account', 'user', 'Profile']];
+const SCREENS = { Home, Browse, Surah, Player, Account, Adhkar, AdhkarReader, AdhkarReminders };
+const TABS = [['Home', 'home', 'Home'], ['Browse', 'list', 'Browse'], ['Adhkar', 'beads', 'Adhkar'], ['Downloads', 'download', 'Downloads'], ['Account', 'user', 'Profile']];
 
 function Shell() {
   const p = usePlayer();
@@ -38,12 +42,15 @@ function Shell() {
       setStack((s) => { if (s.length > 1) { handled = true; return s.slice(0, -1); } return s; });
       return handled;
     });
-    return () => { data.subscription.unsubscribe(); sub.remove(); };
+    const stopN = setupNotifications((session) => setStack([{ name: 'Adhkar', kind: 'tab' }, { name: 'AdhkarReader', params: { session }, kind: 'page' }]));
+    // Schedule the default reminders once, without prompting; permission is asked when the user opens Reminders.
+    loadReminders().then((r) => saveReminders(r, false)).catch(() => {});
+    return () => { data.subscription.unsubscribe(); sub.remove(); stopN(); };
   }, []);
   const Screen = SCREENS[top.name];
   const isPlayer = top.name === 'Player';
-  const showChrome = !isPlayer && top.name !== 'Account';
-  const activeTab = top.name === 'Browse' ? (top.params?.tab === 'downloads' ? 'Downloads' : 'Browse') : stack[0].name === 'Browse' ? 'Browse' : top.name === 'Account' ? 'Account' : 'Home';
+  const showChrome = !isPlayer && !['Account', 'AdhkarReader', 'AdhkarReminders'].includes(top.name);
+  const activeTab = stack[0].name === 'Adhkar' ? 'Adhkar' : top.name === 'Browse' ? (top.params?.tab === 'downloads' ? 'Downloads' : 'Browse') : stack[0].name === 'Browse' ? 'Browse' : top.name === 'Account' ? 'Account' : 'Home';
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: C.bg }} edges={['top', 'bottom']}>
       <StatusBar style="light" />
