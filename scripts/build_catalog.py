@@ -11,6 +11,6 @@ for f in sorted(glob.glob("content/[0-9][0-9][0-9]-*.json")):
         l["hasAudio"] = os.path.exists(f"public/audio/{s}/tafsir/{l['id']}.mp3")
     c["hasRecitation"] = os.path.exists(f"public/audio/{s}/recitation/alafasy/full.mp3")
     out.append(c)
-json.dump({"audioBase": "https://bta.thedifferencedigital.com/audio", "surahs": out},
+json.dump({"audioBase": "https://pub-b733805ea310402eaacba76cf02e66da.r2.dev/audio", "surahs": out},
           open("app/src/catalog.json", "w"), ensure_ascii=False, indent=1)
 print([(c["name"], sum(l["hasAudio"] for l in c["lessons"]), len(c["ayahs"])) for c in out])

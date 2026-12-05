@@ -6,7 +6,9 @@ export const surahIndex = index.surahs;
 export const juzIndex = index.juz;
 // Artwork is served from bta.thedifferencedigital.com/art/ (JPGs uploaded via cPanel):
 //   <surah>.jpg, <surah>-ayah-<n>.jpg, <surah>-lesson-<id>.jpg
-export const ART_BASE = 'https://bta.thedifferencedigital.com/art';
+// Media lives in Cloudflare R2 (bucket: beyond-the-ayah).
+export const MEDIA_BASE = 'https://pub-b733805ea310402eaacba76cf02e66da.r2.dev';
+export const ART_BASE = `${MEDIA_BASE}/art`;
 const art = (name) => ({ uri: `${ART_BASE}/${name}.jpg` });
 // Surahs whose cover <surah>.jpg is on the server. Others show a generated placeholder.
 export const covers = { '001': art('001') };
