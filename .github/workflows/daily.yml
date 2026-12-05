@@ -50,6 +50,13 @@ jobs:
           git config user.name "bta-bot"; git config user.email "bta-bot@users.noreply.github.com"
           git add public app/src/catalog.json && git commit -m "New lesson audio (daily run)"
           git pull --rebase && git push
+      - name: Copy new audio to Cloudflare R2
+        if: steps.new.outputs.audio != '0'
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+        run: aws s3 sync public/audio s3://beyond-the-ayah/audio --endpoint-url https://371b04c6b02e2884dd4a81faa9c24c92.r2.cloudflarestorage.com --content-type audio/mpeg --cache-control "public, max-age=31536000" --size-only --no-progress
       - name: Upload to bta.thedifferencedigital.com
         if: steps.new.outputs.audio != '0'
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
