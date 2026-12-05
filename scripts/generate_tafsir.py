@@ -17,6 +17,10 @@ STYLE = ("Read this as a warm, gentle woman with a soft Middle Eastern (Levantin
          "trail off or change tone. Unhurried pace, natural pauses between sentences. Pronounce Arabic words and "
          "names natively and with care:")
 RATE = 24000
+
+
+class QuotaExhausted(Exception):
+    pass
 GAP = 0.7  # seconds of silence between chunks
 MAX_CHARS = 600
 
@@ -70,6 +74,8 @@ def _tts(text, voice, key, style):
                 code = getattr(e, "code", "")
                 msg = " ".join(e.read().decode().split())[:200] if hasattr(e, "read") else str(e)
                 print(f"    attempt {attempt+1} failed {code}: {msg}")
+                if code == 429 and attempt >= 3:
+                    raise QuotaExhausted()
                 time.sleep(min(30 * (attempt + 1), 180) if code in (429, 500, 503) else 8)
     raise SystemExit(f"TTS failed: {last}")
 
@@ -78,6 +84,25 @@ def write_mp3(pcm, path):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "s16le", "-ar", str(RATE), "-ac", "1", "-i", "-",
                     "-af", "loudnorm=I=-16:TP=-1.5:LRA=7", "-ar", str(RATE), "-b:a", "96k", path],
                    input=pcm, check=True)
+
+
+def make_lesson(s, l, voice, key, style, silence):
+    """Voice one lesson. Returns False if the daily quota ran out (finished chunks stay cached)."""
+    parts = chunks(l["script"])
+    print(f"Surah {s} lesson {l['id']}: {l['title']} ({len(parts)} chunks)")
+    pcm = b""
+    try:
+        for i, t in enumerate(parts):
+            print(f"  chunk {i+1}/{len(parts)}")
+            pcm += tts(t, voice, key, style) + (silence if i < len(parts) - 1 else b"")
+    except QuotaExhausted:
+        done = sum(os.path.exists(os.path.join(CACHE, hashlib.sha1(f"{MODELS[0]}|{voice}|{style}|{t}".encode()).hexdigest() + ".pcm")) for t in parts)
+        print(f"Daily quota reached. {done}/{len(parts)} chunks of this lesson are saved; continuing next run.")
+        return False
+    os.makedirs(f"public/audio/{s}/tafsir", exist_ok=True)
+    write_mp3(pcm, f"public/audio/{s}/tafsir/{l['id']}.mp3")
+    print(f"  saved public/audio/{s}/tafsir/{l['id']}.mp3")
+    return True
 
 
 def main():
@@ -90,6 +115,17 @@ def main():
     a = ap.parse_args()
     key = os.environ["GEMINI_API_KEY"]
     style = a.style or STYLE
+    silence = b"\x00\x00" * int(RATE * GAP)
+    if a.surah == "pending":
+        todo = []
+        for f in sorted(glob.glob("content/[0-9][0-9][0-9]-*.json")):
+            c = json.load(open(f)); s = f"{c['surah']:03d}"
+            todo += [(s, c, l) for l in c["lessons"] if not os.path.exists(f"public/audio/{s}/tafsir/{l['id']}.mp3")]
+        print(f"{len(todo)} lesson(s) waiting for audio")
+        for s, c, l in todo:
+            if not make_lesson(s, l, a.voice, key, style, silence):
+                break
+        return
     content = json.load(open(glob.glob(f"content/{a.surah}-*.json")[0]))
     silence = b"\x00\x00" * int(RATE * GAP)
 
@@ -106,13 +142,8 @@ def main():
     os.makedirs(out, exist_ok=True)
     for l in content["lessons"]:
         if want and l["id"] not in want: continue
-        parts = chunks(l["script"])
-        print(f"Lesson {l['id']}: {l['title']} ({len(parts)} chunks)")
-        pcm = b""
-        for i, t in enumerate(parts):
-            print(f"  chunk {i+1}/{len(parts)}")
-            pcm += tts(t, a.voice, key, style) + (silence if i < len(parts) - 1 else b"")
-        write_mp3(pcm, f"{out}/{l['id']}.mp3")
+        if not make_lesson(a.surah, l, a.voice, key, style, silence):
+            break
 
 
 if __name__ == "__main__":

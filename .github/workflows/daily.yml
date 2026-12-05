@@ -1,0 +1,66 @@
+name: Daily voice generation (free tier)
+# Gemini's free tier only allows a few voice requests a day. This runs once a day, just after the
+# quota resets, voices as many pending lesson chunks as it can (keeping finished ones in the cache),
+# and when a lesson is complete it rebuilds the web app and publishes everything.
+on:
+  schedule:
+    - cron: "17 8 * * *"   # 08:17 UTC = 13:47 Sri Lanka, just after the Pacific-midnight quota reset
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: daily-voice, cancel-in-progress: false }
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Restore finished voice chunks
+        uses: actions/cache/restore@v4
+        with:
+          path: .tts-cache
+          key: tts-${{ github.run_id }}
+          restore-keys: tts-
+      - name: Voice pending lessons
+        env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
+        run: python scripts/generate_tafsir.py --surah pending
+      - name: Save finished voice chunks
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .tts-cache
+          key: tts-${{ github.run_id }}
+      - name: Anything new?
+        id: new
+        run: echo "audio=$(git status --porcelain public/audio | wc -l)" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v4
+        if: steps.new.outputs.audio != '0'
+        with: { node-version: 20 }
+      - name: Rebuild the web app with the new lessons
+        if: steps.new.outputs.audio != '0'
+        run: |
+          python scripts/build_catalog.py
+          cp public/app/.htaccess /tmp/ht
+          cd app && npm ci --no-audit --no-fund && EXPO_OFFLINE=1 EXPO_NO_TELEMETRY=1 CI=1 npx expo export --platform web --output-dir ../public/app
+          cp /tmp/ht ../public/app/.htaccess
+      - name: Commit
+        if: steps.new.outputs.audio != '0'
+        run: |
+          git config user.name "bta-bot"; git config user.email "bta-bot@users.noreply.github.com"
+          git add public app/src/catalog.json && git commit -m "New lesson audio (daily run)"
+          git pull --rebase && git push
+      - name: Upload to bta.thedifferencedigital.com
+        if: steps.new.outputs.audio != '0'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./public/
+          server-dir: ./
+          exclude: |
+            **/.git*
+            **/.git*/**
+            art/**
+            samples/**

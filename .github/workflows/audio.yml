@@ -40,7 +40,7 @@ jobs:
         run: |
           git config user.name "bta-bot"; git config user.email "bta-bot@users.noreply.github.com"
           git add public content && git commit -m "Audio: surah ${{ inputs.surah }} lessons ${{ inputs.lessons }} (${{ inputs.voice }})" || echo "nothing new"
-          git push
+          git pull --rebase && git push
       - name: Upload to bta.thedifferencedigital.com
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
