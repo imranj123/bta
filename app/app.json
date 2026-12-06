@@ -11,7 +11,8 @@
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#0B0C10"
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#FCE2B4"
       },
       "package": "com.thedifferencedigital.beyondtheayah"
     },
@@ -32,11 +33,16 @@
         {
           "color": "#E6C17A"
         }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#FCE2B4",
+          "image": "./assets/splash-logo.png",
+          "imageWidth": 140
+        }
       ]
     ],
-    "splash": {
-      "backgroundColor": "#0B0C10"
-    },
     "experiments": {
       "baseUrl": "/app"
     }

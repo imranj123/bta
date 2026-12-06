@@ -11,6 +11,10 @@ import { PlayerProvider, usePlayer } from './src/player';
 import { supabase } from './src/supabase';
 import { ScreenTransition } from './src/motion';
 import Art from './src/Art';
+import Splash from './src/Splash';
+import * as SplashScreen from 'expo-splash-screen';
+
+SplashScreen.preventAutoHideAsync().catch(() => {});
 import Home from './src/screens/Home';
 import Browse from './src/screens/Browse';
 import Surah from './src/screens/Surah';
@@ -92,8 +96,18 @@ function Shell() {
 
 export default function App() {
   const [loaded, fontError] = useFonts({ Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Fraunces_500Medium, Amiri_400Regular });
-  if (!loaded && !fontError) return <View style={{ flex: 1, backgroundColor: C.bg, alignItems: 'center', justifyContent: 'center' }}><ActivityIndicator color={C.gold} /></View>;
-  return <SafeAreaProvider><PlayerProvider><Shell /></PlayerProvider></SafeAreaProvider>;
+  const [splash, setSplash] = useState(true);
+  const fontsReady = loaded || !!fontError;
+  // Hand over from the native splash to the animated one as soon as it can draw.
+  useEffect(() => { const t = setTimeout(() => SplashScreen.hideAsync().catch(() => {}), 60); return () => clearTimeout(t); }, []);
+  return (
+    <SafeAreaProvider>
+      <View style={{ flex: 1, backgroundColor: C.bg }}>
+        {fontsReady && <PlayerProvider><Shell /></PlayerProvider>}
+        {splash && <Splash ready={fontsReady} onDone={() => setSplash(false)} />}
+      </View>
+    </SafeAreaProvider>
+  );
 }
 const st = StyleSheet.create({
   mini: { marginHorizontal: 12, marginBottom: 8, height: 60, borderRadius: 16, backgroundColor: C.surface2, borderWidth: 1, borderColor: '#2E3039', flexDirection: 'row', alignItems: 'center', gap: 12, paddingLeft: 10, paddingRight: 4, overflow: 'hidden' },

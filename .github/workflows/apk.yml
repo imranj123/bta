@@ -1,0 +1,33 @@
+name: Build Android APK
+# Builds an installable (sideload) APK and puts it in R2 at /apk/beyond-the-ayah.apk
+on: workflow_dispatch
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm, cache-dependency-path: app/package-lock.json }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: android-actions/setup-android@v3
+      - name: Install
+        working-directory: app
+        run: npm ci --no-audit --no-fund
+      - name: Generate the native Android project
+        working-directory: app
+        run: npx expo prebuild --platform android --clean --no-install
+        env: { EXPO_NO_TELEMETRY: 1, CI: 1 }
+      - name: Gradle build (release, signed with the debug key for sideloading)
+        working-directory: app/android
+        run: ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a,armeabi-v7a
+      - name: Upload APK to R2
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+        run: |
+          APK=app/android/app/build/outputs/apk/release/app-release.apk
+          ls -la $APK
+          aws s3 cp $APK s3://beyond-the-ayah/apk/beyond-the-ayah.apk --endpoint-url https://371b04c6b02e2884dd4a81faa9c24c92.r2.cloudflarestorage.com --content-type application/vnd.android.package-archive --cache-control "no-cache"
