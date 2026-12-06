@@ -11,7 +11,8 @@ jobs:
         with: { node-version: 20, cache: npm, cache-dependency-path: app/package-lock.json }
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
-      - uses: android-actions/setup-android@v3
+      - name: Android SDK (preinstalled on the runner)
+        run: echo "ANDROID_HOME=$ANDROID_SDK_ROOT" >> $GITHUB_ENV && echo sdk=$ANDROID_SDK_ROOT
       - name: Install
         working-directory: app
         run: npm ci --no-audit --no-fund
