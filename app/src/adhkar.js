@@ -116,7 +116,93 @@ const hasbiyallah = {
   why: 'Allah will take care of all of the concerns and worries of the one who recites this seven times every morning and evening.',
 };
 
+
+const ayatulKursi = {
+  id: 'kursi', title: 'Ayat al-Kursi (2:255)',
+  arabic: 'اللهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ',
+  translit: "Allahu laa ilaaha illaa huwal-hayyul-qayyoom, laa ta'khudhuhu sinatun wa laa nawm, lahu maa fis-samaawaati wa maa fil-ard, man dhal-ladhee yashfa'u 'indahu illaa bi-idhnih, ya'lamu maa bayna aydeehim wa maa khalfahum, wa laa yuheetoona bi shay'im-min 'ilmihi illaa bimaa shaa', wasi'a kursiyyuhus-samaawaati wal-ard, wa laa ya'ooduhu hifdhuhumaa, wa huwal-'aliyyul-'adheem",
+  translation: 'Allah — there is no deity except Him, the Ever-Living, the Sustainer of all existence. Neither drowsiness overtakes Him nor sleep. To Him belongs whatever is in the heavens and whatever is on the earth. Who is it that can intercede with Him except by His permission? He knows what is before them and what will be after them, and they encompass not a thing of His knowledge except for what He wills. His Kursi extends over the heavens and the earth, and their preservation tires Him not. And He is the Most High, the Most Great.',
+  count: 1,
+  ref: "Sunan an-Nasa'i al-Kubra 9848 · graded sahih (Ibn Hibban, al-Albani)",
+  why: 'Whoever recites Ayat al-Kursi at the end of every obligatory prayer, nothing prevents him from entering Paradise except death.',
+};
+
+const afterSalah = {
+  key: 'salah',
+  title: 'After Salah',
+  when: 'After each of the five daily prayers',
+  items: [
+    {
+      id: 's-istighfar', title: 'Seeking forgiveness',
+      arabic: 'أَسْتَغْفِرُ اللهَ',
+      translit: 'Astaghfirullaah',
+      translation: 'I seek the forgiveness of Allah.',
+      count: 3, ref: 'Sahih Muslim 591',
+      why: 'When the Prophet ﷺ finished his prayer, he would seek forgiveness three times, then say "Allahumma antas-salaam…".',
+    },
+    {
+      id: 's-salam',
+      arabic: 'اللَّهُمَّ أَنْتَ السَّلَامُ، وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ',
+      translit: "Allaahumma antas-salaam, wa minkas-salaam, tabaarakta yaa dhal-jalaali wal-ikraam",
+      translation: 'O Allah, You are Peace and from You comes peace. Blessed are You, O Owner of majesty and honour.',
+      count: 1, ref: 'Sahih Muslim 591',
+    },
+    {
+      id: 's-mania',
+      arabic: 'لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، اللَّهُمَّ لَا مَانِعَ لِمَا أَعْطَيْتَ، وَلَا مُعْطِيَ لِمَا مَنَعْتَ، وَلَا يَنْفَعُ ذَا الْجَدِّ مِنْكَ الْجَدُّ',
+      translit: "Laa ilaaha illallaahu wahdahu laa shareeka lah, lahul-mulku wa lahul-hamdu wa huwa 'alaa kulli shay'in qadeer. Allaahumma laa maani'a limaa a'tayt, wa laa mu'tiya limaa mana't, wa laa yanfa'u dhal-jaddi minkal-jadd",
+      translation: 'None has the right to be worshipped but Allah alone, without partner. His is the dominion and His is the praise, and He is able to do all things. O Allah, none can withhold what You give, and none can give what You withhold, and the wealth of the wealthy cannot benefit him against You.',
+      count: 1, ref: 'Sahih al-Bukhari 844 · Sahih Muslim 593',
+      why: 'The Prophet ﷺ used to say this after every obligatory prayer.',
+    },
+    {
+      id: 's-zubayr',
+      arabic: 'لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ، لَا إِلَهَ إِلَّا اللهُ، وَلَا نَعْبُدُ إِلَّا إِيَّاهُ، لَهُ النِّعْمَةُ وَلَهُ الْفَضْلُ وَلَهُ الثَّنَاءُ الْحَسَنُ، لَا إِلَهَ إِلَّا اللهُ مُخْلِصِينَ لَهُ الدِّينَ وَلَوْ كَرِهَ الْكَافِرُونَ',
+      translit: "Laa ilaaha illallaahu wahdahu laa shareeka lah, lahul-mulku wa lahul-hamdu wa huwa 'alaa kulli shay'in qadeer. Laa hawla wa laa quwwata illaa billaah. Laa ilaaha illallaah, wa laa na'budu illaa iyyaah, lahun-ni'matu wa lahul-fadlu wa lahuth-thanaa'ul-hasan. Laa ilaaha illallaahu mukhliseena lahud-deena wa law karihal-kaafiroon",
+      translation: 'None has the right to be worshipped but Allah alone, without partner. His is the dominion and His is the praise, and He is able to do all things. There is no power and no might except by Allah. None has the right to be worshipped but Allah, and we worship none but Him. His is the blessing, His is the bounty and His is the beautiful praise. None has the right to be worshipped but Allah; we are sincere in our devotion to Him, even though the disbelievers dislike it.',
+      count: 1, ref: 'Sahih Muslim 594',
+      why: 'Abdullah ibn az-Zubayr reported that the Prophet ﷺ would say this at the end of every obligatory prayer.',
+    },
+    {
+      id: 's-subhanallah', title: 'Tasbih · 1 of 4',
+      arabic: 'سُبْحَانَ اللهِ', translit: 'SubhaanAllaah', translation: 'Glory be to Allah.',
+      count: 33, ref: 'Sahih Muslim 597',
+      why: 'Whoever glorifies Allah 33 times, praises Him 33 times and declares His greatness 33 times after every prayer — 99 in all — and completes the hundred with "Laa ilaaha illallaahu wahdahu…", his sins are forgiven even if they are like the foam of the sea. (Another narration, Sahih Muslim 596, says Allahu Akbar 34 times instead of the closing tahlil.)',
+    },
+    { id: 's-alhamdulillah', title: 'Tasbih · 2 of 4', arabic: 'الْحَمْدُ لِلَّهِ', translit: 'Alhamdulillaah', translation: 'All praise is for Allah.', count: 33, ref: 'Sahih Muslim 597' },
+    { id: 's-allahuakbar', title: 'Tasbih · 3 of 4', arabic: 'اللهُ أَكْبَرُ', translit: 'Allaahu Akbar', translation: 'Allah is the Greatest.', count: 33, ref: 'Sahih Muslim 597' },
+    {
+      id: 's-tamam', title: 'Tasbih · 4 of 4 (completing the hundred)',
+      arabic: 'لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ',
+      translit: "Laa ilaaha illallaahu wahdahu laa shareeka lah, lahul-mulku wa lahul-hamdu wa huwa 'alaa kulli shay'in qadeer",
+      translation: 'None has the right to be worshipped but Allah alone, without partner. His is the dominion and His is the praise, and He is able to do all things.',
+      count: 1, ref: 'Sahih Muslim 597',
+    },
+    ayatulKursi,
+    { ...ikhlas, id: 's-ikhlas', count: 1, ref: 'Sunan Abi Dawud 1523 · sahih (al-Albani)', why: 'Uqbah ibn Amir said: the Messenger of Allah ﷺ commanded me to recite the Mu‘awwidhat (Al-Ikhlas, Al-Falaq, An-Naas) after every prayer.' },
+    { ...falaq, id: 's-falaq', count: 1, ref: 'Sunan Abi Dawud 1523 · sahih (al-Albani)', why: undefined },
+    { ...nas, id: 's-nas', count: 1, ref: 'Sunan Abi Dawud 1523 · sahih (al-Albani)', why: undefined },
+    {
+      id: 's-muadh',
+      arabic: 'اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ، وَشُكْرِكَ، وَحُسْنِ عِبَادَتِكَ',
+      translit: "Allaahumma a'innee 'alaa dhikrika, wa shukrika, wa husni 'ibaadatik",
+      translation: 'O Allah, help me to remember You, to thank You, and to worship You in the best manner.',
+      count: 1, ref: 'Sunan Abi Dawud 1522 · sahih (al-Albani)',
+      why: 'The Prophet ﷺ took Mu‘adh by the hand and said: "O Mu‘adh, I love you. Do not leave saying this at the end of every prayer."',
+    },
+    {
+      id: 's-fajr10', title: 'After Fajr only', fajrOnly: true,
+      arabic: 'لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، يُحْيِي وَيُمِيتُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ',
+      translit: "Laa ilaaha illallaahu wahdahu laa shareeka lah, lahul-mulku wa lahul-hamd, yuhyee wa yumeet, wa huwa 'alaa kulli shay'in qadeer",
+      translation: 'None has the right to be worshipped but Allah alone, without partner. His is the dominion and His is the praise. He gives life and causes death, and He is able to do all things.',
+      count: 10, ref: "Jami' at-Tirmidhi 3474 · hasan",
+      why: 'Said at the end of Fajr, while still sitting as in prayer and before speaking. Ten good deeds are written for him, ten sins erased, he is raised ten degrees, and he is protected that day from every disliked thing and from the Shaytan. Skip this one after the other prayers.',
+    },
+  ],
+};
+
 export const sessions = {
+  salah: afterSalah,
   morning: {
     key: 'morning',
     title: 'Morning Adhkar',
@@ -204,4 +290,5 @@ export const sessions = {
   },
 };
 
+export const salahSource = 'After Salah adhkar compiled from imanatlas.com/dua/after-salah (references to Sahih Muslim, al-Bukhari, Abu Dawud, an-Nasa\'i, at-Tirmidhi).';
 export const source = 'A Summary of the Authentic Morning & Evening Adhkar · Shaykh Abdul Aziz At-Tarefe · compiled by Yasser Peerun';

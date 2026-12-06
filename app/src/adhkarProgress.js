@@ -26,3 +26,10 @@ export function currentSession(now = new Date()) {
   if (h < 18.25) return 'evening';
   return 'night';
 }
+export async function bumpSalah(all) {
+  const d = today();
+  const day = all[d] || {};
+  const next = { ...all, [d]: { ...day, salahCount: Math.min(5, (day.salahCount || 0) + 1), salah: undefined } };
+  await AsyncStorage.setItem(KEY, JSON.stringify(next));
+  return next;
+}

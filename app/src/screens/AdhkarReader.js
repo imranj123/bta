@@ -7,7 +7,7 @@ import { C, F } from '../theme';
 import { T, IconButton, Icon, Button } from '../ui';
 import { ease, FadeIn } from '../motion';
 import { sessions } from '../adhkar';
-import { loadProgress, saveSession, today, streak } from '../adhkarProgress';
+import { loadProgress, saveSession, today, streak, bumpSalah } from '../adhkarProgress';
 import { loadReminders, fmtTime } from '../reminders';
 
 const native = Platform.OS !== 'web';
@@ -60,7 +60,8 @@ function BeadRing({ count, target, size = 260, pulse }) {
 
 export default function AdhkarReader({ nav, params }) {
   const session = sessions[params.session || 'morning'];
-  const items = session.items;
+  const fajrTime = new Date().getHours() < 10;
+  const items = session.items.filter((x) => !x.fajrOnly || fajrTime);
   const [all, setAll] = useState(null);
   const [idx, setIdx] = useState(0);
   const [counts, setCounts] = useState({});
@@ -87,7 +88,11 @@ export default function AdhkarReader({ nav, params }) {
 
   const animateIn = () => { slide.setValue(0); Animated.timing(slide, { toValue: 1, duration: 520, easing: ease, useNativeDriver: native }).start(); };
   const goTo = (i, c = counts) => {
-    if (i >= items.length) { setDone(true); buzz('done'); persist({ idx: items.length, counts: c, done: true }); return; }
+    if (i >= items.length) {
+      setDone(true); buzz('done');
+      if (session.key === 'salah') { if (all) bumpSalah(all).then(setAll); } else persist({ idx: items.length, counts: c, done: true });
+      return;
+    }
     setIdx(i); setWhy(false); animateIn(); persist({ idx: i, counts: c, done: false });
   };
   const tap = () => {
@@ -118,7 +123,7 @@ export default function AdhkarReader({ nav, params }) {
           <Text style={[T.arabic, { fontSize: 30, lineHeight: 50, marginTop: 24 }]}>بَارَكَ اللهُ فِيكَ</Text>
           <Text style={[T.h1, { marginTop: 4, textAlign: 'center' }]}>{session.title} complete</Text>
           <Text style={[T.muted, { fontSize: 15, color: '#D8C7AE', textAlign: 'center', marginTop: 10, lineHeight: 22 }]}>
-            {items.length} adhkar · {totalTaps} remembrances{'\n'}May Allah protect you{session.key === 'morning' ? ' through this day' : ' through this night'}.
+            {items.length} adhkar · {totalTaps} remembrances{'\n'}{session.key === 'salah' ? 'May Allah accept your prayer.' : `May Allah protect you${session.key === 'morning' ? ' through this day' : ' through this night'}.`}
           </Text>
         </FadeIn>
         <FadeIn delay={200} style={{ flexDirection: 'row', gap: 10, marginTop: 32 }}>

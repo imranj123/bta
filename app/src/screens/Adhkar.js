@@ -5,7 +5,7 @@ import Svg, { Circle, Path } from 'react-native-svg';
 import { C, F } from '../theme';
 import { T, Icon } from '../ui';
 import { FadeIn, PressScale } from '../motion';
-import { sessions, source } from '../adhkar';
+import { sessions, source, salahSource } from '../adhkar';
 import { loadProgress, today, streak, currentSession } from '../adhkarProgress';
 import { loadReminders, fmtTime } from '../reminders';
 
@@ -88,6 +88,29 @@ export default function Adhkar({ nav }) {
           </FadeIn>
         );
       })}
+      <FadeIn delay={330}>
+        <Text style={[T.h2, { paddingHorizontal: 20, marginTop: 24 }]}>After every prayer</Text>
+        <PressScale onPress={() => nav.push('AdhkarReader', { session: 'salah' })} scale={0.985} accessibilityRole="button">
+          <LinearGradient colors={['#1F3A33', '#152521', '#111815']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[st_.hero, { marginTop: 10, borderColor: '#2C4A42' }]}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
+              <View style={[st_.badge, { backgroundColor: '#2C4A42' }]}><Icon name="beads" size={22} color="#BFE3D2" /></View>
+              <View style={{ flex: 1 }}>
+                <Text style={{ fontFamily: F.semi, fontSize: 18, color: C.text }}>After Salah</Text>
+                <Text style={[T.small, { color: '#A9CFC0', marginTop: 2 }]}>Istighfar · Tasbih 33/33/33 · Ayat al-Kursi · the Quls</Text>
+              </View>
+              <View style={[st_.cta, { backgroundColor: '#BFE3D2' }]}><Text style={{ fontFamily: F.semi, color: '#0F1F1A', fontSize: 14 }}>Begin</Text></View>
+            </View>
+            <View style={{ flexDirection: 'row', gap: 6, marginTop: 14 }}>
+              {['Fajr', 'Dhuhr', "'Asr", 'Maghrib', "'Isha"].map((p) => {
+                const n = prog[today()]?.salahCount || 0;
+                const i = ['Fajr', 'Dhuhr', "'Asr", 'Maghrib', "'Isha"].indexOf(p);
+                return <View key={p} style={[st_.pchip, i < n && { backgroundColor: '#BFE3D2', borderColor: '#BFE3D2' }]}><Text style={{ fontFamily: F.medium, fontSize: 11, color: i < n ? '#0F1F1A' : '#A9CFC0' }}>{p}</Text></View>;
+              })}
+            </View>
+            <Text style={[T.small, { color: '#7FA597', marginTop: 8 }]}>{prog[today()]?.salahCount || 0} of 5 completed today</Text>
+          </LinearGradient>
+        </PressScale>
+      </FadeIn>
       <FadeIn delay={380}>
         <View style={{ paddingHorizontal: 20, marginTop: 22, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' }}>
           <Text style={T.h2}>This week</Text>
@@ -116,7 +139,7 @@ export default function Adhkar({ nav }) {
           </Text>
           <Text style={{ fontFamily: F.semi, color: C.gold, fontSize: 13 }}>Edit</Text>
         </Pressable>
-        <Text style={[T.small, { paddingHorizontal: 20, marginTop: 14, lineHeight: 17 }]}>{source}</Text>
+        <Text style={[T.small, { paddingHorizontal: 20, marginTop: 14, lineHeight: 17 }]}>{source}{'\n'}{salahSource}</Text>
       </FadeIn>
     </ScrollView>
   );
@@ -126,6 +149,7 @@ const st_ = StyleSheet.create({
   cta: { height: 40, paddingHorizontal: 16, borderRadius: 20, backgroundColor: C.gold, justifyContent: 'center' },
   row: { flexDirection: 'row', alignItems: 'center', gap: 14, marginHorizontal: 20, marginTop: 12, borderRadius: 20, padding: 16, backgroundColor: C.surface, borderWidth: 1, borderColor: C.line },
   badge: { width: 44, height: 44, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
+  pchip: { flex: 1, height: 28, borderRadius: 14, borderWidth: 1, borderColor: '#2C4A42', alignItems: 'center', justifyContent: 'center' },
   bar: { width: 30, height: 10, borderRadius: 5 },
   remind: { flexDirection: 'row', alignItems: 'center', gap: 12, marginHorizontal: 20, marginTop: 18, padding: 14, borderRadius: 16, backgroundColor: '#121318', borderWidth: 1, borderStyle: 'dashed', borderColor: C.line },
 });
