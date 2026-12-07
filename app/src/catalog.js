@@ -1,21 +1,57 @@
-import data from './catalog.json';
+import bundled from './catalog.json';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import index from './quran-index.json';
 
-export const AUDIO_BASE = data.audioBase;
 export const surahIndex = index.surahs;
 export const juzIndex = index.juz;
-// Artwork is served from bta.thedifferencedigital.com/art/ (JPGs uploaded via cPanel):
-//   <surah>.jpg, <surah>-ayah-<n>.jpg, <surah>-lesson-<id>.jpg
 // Media lives in Cloudflare R2 (bucket: beyond-the-ayah).
 export const MEDIA_BASE = 'https://pub-b733805ea310402eaacba76cf02e66da.r2.dev';
 export const ART_BASE = `${MEDIA_BASE}/art`;
+const CATALOG_URL = `${MEDIA_BASE}/catalog.json`;
+const CACHE_KEY = 'bta.catalog';
+
+// These objects are updated in place when a newer catalogue arrives from R2.
+export const liveSurahs = {};
+export const covers = {};
+export const lessonArt = {};
+const ayahCount = {};
+export let AUDIO_BASE = bundled.audioBase;
+let version = 0;
 const art = (name) => ({ uri: `${ART_BASE}/${name}.jpg` });
-// Surahs whose cover <surah>.jpg is on the server. Others show a generated placeholder.
-export const covers = { '001': art('001') };
-// Lessons not tied to one ayah that have their own artwork.
-export const lessonArt = { '001': ['02', '03', '04', '12'] };
-// Highest ayah number that has <surah>-ayah-<n>.jpg on the server.
-const ayahCount = { '001': 7 };
+
+function apply(data) {
+  if (!data?.surahs || (data.version || 0) < version) return false;
+  version = data.version || 0;
+  AUDIO_BASE = data.audioBase || AUDIO_BASE;
+  for (const k of Object.keys(liveSurahs)) delete liveSurahs[k];
+  for (const s of data.surahs) {
+    const id = String(s.surah).padStart(3, '0');
+    liveSurahs[s.surah] = s;
+    if (s.art?.cover) covers[id] = art(id); else delete covers[id];
+    lessonArt[id] = s.art?.lessons || [];
+    ayahCount[id] = s.art?.ayahs || 0;
+  }
+  return true;
+}
+apply(bundled);
+
+// Load the last downloaded catalogue, then check R2 for a newer one. Calls onChange if anything changed.
+export async function refreshCatalog(onChange) {
+  try {
+    const cached = JSON.parse((await AsyncStorage.getItem(CACHE_KEY)) || 'null');
+    if (cached && apply(cached)) onChange?.();
+  } catch {}
+  try {
+    const res = await fetch(`${CATALOG_URL}?t=${Date.now()}`, { cache: 'no-store' });
+    if (!res.ok) return;
+    const fresh = await res.json();
+    if ((fresh.version || 0) > version && apply(fresh)) {
+      await AsyncStorage.setItem(CACHE_KEY, JSON.stringify(fresh));
+      onChange?.();
+    }
+  } catch {}
+}
+
 export function artFor(surahNo, lesson, ayah) {
   const s = String(surahNo).padStart(3, '0');
   if (lesson && lessonArt[s]?.includes(lesson.id)) return art(`${s}-lesson-${lesson.id}`);
@@ -23,7 +59,7 @@ export function artFor(surahNo, lesson, ayah) {
   if (a && a <= (ayahCount[s] || 0)) return art(`${s}-ayah-${a}`);
   return covers[s] || null;
 }
-export const liveSurahs = Object.fromEntries(data.surahs.map((s) => [s.surah, s]));
+
 const pad = (n) => String(n).padStart(3, '0');
 
 export function lessonTrack(surah, lesson) {

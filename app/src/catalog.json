@@ -1,4 +1,5 @@
 {
+ "version": 1796636259,
  "audioBase": "https://pub-b733805ea310402eaacba76cf02e66da.r2.dev/audio",
  "surahs": [
   {
@@ -168,6 +169,16 @@
      "hasAudio": true
     }
    ],
+   "art": {
+    "cover": true,
+    "ayahs": 7,
+    "lessons": [
+     "02",
+     "03",
+     "04",
+     "12"
+    ]
+   },
    "hasRecitation": true
   },
   {
@@ -245,6 +256,11 @@
      "hasAudio": true
     }
    ],
+   "art": {
+    "cover": false,
+    "ayahs": 0,
+    "lessons": []
+   },
    "hasRecitation": true
   }
  ]

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, Pressable, Image, StyleSheet, BackHandler, ActivityIndicator } from 'react-native';
+import { View, Text, Pressable, Image, StyleSheet, BackHandler, ActivityIndicator, AppState } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { useFonts, Inter_400Regular, Inter_500Medium, Inter_600SemiBold } from '@expo-google-fonts/inter';
@@ -9,6 +9,7 @@ import { C, F } from './src/theme';
 import { Icon, PlayIcon, PauseIcon } from './src/ui';
 import { PlayerProvider, usePlayer } from './src/player';
 import { supabase } from './src/supabase';
+import { refreshCatalog } from './src/catalog';
 import { ScreenTransition } from './src/motion';
 import Art from './src/Art';
 import Splash from './src/Splash';
@@ -28,7 +29,7 @@ import { setupNotifications, loadReminders, saveReminders } from './src/reminder
 const SCREENS = { Home, Browse, Surah, Player, Account, Adhkar, AdhkarReader, AdhkarReminders };
 const TABS = [['Home', 'home', 'Home'], ['Browse', 'list', 'Browse'], ['Adhkar', 'beads', 'Adhkar'], ['Downloads', 'download', 'Downloads'], ['Account', 'user', 'Profile']];
 
-function Shell() {
+function Shell({ catalogVersion }) {
   const p = usePlayer();
   const [stack, setStack] = useState([{ name: 'Home' }]);
   const [user, setUser] = useState(null);
@@ -59,7 +60,7 @@ function Shell() {
     <SafeAreaView style={{ flex: 1, backgroundColor: C.bg }} edges={['top', 'bottom']}>
       <StatusBar style="light" />
       <View style={{ flex: 1 }}>
-        <ScreenTransition key={stack.length + top.name + JSON.stringify(top.params || {})} kind={top.kind || 'tab'} canBack={stack.length > 1} onBack={nav.back}>
+        <ScreenTransition key={stack.length + top.name + JSON.stringify(top.params || {}) + ':' + catalogVersion} kind={top.kind || 'tab'} canBack={stack.length > 1} onBack={nav.back}>
           <Screen nav={nav} params={top.params || {}} user={user} />
         </ScreenTransition>
       </View>
@@ -97,13 +98,21 @@ function Shell() {
 export default function App() {
   const [loaded, fontError] = useFonts({ Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Fraunces_500Medium, Amiri_400Regular });
   const [splash, setSplash] = useState(true);
+  const [catalogVersion, setCatalogVersion] = useState(0);
+  // New lessons: check R2 for an updated catalogue on start and whenever the app comes back to the foreground.
+  useEffect(() => {
+    const bump = () => setCatalogVersion((v) => v + 1);
+    refreshCatalog(bump);
+    const sub = AppState.addEventListener('change', (s) => s === 'active' && refreshCatalog(bump));
+    return () => sub.remove();
+  }, []);
   const fontsReady = loaded || !!fontError;
   // Hand over from the native splash to the animated one as soon as it can draw.
   useEffect(() => { const t = setTimeout(() => SplashScreen.hideAsync().catch(() => {}), 60); return () => clearTimeout(t); }, []);
   return (
     <SafeAreaProvider>
       <View style={{ flex: 1, backgroundColor: C.bg }}>
-        {fontsReady && <PlayerProvider><Shell /></PlayerProvider>}
+        {fontsReady && <PlayerProvider><Shell catalogVersion={catalogVersion} /></PlayerProvider>}
         {splash && <Splash ready={fontsReady} onDone={() => setSplash(false)} />}
       </View>
     </SafeAreaProvider>

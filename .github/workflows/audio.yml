@@ -40,10 +40,19 @@ jobs:
       - name: Full surah recitation
         if: inputs.fullsurah != '0'
         run: scripts/full_recitation.sh "${{ inputs.surah }}" "${{ inputs.fullsurah }}"
+      - name: Publish the lesson catalogue to R2 (apps pick up new lessons from here)
+        if: success()
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+        run: |
+          python scripts/build_catalog.py
+          aws s3 cp app/src/catalog.json s3://beyond-the-ayah/catalog.json --endpoint-url https://371b04c6b02e2884dd4a81faa9c24c92.r2.cloudflarestorage.com --content-type application/json --cache-control "no-cache"
       - name: Commit audio
         run: |
           git config user.name "bta-bot"; git config user.email "bta-bot@users.noreply.github.com"
-          git add public content && git commit -m "Audio: surah ${{ inputs.surah }} lessons ${{ inputs.lessons }} (${{ inputs.voice }})" || echo "nothing new"
+          git add public content app/src/catalog.json && git commit -m "Audio: surah ${{ inputs.surah }} lessons ${{ inputs.lessons }} (${{ inputs.voice }})" || echo "nothing new"
           git pull --rebase && git push
       - name: Copy new audio to Cloudflare R2
         if: success()
