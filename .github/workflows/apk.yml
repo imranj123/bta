@@ -20,7 +20,26 @@ jobs:
         working-directory: app
         run: npx expo prebuild --platform android --clean --no-install
         env: { EXPO_NO_TELEMETRY: 1, CI: 1 }
-      - name: Gradle build (release, signed with the debug key for sideloading)
+      - name: Sign every test build with the same key and raise the version code
+        working-directory: app/android
+        run: |
+          cp ../credentials/bta-test.keystore app/bta-test.keystore
+          python3 - <<'PY'
+          import re, os
+          p = 'app/build.gradle'; g = open(p).read()
+          g = re.sub(r'versionCode \d+', 'versionCode ' + os.environ['GITHUB_RUN_NUMBER'], g, count=1)
+          g = g.replace('signingConfigs {', '''signingConfigs {
+                  btatest {
+                      storeFile file('bta-test.keystore')
+                      storePassword 'btatest123'
+                      keyAlias 'bta'
+                      keyPassword 'btatest123'
+                  }''', 1)
+          g = re.sub(r'(release \{[^}]*?)signingConfig signingConfigs\.debug', r'\1signingConfig signingConfigs.btatest', g, count=1, flags=re.S)
+          open(p, 'w').write(g)
+          PY
+          grep -n "versionCode\|signingConfig " app/build.gradle
+      - name: Gradle build (release)
         working-directory: app/android
         run: ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a,armeabi-v7a
       - name: Upload APK to R2
