@@ -18,16 +18,15 @@ jobs:
       - uses: actions/checkout@v4
       - name: Audio
         run: aws s3 sync public/audio "s3://$BUCKET/audio" --endpoint-url "$R2" --content-type audio/mpeg --cache-control "public, max-age=31536000" --size-only --no-progress
-      - name: Artwork added to the repo (art-upload/)
-        run: aws s3 sync art-upload "s3://$BUCKET/art" --endpoint-url "$R2" --content-type image/jpeg --cache-control "public, max-age=86400" --no-progress
-      - name: Artwork (from the cPanel art folder)
+      - name: Artwork — everything currently in R2 plus art-upload/, shrunk to 800px JPG (~80-120 KB)
         run: |
           mkdir -p art
-          for n in 001 001-ayah-1 001-ayah-2 001-ayah-3 001-ayah-4 001-ayah-5 001-ayah-6 001-ayah-7 001-lesson-02 001-lesson-03 001-lesson-04 001-lesson-12 002 002-ayah-1 002-ayah-2 002-ayah-3 002-ayah-4 002-ayah-5 002-ayah-6 002-ayah-7; do
-            curl -sfL "https://bta.thedifferencedigital.com/art/$n.jpg" -o "art/$n.jpg" || rm -f "art/$n.jpg"
-          done
-          ls art
-          aws s3 sync art "s3://$BUCKET/art" --endpoint-url "$R2" --content-type image/jpeg --cache-control "public, max-age=86400" --no-progress
+          aws s3 sync "s3://$BUCKET/art" art --endpoint-url "$R2" --no-progress
+          cp art-upload/*.jpg art/ 2>/dev/null || true
+          ls -la art | head -40
+          for f in art/*.jpg; do convert "$f" -resize '800x800>' -strip -interlace JPEG -sampling-factor 4:2:0 -quality 78 "$f"; done
+          ls -la art | head -40
+          aws s3 sync art "s3://$BUCKET/art" --endpoint-url "$R2" --content-type image/jpeg --cache-control "public, max-age=86400" --size-only --no-progress
       - name: Publish the lesson catalogue to R2 (apps pick up new lessons from here)
         if: success()
         env:
