@@ -73,19 +73,6 @@ export default function Surah({ nav, params, user }) {
           );
         })}
       </View>
-      <Text style={[T.h2, { paddingHorizontal: 20, marginTop: 24 }]}>{s.ayahs.length < s.ayahCount ? `Ayahs 1–${s.ayahs.length}` : 'Ayahs'}</Text>
-      <View style={{ paddingHorizontal: 20 }}>
-        {s.ayahs.map((a) => (
-          <Pressable key={a.n} onPress={() => p.playQueue([recitationTrack(s, a.n)], 0)} style={[st.row, { alignItems: 'flex-start', paddingVertical: 14 }]} accessibilityRole="button" accessibilityLabel={`Play ayah ${a.n}`}>
-            <Art source={artFor(s.surah, null, a.n)} surah={s.surah} size={48} style={{ marginTop: 4 }} />
-            <View style={{ flex: 1 }}>
-              {!!a.arabic && <Text style={[T.arabic, { fontSize: 24, lineHeight: 42, textAlign: 'right' }]}>{a.arabic}</Text>}
-              {!a.arabic && <Text style={[T.body, { fontStyle: 'italic', color: C.goldSoft }]}>{a.translit}</Text>}
-              <Text style={[T.small, { color: C.muted, marginTop: 4, lineHeight: 18 }]}>{a.translation}</Text>
-            </View>
-          </Pressable>
-        ))}
-      </View>
     </ScrollView>
   );
 }

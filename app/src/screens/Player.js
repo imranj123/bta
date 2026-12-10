@@ -19,7 +19,7 @@ export default function Player({ nav }) {
   const t = p.current;
   if (!t) return null;
   const s = liveSurahs[t.surah];
-  const ayah = t.ayahs?.[0] ? s.ayahs[t.ayahs[0] - 1] : null;
+  const ayahs = (t.ayahs || []).map((n) => s.ayahs.find((x) => x.n === n)).filter(Boolean);
   const dur = p.status.duration || 0, pos = p.status.currentTime || 0;
   const art = Math.min(width - 48, 360);
   return (
@@ -51,12 +51,17 @@ export default function Player({ nav }) {
           <IconButton name="next" size={26} label="Next" onPress={p.next} />
           <IconButton name="forward" size={22} label="Forward 15 seconds" onPress={() => p.seekBy(15)} />
         </View>
-        {ayah && (
-          <Pressable onPress={() => p.playQueue([recitationTrack(s, ayah.n), ...p.queue.slice(p.index)], 0)} style={st.ayah} accessibilityRole="button" accessibilityLabel={`Hear ayah ${ayah.n} recited`}>
-            <Text style={[ayah.arabic ? T.arabic : T.body, { fontSize: ayah.arabic ? 22 : 15, lineHeight: 38, textAlign: 'center', color: C.goldSoft }]}>{ayah.arabic || ayah.translit}</Text>
-            <Text style={[T.small, { color: C.muted, textAlign: 'center', marginTop: 4 }]}>Ayah {ayah.n} · {ayah.translation}</Text>
-            <Text style={{ fontFamily: F.medium, color: C.gold, fontSize: 12, textAlign: 'center', marginTop: 8 }}>Tap to hear it recited</Text>
-          </Pressable>
+        {ayahs.length > 0 && (
+          <View style={{ alignSelf: 'stretch', marginTop: 18 }}>
+            <Text style={[T.eyebrow, { color: C.muted, marginBottom: 8 }]}>{ayahs.length > 1 ? `Ayahs ${ayahs[0].n}–${ayahs[ayahs.length - 1].n} in this lesson` : `Ayah ${ayahs[0].n} in this lesson`}</Text>
+            {ayahs.map((a) => (
+              <Pressable key={a.n} onPress={() => p.playQueue([recitationTrack(s, a.n), ...p.queue.slice(p.index)], 0)} style={st.ayah} accessibilityRole="button" accessibilityLabel={`Hear ayah ${a.n} recited`}>
+                <Text style={[a.arabic ? T.arabic : T.body, { fontSize: a.arabic ? 22 : 15, lineHeight: 40, textAlign: 'center', color: C.goldSoft }]}>{a.arabic || a.translit}</Text>
+                <Text style={[T.small, { color: C.muted, textAlign: 'center', marginTop: 4, lineHeight: 18 }]}>{a.n}. {a.translation}</Text>
+                <Text style={{ fontFamily: F.medium, color: C.gold, fontSize: 12, textAlign: 'center', marginTop: 8 }}>Tap to hear it recited</Text>
+              </Pressable>
+            ))}
+          </View>
         )}
         {p.queue[p.index + 1] && (
           <Text style={st.next}>Next: {p.queue[p.index + 1].title}</Text>
@@ -71,6 +76,6 @@ const st = StyleSheet.create({
   fill: { height: 4, borderRadius: 2, backgroundColor: C.gold },
   controls: { alignSelf: 'stretch', flexDirection: 'row', justifyContent: 'space-evenly', alignItems: 'center', marginTop: 8 },
   big: { width: 72, height: 72, borderRadius: 36, backgroundColor: C.text, alignItems: 'center', justifyContent: 'center' },
-  ayah: { alignSelf: 'stretch', marginTop: 16, borderRadius: 16, backgroundColor: '#1D1C27', borderWidth: 1, borderColor: '#2E2C3C', padding: 14 },
+  ayah: { alignSelf: 'stretch', marginTop: 8, borderRadius: 16, backgroundColor: '#1D1C27', borderWidth: 1, borderColor: '#2E2C3C', padding: 14 },
   next: { marginTop: 14, fontFamily: F.body, fontSize: 12, color: C.muted, backgroundColor: '#1D1C27', borderRadius: 14, paddingHorizontal: 12, paddingVertical: 6, overflow: 'hidden' },
 });
