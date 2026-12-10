@@ -5,6 +5,7 @@ import { C, F } from '../theme';
 import { T, Button, IconButton, Icon } from '../ui';
 import { supabase } from '../supabase';
 import { themeChoice, setTheme } from '../theme';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 function Appearance() {
   const opts = [['dark', 'Dark'], ['light', 'Light'], ['system', 'Phone setting']];
@@ -73,7 +74,7 @@ export default function Account({ nav, params, user }) {
             <Text style={[T.arabic, { fontSize: 36, lineHeight: 56, color: C.gold }]}>مَا وَرَاءَ الآيَة</Text>
             <Text style={[T.h1, { fontSize: 30, marginTop: 6 }]}>Beyond the Ayah</Text>
             <Text style={[T.muted, { fontSize: 15, textAlign: 'center', marginTop: 8, lineHeight: 22 }]}>
-              {params?.reason === 'download' ? 'Create a free account to download lessons for offline listening.' : 'Create a free account to download lessons and keep your place.'}
+              {params?.reason === 'download' ? 'Create a free account to download lessons for offline listening.' : params?.reason === 'welcome' ? 'Assalamu alaikum. Create a free account to save your progress, download lessons and hear when new ones arrive.' : 'Create a free account to download lessons and keep your place.'}
             </Text>
           </View>
           {mode === 'signup' && (<><Text style={st.label}>Name</Text><TextInput value={name} onChangeText={setName} placeholder="Your name" placeholderTextColor={C.faint} style={st.field} autoComplete="name" /></>)}
@@ -92,7 +93,7 @@ export default function Account({ nav, params, user }) {
           <Pressable onPress={() => { setMode(mode === 'signup' ? 'signin' : 'signup'); setMsg(''); }} style={{ padding: 14, alignItems: 'center' }}>
             <Text style={{ fontFamily: F.medium, color: C.gold }}>{mode === 'signup' ? 'Already have an account? Sign in' : 'New here? Create an account'}</Text>
           </Pressable>
-          <Pressable onPress={nav.back} style={{ padding: 8, alignItems: 'center' }}><Text style={T.muted}>Not now, just listen</Text></Pressable>
+          <Pressable onPress={() => { AsyncStorage.setItem('bta.signupSkip', String(Date.now())).catch(() => {}); nav.back(); }} style={{ padding: 8, alignItems: 'center' }}><Text style={T.muted}>Not now, just listen</Text></Pressable>
           <Appearance />
         </ScrollView>
       </LinearGradient>

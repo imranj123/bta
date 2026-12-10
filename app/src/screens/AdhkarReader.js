@@ -9,6 +9,7 @@ import { ease, FadeIn } from '../motion';
 import { sessions } from '../adhkar';
 import { loadProgress, saveSession, today, streak, bumpSalah } from '../adhkarProgress';
 import { loadReminders, fmtTime } from '../reminders';
+import { track } from '../analytics';
 
 const native = Platform.OS !== 'web';
 const buzz = (kind) => {
@@ -89,7 +90,7 @@ export default function AdhkarReader({ nav, params }) {
   const animateIn = () => { slide.setValue(0); Animated.timing(slide, { toValue: 1, duration: 520, easing: ease, useNativeDriver: native }).start(); };
   const goTo = (i, c = counts) => {
     if (i >= items.length) {
-      setDone(true); buzz('done');
+      setDone(true); buzz('done'); track('adhkar_complete', session.key);
       if (session.key === 'salah') { if (all) bumpSalah(all).then(setAll); } else persist({ idx: items.length, counts: c, done: true });
       return;
     }

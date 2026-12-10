@@ -3,6 +3,7 @@ import { Platform } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useAudioPlayer, useAudioPlayerStatus, setAudioModeAsync } from 'expo-audio';
 import { loadDownloads, downloadTrack, removeTrack } from './downloads';
+import { track } from './analytics';
 
 const Ctx = createContext(null);
 export const usePlayer = () => useContext(Ctx);
@@ -23,6 +24,7 @@ export function PlayerProvider({ children }) {
     loadDownloads().then(setDownloads);
   }, []);
 
+  const trackEvent = (e, k, x) => track(e, k, x);
   const load = (track, autoplay = true) => {
     const uri = downloads[track.key] || track.url;
     player.replace({ uri });
@@ -32,6 +34,7 @@ export function PlayerProvider({ children }) {
       try { player.setActiveForLockScreen(true, { title: track.title, artist: track.subtitle, albumTitle: 'Beyond the Ayah' }); } catch {}
     }
     AsyncStorage.setItem('bta.last', JSON.stringify(track)).catch(() => {});
+    trackEvent('play', track.key, { kind: track.kind });
   };
 
   const playQueue = (tracks, i = 0) => { setQueue(tracks); setIndex(i); load(tracks[i]); };
@@ -42,7 +45,7 @@ export function PlayerProvider({ children }) {
   };
 
   useEffect(() => {
-    if (status.didJustFinish && !ended.current) { ended.current = true; go(1); }
+    if (status.didJustFinish && !ended.current) { ended.current = true; if (current) track('complete', current.key, { kind: current.kind }); go(1); }
     if (!status.didJustFinish) ended.current = false;
   }, [status.didJustFinish]);
 

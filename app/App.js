@@ -11,6 +11,8 @@ import { PlayerProvider, usePlayer } from './src/player';
 import { supabase } from './src/supabase';
 import { refreshCatalog } from './src/catalog';
 import { ScreenTransition } from './src/motion';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { startWebAnalytics } from './src/analytics';
 import Art from './src/Art';
 import Splash from './src/Splash';
 import * as SplashScreen from 'expo-splash-screen';
@@ -40,7 +42,16 @@ function Shell({ catalogVersion }) {
     tab: (name, params) => setStack([{ name, params, kind: 'tab' }]),
   };
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => setUser(data.session?.user ?? null));
+    startWebAnalytics();
+    supabase.auth.getSession().then(async ({ data }) => {
+      const u = data.session?.user ?? null;
+      setUser(u);
+      // Invite people to sign up when the app opens, unless they chose "Not now" in the last 7 days.
+      if (!u) {
+        const skipped = Number((await AsyncStorage.getItem('bta.signupSkip').catch(() => 0)) || 0);
+        if (Date.now() - skipped > 7 * 864e5) setStack((s) => (s.length === 1 ? [...s, { name: 'Account', params: { reason: 'welcome' }, kind: 'modal' }] : s));
+      }
+    });
     const { data } = supabase.auth.onAuthStateChange((_e, session) => setUser(session?.user ?? null));
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
       let handled = false;
