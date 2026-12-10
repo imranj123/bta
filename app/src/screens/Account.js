@@ -4,6 +4,25 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { C, F } from '../theme';
 import { T, Button, IconButton, Icon } from '../ui';
 import { supabase } from '../supabase';
+import { themeChoice, setTheme } from '../theme';
+
+function Appearance() {
+  const opts = [['dark', 'Dark'], ['light', 'Light'], ['system', 'Phone setting']];
+  return (
+    <View style={{ marginTop: 24 }}>
+      <Text style={[T.eyebrow, { color: C.faint }]}>Appearance</Text>
+      <View style={{ flexDirection: 'row', gap: 8, marginTop: 10 }}>
+        {opts.map(([k, l]) => (
+          <Pressable key={k} onPress={() => k !== themeChoice && setTheme(k)} accessibilityRole="radio" accessibilityState={{ selected: themeChoice === k }}
+            style={{ flex: 1, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', borderWidth: 1,
+              borderColor: themeChoice === k ? C.gold : C.line, backgroundColor: themeChoice === k ? C.gold : C.surface }}>
+            <Text style={{ fontFamily: F.semi, fontSize: 13, color: themeChoice === k ? C.onGold : C.text }}>{l}</Text>
+          </Pressable>
+        ))}
+      </View>
+    </View>
+  );
+}
 
 export default function Account({ nav, params, user }) {
   const [mode, setMode] = useState('signup');
@@ -23,6 +42,7 @@ export default function Account({ nav, params, user }) {
         <Text style={[T.body, { marginTop: 20, color: C.muted, lineHeight: 22 }]}>
           {user.user_metadata?.marketing_consent ? 'You will get an email when new surahs and lessons are added.' : 'You have chosen not to receive update emails.'}
         </Text>
+        <Appearance />
         <Button title="Sign out" kind="ghost" style={{ marginTop: 28 }} onPress={() => supabase.auth.signOut()} />
       </View>
     );
@@ -46,7 +66,7 @@ export default function Account({ nav, params, user }) {
 
   return (
     <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1 }}>
-      <LinearGradient colors={[C.plum, '#14141B', C.bg]} locations={[0, 0.45, 1]} style={{ flex: 1 }}>
+      <LinearGradient colors={[C.plum, C.bg, C.bg]} locations={[0, 0.45, 1]} style={{ flex: 1 }}>
         <ScrollView contentContainerStyle={{ padding: 24 }} keyboardShouldPersistTaps="handled">
           <IconButton name="back" label="Back" onPress={nav.back} style={st.ring} />
           <View style={{ alignItems: 'center', marginTop: 12 }}>
@@ -73,6 +93,7 @@ export default function Account({ nav, params, user }) {
             <Text style={{ fontFamily: F.medium, color: C.gold }}>{mode === 'signup' ? 'Already have an account? Sign in' : 'New here? Create an account'}</Text>
           </Pressable>
           <Pressable onPress={nav.back} style={{ padding: 8, alignItems: 'center' }}><Text style={T.muted}>Not now, just listen</Text></Pressable>
+          <Appearance />
         </ScrollView>
       </LinearGradient>
     </KeyboardAvoidingView>

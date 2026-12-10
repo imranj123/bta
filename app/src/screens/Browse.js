@@ -71,5 +71,5 @@ const st = StyleSheet.create({
   input: { flex: 1, color: C.text, fontFamily: F.body, fontSize: 14, outlineStyle: 'none' },
   tab: { height: 40, paddingHorizontal: 18, borderRadius: 20, borderWidth: 1, borderColor: C.line, backgroundColor: C.surface, justifyContent: 'center' },
   row: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 11, borderBottomWidth: 1, borderBottomColor: C.lineSoft },
-  badge: { width: 38, height: 38, borderRadius: 12, backgroundColor: C.surface, borderWidth: 1, borderColor: '#24252D', alignItems: 'center', justifyContent: 'center' },
+  badge: { width: 38, height: 38, borderRadius: 12, backgroundColor: C.surface, borderWidth: 1, borderColor: C.line, alignItems: 'center', justifyContent: 'center' },
 });

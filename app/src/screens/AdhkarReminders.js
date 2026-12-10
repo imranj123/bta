@@ -76,7 +76,7 @@ const st = StyleSheet.create({
   time: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 12, marginTop: 12 },
   step: { width: 44, height: 44, borderRadius: 22, backgroundColor: C.surface, borderWidth: 1, borderColor: C.line, alignItems: 'center', justifyContent: 'center' },
   stepT: { fontFamily: F.semi, fontSize: 22, color: C.text, lineHeight: 26 },
-  preview: { flexDirection: 'row', gap: 12, marginTop: 10, borderRadius: 20, backgroundColor: '#1E1F27', borderWidth: 1, borderColor: '#2E3039', padding: 14 },
+  preview: { flexDirection: 'row', gap: 12, marginTop: 10, borderRadius: 20, backgroundColor: C.card, borderWidth: 1, borderColor: C.miniLine, padding: 14 },
   appIcon: { width: 36, height: 36, borderRadius: 10, backgroundColor: C.gold, alignItems: 'center', justifyContent: 'center' },
   btnA: { fontFamily: F.semi, fontSize: 12, color: C.onGold, backgroundColor: C.gold, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 6, overflow: 'hidden' },
   btnB: { fontFamily: F.body, fontSize: 12, color: C.text, backgroundColor: C.line, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 6, overflow: 'hidden' },

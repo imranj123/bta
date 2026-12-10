@@ -32,7 +32,7 @@ export default function Home({ nav }) {
       </FadeIn>
 
       <FadeIn delay={120}><PressScale onPress={() => (cur ? nav.push('Player') : p.playQueue(tracks, 0))} accessibilityRole="button" scale={0.985}>
-        <LinearGradient colors={[C.plum, C.plumDeep, '#14151B']} start={{ x: 1, y: 0 }} end={{ x: 0, y: 1 }} style={st.hero}>
+        <LinearGradient colors={[C.plum, C.plumDeep, C.bg]} start={{ x: 1, y: 0 }} end={{ x: 0, y: 1 }} style={st.hero}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 12 }}>
             <View style={{ flex: 1 }}>
               <Text style={T.eyebrow}>{cur ? 'Continue listening' : 'Start here'}</Text>

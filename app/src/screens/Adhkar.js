@@ -20,7 +20,7 @@ function Ring({ value, size = 64, color = C.gold, bg = 'rgba(255,255,255,0.12)',
         <Circle cx={size / 2} cy={size / 2} r={r} stroke={bg} strokeWidth={5} fill="none" />
         <Circle cx={size / 2} cy={size / 2} r={r} stroke={color} strokeWidth={5} fill="none" strokeLinecap="round" strokeDasharray={`${c * value} ${c}`} />
       </Svg>
-      <Text style={{ fontFamily: F.semi, fontSize: 14, color: C.text }}>{label}</Text>
+      <Text style={{ fontFamily: F.semi, fontSize: 14, color: '#F2EFE8' }}>{label}</Text>
     </View>
   );
 }
@@ -55,7 +55,7 @@ export default function Adhkar({ nav }) {
                   {warm ? <Sun /> : <Moon />}
                   <Text style={[T.eyebrow, { color: warm ? '#F3D9A4' : '#C9CCF2' }]}>Now · {warm ? 'Morning' : 'Evening'}</Text>
                 </View>
-                <Text style={{ fontFamily: F.semi, fontSize: 22, color: C.text, marginTop: 10 }}>{s.title}</Text>
+                <Text style={{ fontFamily: F.semi, fontSize: 22, color: '#F2EFE8', marginTop: 10 }}>{s.title}</Text>
                 <Text style={[T.muted, { color: warm ? '#D8C7AE' : '#B9BCE0', marginTop: 4 }]}>{s.when}</Text>
               </View>
               <Ring value={doneCount / s.items.length} label={st.done ? '✓' : `${doneCount}/${s.items.length}`} color={warm ? C.gold : '#8C90D6'} />
@@ -95,7 +95,7 @@ export default function Adhkar({ nav }) {
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
               <View style={[st_.badge, { backgroundColor: '#2C4A42' }]}><Icon name="beads" size={22} color="#BFE3D2" /></View>
               <View style={{ flex: 1 }}>
-                <Text style={{ fontFamily: F.semi, fontSize: 18, color: C.text }}>After Salah</Text>
+                <Text style={{ fontFamily: F.semi, fontSize: 18, color: '#F2EFE8' }}>After Salah</Text>
                 <Text style={[T.small, { color: '#A9CFC0', marginTop: 2 }]}>Istighfar · Tasbih 33/33/33 · Ayat al-Kursi · the Quls</Text>
               </View>
               <View style={[st_.cta, { backgroundColor: '#BFE3D2' }]}><Text style={{ fontFamily: F.semi, color: '#0F1F1A', fontSize: 14 }}>Begin</Text></View>
@@ -151,5 +151,5 @@ const st_ = StyleSheet.create({
   badge: { width: 44, height: 44, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
   pchip: { flex: 1, height: 28, borderRadius: 14, borderWidth: 1, borderColor: '#2C4A42', alignItems: 'center', justifyContent: 'center' },
   bar: { width: 30, height: 10, borderRadius: 5 },
-  remind: { flexDirection: 'row', alignItems: 'center', gap: 12, marginHorizontal: 20, marginTop: 18, padding: 14, borderRadius: 16, backgroundColor: '#121318', borderWidth: 1, borderStyle: 'dashed', borderColor: C.line },
+  remind: { flexDirection: 'row', alignItems: 'center', gap: 12, marginHorizontal: 20, marginTop: 18, padding: 14, borderRadius: 16, backgroundColor: C.surface, borderWidth: 1, borderStyle: 'dashed', borderColor: C.line },
 });

@@ -23,7 +23,7 @@ export default function Player({ nav }) {
   const dur = p.status.duration || 0, pos = p.status.currentTime || 0;
   const art = Math.min(width - 48, 360);
   return (
-    <LinearGradient colors={[C.plum, '#17161F', C.bg]} locations={[0, 0.5, 1]} style={{ flex: 1 }}>
+    <LinearGradient colors={[C.plum, C.playerMid, C.bg]} locations={[0, 0.5, 1]} style={{ flex: 1 }}>
       <ScrollView contentContainerStyle={{ paddingHorizontal: 24, paddingBottom: 40, alignItems: 'center' }}>
         <View style={st.top}>
           <IconButton name="down" label="Close player" onPress={nav.back} />
@@ -72,10 +72,10 @@ export default function Player({ nav }) {
 }
 const st = StyleSheet.create({
   top: { alignSelf: 'stretch', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingTop: 12 },
-  bar: { height: 4, borderRadius: 2, backgroundColor: '#2E2C3C' },
+  bar: { height: 4, borderRadius: 2, backgroundColor: C.cardLine },
   fill: { height: 4, borderRadius: 2, backgroundColor: C.gold },
   controls: { alignSelf: 'stretch', flexDirection: 'row', justifyContent: 'space-evenly', alignItems: 'center', marginTop: 8 },
   big: { width: 72, height: 72, borderRadius: 36, backgroundColor: C.text, alignItems: 'center', justifyContent: 'center' },
-  ayah: { alignSelf: 'stretch', marginTop: 8, borderRadius: 16, backgroundColor: '#1D1C27', borderWidth: 1, borderColor: '#2E2C3C', padding: 14 },
-  next: { marginTop: 14, fontFamily: F.body, fontSize: 12, color: C.muted, backgroundColor: '#1D1C27', borderRadius: 14, paddingHorizontal: 12, paddingVertical: 6, overflow: 'hidden' },
+  ayah: { alignSelf: 'stretch', marginTop: 8, borderRadius: 16, backgroundColor: C.card, borderWidth: 1, borderColor: C.cardLine, padding: 14 },
+  next: { marginTop: 14, fontFamily: F.body, fontSize: 12, color: C.muted, backgroundColor: C.card, borderRadius: 14, paddingHorizontal: 12, paddingVertical: 6, overflow: 'hidden' },
 });

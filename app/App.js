@@ -58,7 +58,7 @@ function Shell({ catalogVersion }) {
   const activeTab = stack[0].name === 'Adhkar' ? 'Adhkar' : top.name === 'Browse' ? (top.params?.tab === 'downloads' ? 'Downloads' : 'Browse') : stack[0].name === 'Browse' ? 'Browse' : top.name === 'Account' ? 'Account' : 'Home';
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: C.bg }} edges={['top', 'bottom']}>
-      <StatusBar style="light" />
+      <StatusBar style={C.status} />
       <View style={{ flex: 1 }}>
         <ScreenTransition key={stack.length + top.name + JSON.stringify(top.params || {}) + ':' + catalogVersion} kind={top.kind || 'tab'} canBack={stack.length > 1} onBack={nav.back}>
           <Screen nav={nav} params={top.params || {}} user={user} />
@@ -119,8 +119,8 @@ export default function App() {
   );
 }
 const st = StyleSheet.create({
-  mini: { marginHorizontal: 12, marginBottom: 8, height: 60, borderRadius: 16, backgroundColor: C.surface2, borderWidth: 1, borderColor: '#2E3039', flexDirection: 'row', alignItems: 'center', gap: 12, paddingLeft: 10, paddingRight: 4, overflow: 'hidden' },
+  mini: { marginHorizontal: 12, marginBottom: 8, height: 60, borderRadius: 16, backgroundColor: C.surface2, borderWidth: 1, borderColor: C.miniLine, flexDirection: 'row', alignItems: 'center', gap: 12, paddingLeft: 10, paddingRight: 4, overflow: 'hidden' },
   miniBar: { position: 'absolute', left: 0, bottom: 0, height: 2, backgroundColor: C.gold },
-  tabs: { height: 68, backgroundColor: '#0F1015', borderTopWidth: 1, borderTopColor: '#1F2027', flexDirection: 'row' },
+  tabs: { height: 68, backgroundColor: C.tab, borderTopWidth: 1, borderTopColor: C.tabLine, flexDirection: 'row' },
   tab: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 4 },
 });

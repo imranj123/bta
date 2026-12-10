@@ -29,7 +29,7 @@ function BeadRing({ count, target, size = 260, pulse }) {
     const r = big ? (cur ? 9 : 6.5) : cur ? 6 : milestone ? 3.6 : 2.1;
     beads.push(
       <Circle key={i} cx={c + R * Math.cos(a)} cy={c + R * Math.sin(a)} r={r}
-        fill={done ? (cur ? '#FFF3D6' : C.gold) : milestone ? '#4A4560' : '#2A2838'}
+        fill={done ? (cur ? '#FFF3D6' : C.gold) : milestone ? C.beadMark : C.beadOff}
         opacity={done ? 1 : 0.9} />,
     );
   }
@@ -48,7 +48,7 @@ function BeadRing({ count, target, size = 260, pulse }) {
         {beads}
       </Svg>
       <Animated.View style={[st.core, { left: size / 2 - 80, top: size / 2 - 80, transform: [{ scale }] }]}>
-        <LinearGradient colors={['#3A2F4F', '#1C1826', '#14121B']} start={{ x: 0.2, y: 0 }} end={{ x: 0.8, y: 1 }} style={st.coreInner}>
+        <LinearGradient colors={C.core} start={{ x: 0.2, y: 0 }} end={{ x: 0.8, y: 1 }} style={st.coreInner}>
           <Text style={st.num}>{count}</Text>
           <View style={st.rule} />
           <Text style={st.of}>of {target}</Text>
@@ -162,7 +162,7 @@ export default function AdhkarReader({ nav, params }) {
             <Text style={[T.body, { textAlign: 'center', marginTop: 10, lineHeight: 21 }]}>{item.translation}</Text>
             <Text style={[T.small, { textAlign: 'center', marginTop: 12 }]}>{item.ref}</Text>
             {!!item.why && (
-              <Pressable onPress={() => setWhy(!why)} style={{ marginTop: 12, borderTopWidth: 1, borderTopColor: '#24252D', paddingTop: 12 }} accessibilityRole="button">
+              <Pressable onPress={() => setWhy(!why)} style={{ marginTop: 12, borderTopWidth: 1, borderTopColor: C.line, paddingTop: 12 }} accessibilityRole="button">
                 <Text style={{ fontFamily: F.medium, color: C.gold, fontSize: 13 }}>{why ? 'Hide' : 'Why recite this?'}</Text>
                 {why && <Text style={[T.muted, { marginTop: 8, lineHeight: 20 }]}>{item.why}</Text>}
               </Pressable>
@@ -171,7 +171,7 @@ export default function AdhkarReader({ nav, params }) {
         </ScrollView>
       </Animated.View>
       <Pressable onPress={tap} accessibilityRole="button" accessibilityLabel={`Count. ${count} of ${item.count}`} style={st.tapZone}>
-        <LinearGradient colors={['rgba(11,12,16,0)', '#100E16']} style={StyleSheet.absoluteFill} pointerEvents="none" />
+        <LinearGradient colors={[C.clear, C.fadeTo]} style={StyleSheet.absoluteFill} pointerEvents="none" />
         <BeadRing count={count} target={item.count} size={item.count >= 100 ? 240 : 220} pulse={pulse} />
         <Text style={[T.small, { color: '#6E6B74', marginTop: 8 }]}>{count >= item.count ? 'Moving to the next one…' : 'Tap anywhere to count'}</Text>
         <Pressable onPress={undo} style={[st.side, { left: 20 }]} accessibilityRole="button" accessibilityLabel="Undo last count"><Icon name="undo" size={20} /></Pressable>
@@ -191,7 +191,7 @@ const st = StyleSheet.create({
   tapZone: { alignItems: 'center', paddingTop: 6, paddingBottom: 18, cursor: 'pointer' },
   core: { position: 'absolute', width: 160, height: 160, borderRadius: 80, shadowColor: '#000', shadowOpacity: 0.5, shadowRadius: 20, shadowOffset: { width: 0, height: 14 }, elevation: 12 },
   coreInner: { flex: 1, borderRadius: 80, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: 'rgba(255,255,255,0.05)' },
-  num: { fontFamily: 'Fraunces_500Medium', fontSize: 56, color: '#F3D9A4', lineHeight: 62 },
+  num: { fontFamily: 'Fraunces_500Medium', fontSize: 56, color: C.numInk, lineHeight: 62 },
   rule: { width: 36, height: 1, backgroundColor: 'rgba(230,193,122,0.4)', marginTop: 8, marginBottom: 8 },
   of: { fontFamily: F.body, fontSize: 12, letterSpacing: 2, textTransform: 'uppercase', color: C.muted },
   side: { position: 'absolute', bottom: 22, width: 48, height: 48, borderRadius: 24, borderWidth: 1, borderColor: C.line, backgroundColor: C.surface, alignItems: 'center', justifyContent: 'center' },

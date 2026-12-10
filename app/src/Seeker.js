@@ -54,7 +54,7 @@ export default function Seeker({ position, duration, onSeek }) {
 }
 const st = StyleSheet.create({
   hit: { height: 32, justifyContent: 'center', cursor: 'pointer' },
-  track: { height: 4, borderRadius: 2, backgroundColor: '#2E2C3C', overflow: 'hidden' },
+  track: { height: 4, borderRadius: 2, backgroundColor: C.cardLine, overflow: 'hidden' },
   fill: { height: 4, backgroundColor: C.gold },
   thumb: { position: 'absolute', width: 14, height: 14, borderRadius: 7, backgroundColor: C.text, top: 9 },
   thumbActive: { width: 20, height: 20, borderRadius: 10, top: 6, backgroundColor: C.gold },
