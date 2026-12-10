@@ -53,16 +53,23 @@ export default function Account({ nav, params, user }) {
     setMsg(''); setBusy(true);
     try {
       if (mode === 'signup') {
-        const { data, error } = await supabase.auth.signUp({ email: email.trim(), password, options: { data: { full_name: name.trim(), marketing_consent: consent } } });
+        const { data, error } = await supabase.auth.signUp({ email: email.trim(), password, options: { emailRedirectTo: 'https://bta.thedifferencedigital.com/app/', data: { full_name: name.trim(), marketing_consent: consent } } });
         if (error) throw error;
-        if (!data.session) setMsg('Check your inbox to confirm your email, then sign in.');
+        if (!data.session) setMsg('Almost done! We sent a confirmation link to your email (check spam too). Tap it, then sign in here.');
         else nav.back();
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
         if (error) throw error;
         nav.back();
       }
-    } catch (e) { setMsg(e.message || 'Something went wrong'); } finally { setBusy(false); }
+    } catch (e) {
+      const m = (e && e.message) || '';
+      if (/rate limit/i.test(m)) setMsg('Too many sign-ups right now. Please try again in a little while.');
+      else if (/already registered/i.test(m)) setMsg('This email already has an account. Tap "Sign in" below.');
+      else if (/not confirmed/i.test(m)) setMsg('Please confirm your email first (check your inbox and spam folder), then sign in.');
+      else if (/invalid login/i.test(m)) setMsg('Email or password is incorrect.');
+      else setMsg(m || 'Something went wrong. Please try again.');
+    } finally { setBusy(false); }
   };
 
   return (
