@@ -1,5 +1,5 @@
 {
- "version": 1796915442,
+ "version": 1796916894,
  "audioBase": "https://pub-b733805ea310402eaacba76cf02e66da.r2.dev/audio",
  "surahs": [
   {
@@ -330,7 +330,10 @@
    "art": {
     "cover": false,
     "ayahs": 0,
-    "lessons": []
+    "lessons": [
+     "01",
+     "02"
+    ]
    },
    "hasRecitation": true
   }

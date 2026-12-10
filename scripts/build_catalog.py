@@ -12,6 +12,9 @@ for f in sorted(glob.glob("content/[0-9][0-9][0-9]-*.json")):
     c["hasRecitation"] = os.path.exists(f"public/audio/{s}/recitation/alafasy/full.mp3")
     out.append(c)
 import time
-json.dump({"version": int(time.time()), "audioBase": "https://pub-b733805ea310402eaacba76cf02e66da.r2.dev/audio", "surahs": out},
-          open("app/src/catalog.json", "w"), ensure_ascii=False, indent=1)
+data = {"version": int(time.time()), "audioBase": "https://pub-b733805ea310402eaacba76cf02e66da.r2.dev/audio", "surahs": out}
+json.dump(data, open("app/src/catalog.json", "w"), ensure_ascii=False, indent=1)
+# Same-origin copy for the web app (browsers block cross-site fetches to r2.dev)
+json.dump(data, open("public/catalog.json", "w"), ensure_ascii=False)
+
 print([(c["name"], sum(l["hasAudio"] for l in c["lessons"]), len(c["ayahs"])) for c in out])

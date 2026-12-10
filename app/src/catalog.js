@@ -7,7 +7,8 @@ export const juzIndex = index.juz;
 // Media lives in Cloudflare R2 (bucket: beyond-the-ayah).
 export const MEDIA_BASE = 'https://pub-b733805ea310402eaacba76cf02e66da.r2.dev';
 export const ART_BASE = `${MEDIA_BASE}/art`;
-const CATALOG_URL = `${MEDIA_BASE}/catalog.json`;
+import { Platform } from 'react-native';
+const CATALOG_URL = Platform.OS === 'web' ? 'https://bta.thedifferencedigital.com/catalog.json' : `${MEDIA_BASE}/catalog.json`;
 const CACHE_KEY = 'bta.catalog';
 
 // These objects are updated in place when a newer catalogue arrives from R2.
