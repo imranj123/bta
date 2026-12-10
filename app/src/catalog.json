@@ -1,5 +1,5 @@
 {
- "version": 1796916894,
+ "version": 1796924675,
  "audioBase": "https://pub-b733805ea310402eaacba76cf02e66da.r2.dev/audio",
  "surahs": [
   {
@@ -291,6 +291,30 @@
      "translit": "Ulaa'ikal-ladheenash-tarawud-dalaalata bil-hudaa famaa rabihat tijaaratuhum wa maa kaanoo muhtadeen",
      "translation": "Those are the ones who have purchased misguidance for guidance, so their transaction has brought no profit, nor were they guided.",
      "arabic": "أُو۟لَٰٓئِكَ ٱلَّذِينَ ٱشْتَرَوُا۟ ٱلضَّلَٰلَةَ بِٱلْهُدَىٰ فَمَا رَبِحَت تِّجَٰرَتُهُمْ وَمَا كَانُوا۟ مُهْتَدِينَ"
+    },
+    {
+     "n": 17,
+     "translit": "Mathaluhum kamathalil-ladhis-tawqada naaran falammaa adaa'at maa hawlahu dhahaballaahu binoorihim wa tarakahum fee dhulumaatil-laa yubsiroon",
+     "translation": "Their example is that of one who kindled a fire, but when it illuminated what was around him, Allah took away their light and left them in darkness, so they could not see.",
+     "arabic": "مَثَلُهُمْ كَمَثَلِ ٱلَّذِى ٱسْتَوْقَدَ نَارًۭا فَلَمَّآ أَضَآءَتْ مَا حَوْلَهُۥ ذَهَبَ ٱللَّهُ بِنُورِهِمْ وَتَرَكَهُمْ فِى ظُلُمَٰتٍۢ لَّا يُبْصِرُونَ"
+    },
+    {
+     "n": 18,
+     "translit": "Summun bukmun 'umyun fahum laa yarji'oon",
+     "translation": "Deaf, dumb and blind, so they will not return.",
+     "arabic": "صُمٌّۢ بُكْمٌ عُمْىٌۭ فَهُمْ لَا يَرْجِعُونَ"
+    },
+    {
+     "n": 19,
+     "translit": "Aw kasayyibim-minas-samaa'i feehi dhulumaatunw-wa ra'dunw-wa barq, yaj'aloona asaabi'ahum fee aadhaanihim minas-sawaa'iqi hadharal-mawt, wallaahu muheetum bil-kaafireen",
+     "translation": "Or like a rainstorm from the sky within which is darkness, thunder and lightning. They put their fingers in their ears against the thunderclaps in dread of death. But Allah is encompassing of the disbelievers.",
+     "arabic": "أَوْ كَصَيِّبٍۢ مِّنَ ٱلسَّمَآءِ فِيهِ ظُلُمَٰتٌۭ وَرَعْدٌۭ وَبَرْقٌۭ يَجْعَلُونَ أَصَٰبِعَهُمْ فِىٓ ءَاذَانِهِم مِّنَ ٱلصَّوَٰعِقِ حَذَرَ ٱلْمَوْتِ ۚ وَٱللَّهُ مُحِيطٌۢ بِٱلْكَٰفِرِينَ"
+    },
+    {
+     "n": 20,
+     "translit": "Yakaadul-barqu yakhtafu absaarahum, kullamaa adaa'a lahum mashaw feeh, wa idhaa adhlama 'alayhim qaamoo, wa law shaa'allaahu ladhahaba bisam'ihim wa absaarihim, innallaaha 'alaa kulli shay'in qadeer",
+     "translation": "The lightning almost snatches away their sight. Every time it lights [the way] for them, they walk therein; but when darkness comes over them, they stand still. And if Allah had willed, He could have taken away their hearing and their sight. Indeed, Allah is over all things competent.",
+     "arabic": "يَكَادُ ٱلْبَرْقُ يَخْطَفُ أَبْصَٰرَهُمْ ۖ كُلَّمَآ أَضَآءَ لَهُم مَّشَوْا۟ فِيهِ وَإِذَآ أَظْلَمَ عَلَيْهِمْ قَامُوا۟ ۚ وَلَوْ شَآءَ ٱللَّهُ لَذَهَبَ بِسَمْعِهِمْ وَأَبْصَٰرِهِمْ ۚ إِنَّ ٱللَّهَ عَلَىٰ كُلِّ شَىْءٍۢ قَدِيرٌۭ"
     }
    ],
    "lessons": [
@@ -323,6 +347,18 @@
       14,
       15,
       16
+     ],
+     "hasAudio": false
+    },
+    {
+     "id": "03",
+     "label": "Lesson 3",
+     "title": "The Two Examples of the Hypocrites",
+     "ayahs": [
+      17,
+      18,
+      19,
+      20
      ],
      "hasAudio": false
     }
