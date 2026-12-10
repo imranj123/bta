@@ -131,6 +131,9 @@
   "art": {
     "cover": false,
     "ayahs": 0,
-    "lessons": []
+    "lessons": [
+      "01",
+      "02"
+    ]
   }
 }
