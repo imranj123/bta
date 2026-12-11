@@ -4,7 +4,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { supabase } from './supabase';
 
 // Cloudflare Web Analytics site token (Cloudflare → Analytics & Logs → Web Analytics). Empty = off.
-export const CF_BEACON_TOKEN = '';
+export const CF_BEACON_TOKEN = 'c9bc367818fa4c58b54ac8d123c6a329';
 
 let device = null;
 async function deviceId() {
