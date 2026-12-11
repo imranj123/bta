@@ -161,7 +161,7 @@
     }
   ],
   "art": {
-    "cover": false,
+    "cover": true,
     "ayahs": 0,
     "lessons": [
       "01",
