@@ -175,7 +175,12 @@ export default function AdhkarReader({ nav, params }) {
         <LinearGradient colors={[C.clear, C.fadeTo]} style={StyleSheet.absoluteFill} pointerEvents="none" />
         <BeadRing count={count} target={item.count} size={item.count >= 100 ? 240 : 220} pulse={pulse} />
         <Text style={[T.small, { color: '#6E6B74', marginTop: 8 }]}>{count >= item.count ? 'Moving to the next one…' : 'Tap anywhere to count'}</Text>
-        <Pressable onPress={undo} style={[st.side, { left: 20 }]} accessibilityRole="button" accessibilityLabel="Undo last count"><Icon name="undo" size={20} /></Pressable>
+        {idx > 0 && (
+          <Pressable onPress={() => goTo(idx - 1)} style={[st.side, { left: 20, width: undefined, paddingHorizontal: 14, flexDirection: 'row', gap: 4 }]} accessibilityRole="button" accessibilityLabel="Go back to the previous dhikr">
+            <View style={{ transform: [{ rotate: '180deg' }] }}><Icon name="chev" size={16} /></View><Text style={{ fontFamily: F.semi, color: C.text, fontSize: 14 }}>Back</Text>
+          </Pressable>
+        )}
+        <Pressable onPress={undo} style={[st.side, { left: idx > 0 ? 112 : 20 }]} accessibilityRole="button" accessibilityLabel="Undo last count"><Icon name="undo" size={20} /></Pressable>
         <Pressable onPress={() => goTo(idx + 1)} style={[st.side, { right: 20, width: undefined, paddingHorizontal: 16, flexDirection: 'row', gap: 4 }]} accessibilityRole="button">
           <Text style={{ fontFamily: F.semi, color: C.text, fontSize: 14 }}>{idx === items.length - 1 ? 'Finish' : 'Skip'}</Text><Icon name="chev" size={16} />
         </Pressable>
