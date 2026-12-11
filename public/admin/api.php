@@ -1,0 +1,216 @@
+<?php
+// Beyond the Ayah admin API. Secrets live in config.php (written at deploy time from GitHub secrets).
+session_start();
+header('Content-Type: application/json');
+header('Cache-Control: no-store');
+$C = @include __DIR__ . '/config.php';
+if (!is_array($C)) $C = [];
+function out($d, $code = 200) { http_response_code($code); echo json_encode($d, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); exit; }
+function fail($m, $code = 400) { out(['error' => $m], $code); }
+function cfg($k) { global $C; return $C[$k] ?? ''; }
+function need($k, $label) { if (!cfg($k)) fail("$label isn't connected yet (missing $k secret)."); }
+
+$in = json_decode(file_get_contents('php://input'), true) ?: [];
+$action = $in['action'] ?? ($_GET['action'] ?? '');
+
+// ---------- auth ----------
+if ($action === 'login') {
+  if (!cfg('ADMIN_PASSWORD')) fail('ADMIN_PASSWORD secret is not set yet.');
+  usleep(400000);
+  if (!hash_equals(cfg('ADMIN_PASSWORD'), (string)($in['password'] ?? ''))) fail('Wrong password.', 401);
+  session_regenerate_id(true); $_SESSION['ok'] = 1; out(['ok' => true]);
+}
+if ($action === 'logout') { $_SESSION = []; session_destroy(); out(['ok' => true]); }
+if (empty($_SESSION['ok'])) fail('Please sign in.', 401);
+
+// ---------- http helper ----------
+function http($method, $url, $headers = [], $body = null, $timeout = 60) {
+  $ch = curl_init($url);
+  curl_setopt_array($ch, [CURLOPT_CUSTOMREQUEST => $method, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => $timeout,
+    CURLOPT_HTTPHEADER => $headers, CURLOPT_USERAGENT => 'bta-admin', CURLOPT_FOLLOWLOCATION => true]);
+  if ($body !== null) curl_setopt($ch, CURLOPT_POSTFIELDS, $body);
+  $res = curl_exec($ch); $code = curl_getinfo($ch, CURLINFO_HTTP_CODE); $err = curl_error($ch); curl_close($ch);
+  if ($res === false) fail("Network error: $err", 502);
+  return [$code, $res];
+}
+function gh($method, $path, $body = null) {
+  need('GH_ADMIN_TOKEN', 'GitHub');
+  [$code, $res] = http($method, 'https://api.github.com/repos/' . cfg('REPO') . $path,
+    ['Authorization: Bearer ' . cfg('GH_ADMIN_TOKEN'), 'Accept: application/vnd.github+json', 'Content-Type: application/json'],
+    $body === null ? null : json_encode($body, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+  if ($code >= 300) fail("GitHub said $code: " . substr($res, 0, 300), 502);
+  return json_decode($res, true);
+}
+function gh_file($path) { $f = gh('GET', '/contents/' . $path . '?ref=main'); return [base64_decode($f['content']), $f['sha']]; }
+function gh_put($path, $bytes, $msg, $sha = null) {
+  $b = ['message' => $msg . "\n\nFrom the Beyond the Ayah admin dashboard", 'content' => base64_encode($bytes), 'branch' => 'main'];
+  if ($sha) $b['sha'] = $sha;
+  return gh('PUT', '/contents/' . $path, $b);
+}
+function dispatch($wf, $inputs = []) { gh('POST', "/actions/workflows/$wf/dispatches", ['ref' => 'main', 'inputs' => (object)$inputs]); }
+function content_path($surah) {
+  foreach (gh('GET', '/contents/content?ref=main') as $f) if (strpos($f['name'], sprintf('%03d-', $surah)) === 0) return $f['path'];
+  return null;
+}
+function enc($data) { return json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "\n"; }
+
+switch ($action) {
+
+case 'status':
+  out(['connected' => array_map(fn($k) => (bool)cfg($k), ['github' => 'GH_ADMIN_TOKEN', 'gemini' => 'GEMINI_API_KEY',
+    'openai' => 'OPENAI_API_KEY', 'supabase' => 'SUPABASE_SERVICE_KEY', 'cloudflare' => 'CF_API_TOKEN']), 'media' => cfg('MEDIA')]);
+
+case 'lessons': {
+  [$cat] = gh_file('app/src/catalog.json'); $cat = json_decode($cat, true);
+  $live = [];
+  foreach ($cat['surahs'] ?? [] as $s) foreach ($s['lessons'] ?? [] as $l) $live[$s['surah'] . '/' . $l['id']] = !empty($l['hasAudio']);
+  $surahs = [];
+  foreach (gh('GET', '/contents/content?ref=main') as $f) {
+    if (!preg_match('/^\d{3}-.*\.json$/', $f['name'])) continue;
+    [$raw] = gh_file($f['path']); $c = json_decode($raw, true);
+    $ls = [];
+    foreach ($c['lessons'] ?? [] as $l) {
+      $has = !empty($live[$c['surah'] . '/' . $l['id']]);
+      $ls[] = ['id' => $l['id'], 'title' => $l['title'], 'ayahs' => $l['ayahs'], 'words' => str_word_count($l['script'] ?? ''),
+        'art' => in_array($l['id'], $c['art']['lessons'] ?? []), 'live' => $has];
+    }
+    $surahs[] = ['surah' => $c['surah'], 'name' => $c['name'] ?? '', 'arabic' => $c['arabicName'] ?? '', 'english' => $c['meaning'] ?? '', 'cover' => !empty($c['art']['cover']), 'lessons' => $ls];
+  }
+  out(['surahs' => $surahs]);
+}
+
+case 'runs': {
+  $r = gh('GET', '/actions/runs?per_page=12');
+  out(['runs' => array_map(fn($x) => ['name' => $x['name'], 'status' => $x['status'], 'conclusion' => $x['conclusion'],
+    'created' => $x['created_at'], 'url' => $x['html_url'], 'event' => $x['event']], $r['workflow_runs'])]);
+}
+
+case 'run_daily': dispatch('daily.yml'); out(['ok' => true]);
+
+case 'draft': {
+  need('GEMINI_API_KEY', 'Gemini');
+  $surah = (int)($in['surah'] ?? 0); $pdf = $in['pdf'] ?? '';
+  if (!$surah || !$pdf) fail('Choose a surah and a PDF.');
+  $path = content_path($surah); $existing = null; $example = '';
+  if ($path) { [$raw] = gh_file($path); $existing = json_decode($raw, true); }
+  if (!$existing) { [$raw] = gh_file('content/002-al-baqarah.json'); $ref = json_decode($raw, true); } else $ref = $existing;
+  $last = end($ref['lessons']); $example = mb_substr($last['script'], 0, 2500);
+  $next = $existing ? sprintf('%02d', count($existing['lessons']) + (isset($existing['lessons'][0]) && $existing['lessons'][0]['id'] === '00' ? 0 : 1)) : '01';
+  $prompt = "You turn a written Quran tafsir lesson (the attached PDF, Surah number $surah) into a SPOKEN audio script for the app 'Beyond the Ayah'.\n"
+    . "Rules: plain spoken English, no markdown, no bullet symbols, no headings marks, no emojis. Stay faithful to the PDF: keep every point, ayah, hadith and dua, in the same order; do not add opinions or new rulings. "
+    . "Write 'peace be upon him' after the Prophet's name. Say ayah numbers in words. For each ayah: say 'Ayah <number>.' then the transliteration, then the translation, then the explanation. "
+    . "Arabic-script text must be given in transliteration only. End with the closing dua as in the PDF.\n"
+    . "Match the tone and structure of this example from a previous lesson:\n<<<\n$example\n>>>\n"
+    . "Return JSON: {\"title\": lesson title, \"ayahs\": [{\"n\": ayah number, \"translit\": transliteration, \"translation\": English translation}], \"script\": the full spoken script}.";
+  $body = ['contents' => [['parts' => [['inline_data' => ['mime_type' => 'application/pdf', 'data' => $pdf]], ['text' => $prompt]]]],
+    'generationConfig' => ['responseMimeType' => 'application/json', 'temperature' => 0.4]];
+  $lastErr = '';
+  foreach (['gemini-2.5-flash', 'gemini-2.5-pro', 'gemini-2.0-flash'] as $model) {
+    [$code, $res] = http('POST', "https://generativelanguage.googleapis.com/v1beta/models/$model:generateContent", ['Content-Type: application/json', 'x-goog-api-key: ' . cfg('GEMINI_API_KEY')], json_encode($body), 240);
+    if ($code < 300) {
+      $j = json_decode($res, true); $txt = $j['candidates'][0]['content']['parts'][0]['text'] ?? '';
+      $d = json_decode($txt, true);
+      if (is_array($d) && !empty($d['script'])) { $d['id'] = $next; $d['label'] = 'Lesson ' . ltrim($next, '0'); $d['model'] = $model; out($d); }
+      $lastErr = 'Gemini returned an unreadable draft.';
+    } else $lastErr = "Gemini ($model) said $code: " . substr($res, 0, 200);
+  }
+  fail($lastErr, 502);
+}
+
+case 'approve': {
+  $surah = (int)$in['surah']; $l = $in['lesson'] ?? null;
+  if (!$surah || !$l || empty($l['script']) || empty($l['title'])) fail('Missing lesson details.');
+  $path = content_path($surah);
+  if (!$path) fail('This surah has no content file yet — ask Claude to set the surah up first.');
+  [$raw, $sha] = gh_file($path); $c = json_decode($raw, true);
+  $nums = array_map('intval', array_column($l['ayahs'], 'n'));
+  $have = array_column($c['ayahs'], null, 'n');
+  foreach ($l['ayahs'] as $a) { $n = (int)$a['n']; if (!isset($have[$n])) $c['ayahs'][] = ['n' => $n, 'translit' => $a['translit'], 'translation' => $a['translation']]; }
+  usort($c['ayahs'], fn($a, $b) => $a['n'] <=> $b['n']);
+  $c['lessons'] = array_values(array_filter($c['lessons'], fn($x) => $x['id'] !== $l['id']));
+  $c['lessons'][] = ['id' => $l['id'], 'label' => $l['label'], 'title' => $l['title'], 'ayahs' => $nums, 'script' => $l['script']];
+  gh_put($path, enc($c), "Surah $surah {$l['label']}: {$l['title']}", $sha);
+  sleep(2);
+  dispatch('audio.yml', ['surah' => sprintf('%03d', $surah), 'lessons' => 'none', 'recitation' => min($nums) . '-' . max($nums)]);
+  out(['ok' => true]);
+}
+
+case 'art_generate': {
+  need('OPENAI_API_KEY', 'OpenAI');
+  $p = trim($in['prompt'] ?? ''); if (!$p) fail('Write a prompt first.');
+  $full = $p . "\nSame painterly style, warm golden light, soft colours and calm reflective Islamic mood as the reference image. Square. "
+    . (empty($in['text']) ? 'No text, no letters, no faces in detail, no depiction of prophets.' : 'Only this text: ' . $in['text'] . '. No faces in detail.');
+  [$rc, $ref] = http('GET', cfg('MEDIA') . '/art/' . ($in['ref'] ?? '002-lesson-03.jpg'));
+  $tmp = tempnam(sys_get_temp_dir(), 'ref') . '.jpg'; file_put_contents($tmp, $ref);
+  $post = ['model' => 'gpt-image-1', 'prompt' => $full, 'size' => '1024x1024', 'quality' => 'medium', 'n' => 1];
+  if ($rc < 300) $post['image[]'] = new CURLFile($tmp, 'image/jpeg', 'ref.jpg');
+  [$code, $res] = http('POST', 'https://api.openai.com/v1/images/' . ($rc < 300 ? 'edits' : 'generations'), ['Authorization: Bearer ' . cfg('OPENAI_API_KEY')], $rc < 300 ? $post : json_encode($post), 240);
+  @unlink($tmp);
+  if ($code >= 300) fail('OpenAI said ' . $code . ': ' . substr($res, 0, 300), 502);
+  $j = json_decode($res, true); out(['b64' => $j['data'][0]['b64_json'] ?? '']);
+}
+
+case 'art_save': {
+  $surah = (int)$in['surah']; $kind = $in['kind'] ?? 'lesson'; $id = preg_replace('/\D/', '', $in['id'] ?? '');
+  $bytes = base64_decode($in['b64'] ?? ''); if (!$bytes || !$surah) fail('Nothing to save.');
+  if (function_exists('imagecreatefromstring') && ($im = @imagecreatefromstring($bytes))) {
+    $w = imagesx($im); $h = imagesy($im); $s = min(1, 800 / max($w, $h));
+    $o = imagecreatetruecolor((int)($w * $s), (int)($h * $s)); imagecopyresampled($o, $im, 0, 0, 0, 0, (int)($w * $s), (int)($h * $s), $w, $h);
+    ob_start(); imagejpeg($o, null, 80); $bytes = ob_get_clean();
+  }
+  $name = sprintf('%03d', $surah) . ($kind === 'cover' ? '' : '-lesson-' . sprintf('%02d', (int)$id)) . '.jpg';
+  $old = null;
+  [$code, $res] = http('GET', 'https://api.github.com/repos/' . cfg('REPO') . '/contents/art-upload/' . $name . '?ref=main', ['Authorization: Bearer ' . cfg('GH_ADMIN_TOKEN'), 'Accept: application/vnd.github+json']);
+  if ($code === 200) $old = json_decode($res, true)['sha'];
+  gh_put('art-upload/' . $name, $bytes, "Artwork $name", $old);
+  $path = content_path($surah);
+  if ($path) {
+    [$raw, $sha] = gh_file($path); $c = json_decode($raw, true); $c['art'] = $c['art'] ?? ['cover' => false, 'ayahs' => 0, 'lessons' => []];
+    if ($kind === 'cover') $c['art']['cover'] = true; elseif (!in_array(sprintf('%02d', (int)$id), $c['art']['lessons'])) $c['art']['lessons'][] = sprintf('%02d', (int)$id);
+    gh_put($path, enc($c), "Use artwork $name", $sha);
+  }
+  out(['ok' => true, 'name' => $name]);
+}
+
+case 'users': {
+  need('SUPABASE_SERVICE_KEY', 'Supabase');
+  $k = cfg('SUPABASE_SERVICE_KEY'); $h = ['apikey: ' . $k]; if (strpos($k, 'eyJ') === 0) $h[] = 'Authorization: Bearer ' . $k;
+  $all = [];
+  for ($p = 1; $p <= 20; $p++) {
+    [$code, $res] = http('GET', cfg('SUPABASE_URL') . "/auth/v1/admin/users?page=$p&per_page=500", $h);
+    if ($code >= 300) fail("Supabase said $code: " . substr($res, 0, 200), 502);
+    $u = json_decode($res, true)['users'] ?? [];
+    foreach ($u as $x) $all[] = ['name' => $x['user_metadata']['full_name'] ?? '', 'email' => $x['email'] ?? '', 'joined' => $x['created_at'] ?? null,
+      'last' => $x['last_sign_in_at'] ?? null, 'confirmed' => !empty($x['email_confirmed_at']), 'consent' => !empty($x['user_metadata']['marketing_consent'])];
+    if (count($u) < 500) break;
+  }
+  out(['users' => $all]);
+}
+
+case 'plays': {
+  need('SUPABASE_SERVICE_KEY', 'Supabase');
+  $k = cfg('SUPABASE_SERVICE_KEY'); $h = ['apikey: ' . $k]; if (strpos($k, 'eyJ') === 0) $h[] = 'Authorization: Bearer ' . $k;
+  $since = gmdate('Y-m-d\TH:i:s\Z', time() - 86400 * max(1, min(90, (int)($in['days'] ?? 7))));
+  [$code, $res] = http('GET', cfg('SUPABASE_URL') . '/rest/v1/plays?select=event,item,platform,device,created_at&created_at=gte.' . $since . '&limit=20000', $h);
+  if ($code >= 300) fail('The plays table isn\'t set up yet (Supabase said ' . $code . ').', 502);
+  out(['plays' => json_decode($res, true)]);
+}
+
+case 'traffic': {
+  need('CF_API_TOKEN', 'Cloudflare'); need('CF_ACCOUNT_ID', 'Cloudflare account');
+  $days = max(1, min(30, (int)($in['days'] ?? 7))); $from = gmdate('Y-m-d', time() - 86400 * ($days - 1));
+  $f = '{date_geq: $from, requestHost: $host}';
+  $q = 'query($acc: String!, $from: Date!, $host: String!) { viewer { accounts(filter: {accountTag: $acc}) {'
+    . " daily: rumPageloadEventsAdaptiveGroups(limit: 100, filter: $f, orderBy: [date_ASC]) { count sum { visits } dimensions { date } }"
+    . " refs: rumPageloadEventsAdaptiveGroups(limit: 8, filter: $f, orderBy: [sum_visits_DESC]) { sum { visits } dimensions { refererHost } }"
+    . " countries: rumPageloadEventsAdaptiveGroups(limit: 8, filter: $f, orderBy: [sum_visits_DESC]) { sum { visits } dimensions { countryName } }"
+    . " devices: rumPageloadEventsAdaptiveGroups(limit: 5, filter: $f, orderBy: [sum_visits_DESC]) { sum { visits } dimensions { deviceType } } } } }";
+  [$code, $res] = http('POST', 'https://api.cloudflare.com/client/v4/graphql', ['Authorization: Bearer ' . cfg('CF_API_TOKEN'), 'Content-Type: application/json'],
+    json_encode(['query' => $q, 'variables' => ['acc' => cfg('CF_ACCOUNT_ID'), 'from' => $from, 'host' => cfg('SITE_HOST')]]));
+  $j = json_decode($res, true);
+  if ($code >= 300 || !empty($j['errors'])) fail('Cloudflare: ' . ($j['errors'][0]['message'] ?? $code), 502);
+  out($j['data']['viewer']['accounts'][0] ?? []);
+}
+
+default: fail('Unknown action.');
+}

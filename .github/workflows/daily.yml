@@ -66,6 +66,17 @@ jobs:
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           AWS_DEFAULT_REGION: auto
         run: aws s3 sync public/audio s3://beyond-the-ayah/audio --endpoint-url https://371b04c6b02e2884dd4a81faa9c24c92.r2.cloudflarestorage.com --content-type audio/mpeg --cache-control "public, max-age=31536000" --size-only --no-progress
+      - name: Write admin config
+        if: steps.new.outputs.audio != '0'
+        env:
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+          GH_ADMIN_TOKEN: ${{ secrets.GH_ADMIN_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+        run: python3 scripts/write_admin_config.py
       - name: Upload to bta.thedifferencedigital.com
         if: steps.new.outputs.audio != '0'
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5

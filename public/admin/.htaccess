@@ -1,0 +1,7 @@
+Options -Indexes
+DirectoryIndex index.html
+<Files "config.php">
+  Require all denied
+</Files>
+Header set Cache-Control "no-store"
+Header set X-Robots-Tag "noindex, nofollow"

@@ -13,5 +13,5 @@ AddType application/json .json
 RewriteEngine On
 RewriteRule ^$ /app/ [R=302,L]
 RewriteCond %{REQUEST_FILENAME} -d
-RewriteCond %{REQUEST_URI} !^/app
+RewriteCond %{REQUEST_URI} !^/(app|admin)
 RewriteRule ^ /app/ [R=302,L]

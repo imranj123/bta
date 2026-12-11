@@ -2,3 +2,4 @@
 /app/dist/
 /app/.expo/
 .tts-cache/
+public/admin/config.php
