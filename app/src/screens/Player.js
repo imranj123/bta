@@ -55,7 +55,7 @@ export default function Player({ nav }) {
           <View style={{ alignSelf: 'stretch', marginTop: 18 }}>
             <Text style={[T.eyebrow, { color: C.muted, marginBottom: 8 }]}>{ayahs.length > 1 ? `Ayahs ${ayahs[0].n}–${ayahs[ayahs.length - 1].n} in this lesson` : `Ayah ${ayahs[0].n} in this lesson`}</Text>
             {ayahs.map((a) => (
-              <Pressable key={a.n} onPress={() => p.playQueue([recitationTrack(s, a.n), ...p.queue.slice(p.index)], 0)} style={st.ayah} accessibilityRole="button" accessibilityLabel={`Hear ayah ${a.n} recited`}>
+              <Pressable key={a.n} onPress={() => p.interject(recitationTrack(s, a.n))} style={st.ayah} accessibilityRole="button" accessibilityLabel={`Hear ayah ${a.n} recited`}>
                 <Text style={[a.arabic ? T.arabic : T.body, { fontSize: a.arabic ? 22 : 15, lineHeight: 40, textAlign: 'center', color: C.goldSoft }]}>{a.arabic || a.translit}</Text>
                 <Text style={[T.small, { color: C.muted, textAlign: 'center', marginTop: 4, lineHeight: 18 }]}>{a.n}. {a.translation}</Text>
                 <Text style={{ fontFamily: F.medium, color: C.gold, fontSize: 12, textAlign: 'center', marginTop: 8 }}>Tap to hear it recited</Text>

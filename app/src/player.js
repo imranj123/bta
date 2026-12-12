@@ -18,6 +18,7 @@ export function PlayerProvider({ children }) {
   const [busy, setBusy] = useState({});
   const current = queue[index] || null;
   const ended = useRef(false);
+  const pendingSeek = useRef(0);
 
   useEffect(() => {
     setAudioModeAsync({ playsInSilentMode: true, shouldPlayInBackground: true, interruptionMode: 'doNotMix' }).catch(() => {});
@@ -28,6 +29,8 @@ export function PlayerProvider({ children }) {
   const load = (track, autoplay = true) => {
     const uri = downloads[track.key] || track.url;
     player.replace({ uri });
+    pendingSeek.current = track.startAt || 0;
+    if (track.startAt) delete track.startAt; // resume once, then behave normally
     player.setPlaybackRate?.(rate);
     if (autoplay) player.play();
     if (Platform.OS !== 'web') {
@@ -44,6 +47,14 @@ export function PlayerProvider({ children }) {
     setIndex(i); load(queue[i]);
   };
 
+  // Jump back to where a lesson was paused (e.g. after hearing an ayah recited), once the file has loaded.
+  useEffect(() => {
+    if (pendingSeek.current && status.isLoaded && status.duration > 0) {
+      const t = pendingSeek.current; pendingSeek.current = 0;
+      player.seekTo(Math.min(t, status.duration - 1));
+    }
+  }, [status.isLoaded, status.duration]);
+
   useEffect(() => {
     if (status.didJustFinish && !ended.current) { ended.current = true; if (current) track('complete', current.key, { kind: current.kind }); go(1); }
     if (!status.didJustFinish) ended.current = false;
@@ -52,6 +63,13 @@ export function PlayerProvider({ children }) {
   const value = useMemo(() => ({
     current, queue, index, status, rate, downloads, busy,
     playQueue,
+    // Hear one recitation, then carry on the current lesson from the same spot.
+    interject: (t) => {
+      const onRecitation = current && current.kind === t.kind;
+      const rest = queue.slice(onRecitation ? index + 1 : index);
+      if (rest[0] && !onRecitation) rest[0] = { ...rest[0], startAt: Math.max(0, (status.currentTime || 0) - 2) };
+      playQueue([t, ...rest], 0);
+    },
     toggle: () => (status.playing ? player.pause() : player.play()),
     seekBy: (s) => player.seekTo(Math.max(0, (status.currentTime || 0) + s)),
     seekTo: (s) => player.seekTo(s),
