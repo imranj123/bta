@@ -16,6 +16,7 @@ import { startWebAnalytics } from './src/analytics';
 import Art from './src/Art';
 import Splash from './src/Splash';
 import Announcement from './src/Announcement';
+import TabBar from './src/TabBar';
 import News from './src/screens/News';
 import Seerah from './src/screens/Seerah';
 import { refreshNews, nextPopup, dismissPopup, subscribe as subscribeNews } from './src/news';
@@ -104,18 +105,7 @@ function Shell({ catalogVersion, splashDone }) {
         </Pressable>
       )}
       {showChrome && (
-        <View style={st.tabs}>
-          {TABS.map(([key, icon, label]) => {
-            const on = activeTab === key;
-            return (
-              <Pressable key={key} accessibilityRole="tab" accessibilityState={{ selected: on }} style={st.tab}
-                onPress={() => (key === 'Downloads' ? nav.tab('Browse', { tab: 'downloads' }) : key === 'Account' ? nav.push('Account') : nav.tab(key))}>
-                <Icon name={icon} size={22} color={on ? C.gold : C.faint} />
-                <Text style={{ fontFamily: F.medium, fontSize: 11, color: on ? C.gold : C.faint }}>{label}</Text>
-              </Pressable>
-            );
-          })}
-        </View>
+        <TabBar tabs={TABS} active={activeTab} onPress={(key) => (key === 'Account' ? nav.push('Account') : nav.tab(key))} />
       )}
       {popup && <Announcement item={popup} onClose={closePopup} onOpen={(i) => i.target?.surah && nav.push('Surah', { n: i.target.surah })} />}
     </SafeAreaView>
