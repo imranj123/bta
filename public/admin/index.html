@@ -82,7 +82,7 @@ async function loadCore() {
   const st = await api('status'); S.connected = st.connected; S.media = st.media; S.authed = true;
   render();
   const tasks = [
-    api('lessons').then(r => S.lessons = r.surahs).catch(e => S.lessonsErr = e.message),
+    api('lessons').then(r => { S.lessons = r.surahs; S.seerahQ = r.seerah || []; S.progUpd = r.progressUpdated; }).catch(e => S.lessonsErr = e.message),
     api('runs').then(r => S.runs = r.runs).catch(e => S.runsErr = e.message),
   ];
   if (S.connected.supabase) tasks.push(api('users').then(r => S.users = r.users).catch(e => S.usersErr = e.message), loadPlays());
@@ -114,6 +114,9 @@ function vOverview() {
   const visits = S.traffic ? sumVisits(S.traffic.daily) : null;
   const users = S.users ? S.users.length : null;
   const runs = (S.runs || []).slice(0, 5);
+  const tq = pending.map(r => ({ name: `${r.sname} · ${r.title}`, meta: `${r.words.toLocaleString()} words · ~${Math.round(r.words / 140)} min`, thumb: artUrl(r.surah, r.id), progress: r.progress }));
+  const sq = (S.seerahQ || []).map(e => ({ name: `The Seerah · ${e.title}`, meta: `Season ${e.season} · ${e.label}`, thumb: `${S.media}/art/seerah-s${e.season}e${e.id}-1.jpg`, progress: e.progress }));
+  const queue = tq.slice(0, 1).concat(sq, tq.slice(1)); // same order the voice job works in
   const attn = [];
   if (!S.connected.openai) attn.push(['Connect OpenAI', 'Needed for one-click artwork']);
   if (!S.connected.cloudflare) attn.push(['Connect Cloudflare', 'Needed for website visits']);
@@ -128,14 +131,17 @@ function vOverview() {
     <div class="card kpi"><div class="l">Website visits · ${S.days} days</div><div class="v">${visits ?? '—'}</div><div class="s">${S.connected.cloudflare ? (S.trafficErr ? esc(S.trafficErr) : 'From Cloudflare') : 'Cloudflare not connected'}</div></div>
     <div class="card kpi"><div class="l">Sign-ups</div><div class="v">${users ?? '—'}</div><div class="s">${S.connected.supabase ? 'From Supabase' : 'Supabase not connected'}</div></div>
     <div class="card kpi"><div class="l">Lesson plays · ${S.days} days</div><div class="v">${S.plays ? plays : '—'}</div><div class="s">${S.playsErr ? 'Plays table not set up' : 'Anonymous play counts'}</div></div>
-    <div class="card kpi dark"><div class="l">Lessons live</div><div class="v">${S.lessons ? live : '—'}</div><div class="s">${pending.length} in the voice queue</div></div>
+    <div class="card kpi dark"><div class="l">Lessons live</div><div class="v">${S.lessons ? live : '—'}</div><div class="s">${queue.length} in the voice queue</div></div>
   </div>
   <div class="grid">
     <div class="card span2" style="display:flex;flex-direction:column;gap:12px">
       <div class="row between"><h2>Voice queue</h2><span class="muted">Gemini free tier · checks every hour</span></div>
-      ${pending.length ? pending.map(r => `<div class="row" style="padding:12px;border-radius:14px;${r.st==='voicing'?'background:#F1F7F3':'border:1px solid var(--line)'}">
-        <img class="thumb" src="${artUrl(r.surah, r.id)}" alt="" onerror="this.style.visibility='hidden'">
-        <div style="flex:1;min-width:180px"><b>${esc(r.sname)} · ${esc(r.title)}</b><div class="muted">${r.words} words · ~${Math.round(r.words/140)} min</div></div>${pill(r.st)}</div>`).join('') : '<div class="muted">Nothing waiting — every lesson is live.</div>'}
+      ${queue.length ? queue.map((r, i) => { const pr = r.progress; const pct = pr && pr.total ? Math.round(pr.done / pr.total * 100) : 0; return `<div style="padding:14px;border-radius:14px;${i === 0 ? 'background:#F1F7F3' : 'border:1px solid var(--line)'};display:flex;flex-direction:column;gap:10px">
+        <div class="row" style="flex-wrap:nowrap"><img class="thumb" src="${r.thumb}" alt="" onerror="this.style.visibility='hidden'">
+        <div style="flex:1;min-width:0"><b>${esc(r.name)}</b><div class="muted">${r.meta}</div></div>${i === 0 ? `<span class="pill voicing">${r.progress && r.progress.done ? 'Voicing now' : 'Up next'}</span>` : pill('queued')}</div>
+        <div style="height:8px;border-radius:99px;background:#DCE9E1;overflow:hidden"><div style="width:${pct}%;height:100%;border-radius:99px;background:${i === 0 ? '#2F8A68' : '#B7CBBF'};transition:width .6s"></div></div>
+        <div class="muted" style="font-size:12px">${pr ? `${pr.done} of ${pr.total} voice parts done · ${pct}%` : 'Not started yet'}</div></div>`; }).join('') : '<div class="muted">Nothing waiting — every lesson is live.</div>'}
+      ${S.progUpd ? `<div class="muted" style="font-size:12px">Progress last updated ${ago(S.progUpd * 1000)}</div>` : ''}
       <div class="row"><button class="btn" onclick="runDaily()">Run voice job now</button><a class="btn ghost" href="https://github.com/imranj123/bta/actions" target="_blank" rel="noopener">GitHub log</a></div>
       <div class="list">${runs.map(r => `<div><span>${esc(r.name)} <span class="muted">· ${ago(r.created)}</span></span><a href="${r.url}" target="_blank" rel="noopener">${r.status === 'completed' ? (r.conclusion === 'success' ? '✓ done' : esc(r.conclusion)) : 'running…'}</a></div>`).join('')}</div>
     </div>

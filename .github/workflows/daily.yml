@@ -59,6 +59,15 @@ jobs:
           cp public/app/.htaccess /tmp/ht
           cd app && npm ci --no-audit --no-fund && EXPO_OFFLINE=1 EXPO_NO_TELEMETRY=1 CI=1 npx expo export --platform web --output-dir ../public/app
           cp /tmp/ht ../public/app/.htaccess
+      - name: Publish voice progress (for the dashboard)
+        if: always()
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+        run: |
+          [ -f progress.json ] || exit 0
+          aws s3 cp progress.json s3://beyond-the-ayah/status/progress.json --endpoint-url https://371b04c6b02e2884dd4a81faa9c24c92.r2.cloudflarestorage.com --content-type application/json --cache-control "no-cache"
       - name: Publish the lesson catalogue to R2 (apps pick up new lessons from here)
         if: steps.new.outputs.audio != '0'
         env:

@@ -86,6 +86,20 @@ def write_mp3(pcm, path):
                    input=pcm, check=True)
 
 
+def write_progress(todo, voice, style):
+    """Record how many voice parts of each waiting lesson are done, for the dashboard's progress bars."""
+    prog = {}
+    for s, l, out in todo:
+        if out and os.path.exists(out) or not out and os.path.exists(f"public/audio/{s}/tafsir/{l['id']}.mp3"):
+            continue
+        parts = chunks(l["script"])
+        done = sum(os.path.exists(os.path.join(CACHE, hashlib.sha1(f"{MODELS[0]}|{voice}|{style}|{t}".encode()).hexdigest() + ".pcm")) for t in parts)
+        key = out.replace("public/audio/", "") if out else f"{s}/tafsir/{l['id']}.mp3"
+        prog[key] = {"done": done, "total": len(parts)}
+    json.dump({"updated": int(time.time()), "items": prog}, open("progress.json", "w"))
+    print("progress:", prog)
+
+
 def make_lesson(s, l, voice, key, style, silence, out=None):
     """Voice one lesson. Returns False if the daily quota ran out (finished chunks stay cached)."""
     parts = chunks(l["script"])
@@ -130,9 +144,12 @@ def main():
                 if e.get("script") and not os.path.exists(out): seerah.append((f"Seerah S{c['season']}", e, out))
         todo[1:1] = seerah  # Seerah episodes go right after the lesson currently being voiced
         print(f"{len(todo)} lesson(s)/episode(s) waiting for audio")
-        for s, l, out in todo:
-            if not make_lesson(s, l, a.voice, key, style, silence, out):
-                break
+        try:
+            for s, l, out in todo:
+                if not make_lesson(s, l, a.voice, key, style, silence, out):
+                    break
+        finally:
+            write_progress(todo, a.voice, style)
         return
     content = json.load(open(glob.glob(f"content/{a.surah}-*.json")[0]))
     silence = b"\x00\x00" * int(RATE * GAP)

@@ -65,6 +65,9 @@ case 'lessons': {
   [$cat] = gh_file('app/src/catalog.json'); $cat = json_decode($cat, true);
   $live = [];
   foreach ($cat['surahs'] ?? [] as $s) foreach ($s['lessons'] ?? [] as $l) $live[$s['surah'] . '/' . $l['id']] = !empty($l['hasAudio']);
+  [$pc, $pr] = http('GET', cfg('MEDIA') . '/status/progress.json?t=' . time());
+  $prog = $pc < 300 ? (json_decode($pr, true) ?: []) : [];
+  $items = $prog['items'] ?? [];
   $surahs = [];
   foreach (gh('GET', '/contents/content?ref=main') as $f) {
     if (!preg_match('/^\d{3}-.*\.json$/', $f['name'])) continue;
@@ -73,11 +76,16 @@ case 'lessons': {
     foreach ($c['lessons'] ?? [] as $l) {
       $has = !empty($live[$c['surah'] . '/' . $l['id']]);
       $ls[] = ['id' => $l['id'], 'title' => $l['title'], 'ayahs' => $l['ayahs'], 'words' => str_word_count($l['script'] ?? ''),
-        'art' => in_array($l['id'], $c['art']['lessons'] ?? []), 'live' => $has];
+        'art' => in_array($l['id'], $c['art']['lessons'] ?? []), 'live' => $has,
+        'progress' => $items[sprintf('%03d', $c['surah']) . '/tafsir/' . $l['id'] . '.mp3'] ?? null];
     }
     $surahs[] = ['surah' => $c['surah'], 'name' => $c['name'] ?? '', 'arabic' => $c['arabicName'] ?? '', 'english' => $c['meaning'] ?? '', 'cover' => !empty($c['art']['cover']), 'lessons' => $ls];
   }
-  out(['surahs' => $surahs]);
+  $seerah = [];
+  foreach ($cat['seerah'] ?? [] as $se) foreach ($se['episodes'] as $e)
+    if (empty($e['hasAudio'])) $seerah[] = ['season' => $se['season'], 'id' => $e['id'], 'title' => $e['title'], 'label' => $e['label'],
+      'progress' => $items["seerah/s{$se['season']}/{$e['id']}.mp3"] ?? null];
+  out(['surahs' => $surahs, 'seerah' => $seerah, 'progressUpdated' => $prog['updated'] ?? null]);
 }
 
 case 'runs': {
