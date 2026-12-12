@@ -15,6 +15,9 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { startWebAnalytics } from './src/analytics';
 import Art from './src/Art';
 import Splash from './src/Splash';
+import Announcement from './src/Announcement';
+import News from './src/screens/News';
+import { refreshNews, nextPopup, dismissPopup, subscribe as subscribeNews } from './src/news';
 import * as SplashScreen from 'expo-splash-screen';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
@@ -28,10 +31,10 @@ import AdhkarReader from './src/screens/AdhkarReader';
 import AdhkarReminders from './src/screens/AdhkarReminders';
 import { setupNotifications, loadReminders, saveReminders } from './src/reminders';
 
-const SCREENS = { Home, Browse, Surah, Player, Account, Adhkar, AdhkarReader, AdhkarReminders };
+const SCREENS = { News, Home, Browse, Surah, Player, Account, Adhkar, AdhkarReader, AdhkarReminders };
 const TABS = [['Home', 'home', 'Home'], ['Browse', 'list', 'Browse'], ['Adhkar', 'beads', 'Adhkar'], ['Downloads', 'download', 'Downloads'], ['Account', 'user', 'Profile']];
 
-function Shell({ catalogVersion }) {
+function Shell({ catalogVersion, splashDone }) {
   const p = usePlayer();
   const [stack, setStack] = useState([{ name: 'Home' }]);
   const [user, setUser] = useState(null);
@@ -63,6 +66,16 @@ function Shell({ catalogVersion }) {
     loadReminders().then((r) => saveReminders(r, false)).catch(() => {});
     return () => { data.subscription.unsubscribe(); sub.remove(); stopN(); };
   }, []);
+  const [popup, setPopup] = useState(null);
+  const [newsTick, setNewsTick] = useState(0);
+  useEffect(() => subscribeNews(() => setNewsTick((t) => t + 1)), []);
+  // Show one unseen announcement (or new lesson) as a popup, once the splash and any sign-up screen are out of the way.
+  useEffect(() => {
+    if (!splashDone || popup || top.name === 'Account') return;
+    const t = setTimeout(() => setPopup(nextPopup()), 900);
+    return () => clearTimeout(t);
+  }, [splashDone, newsTick, top.name, popup]);
+  const closePopup = () => { if (popup) dismissPopup(popup.id); setPopup(null); };
   const Screen = SCREENS[top.name];
   const isPlayer = top.name === 'Player';
   const showChrome = !isPlayer && !['Account', 'AdhkarReader', 'AdhkarReminders'].includes(top.name);
@@ -102,6 +115,7 @@ function Shell({ catalogVersion }) {
           })}
         </View>
       )}
+      {popup && <Announcement item={popup} onClose={closePopup} onOpen={(i) => i.target?.surah && nav.push('Surah', { n: i.target.surah })} />}
     </SafeAreaView>
   );
 }
@@ -113,8 +127,8 @@ export default function App() {
   // New lessons: check R2 for an updated catalogue on start and whenever the app comes back to the foreground.
   useEffect(() => {
     const bump = () => setCatalogVersion((v) => v + 1);
-    refreshCatalog(bump);
-    const sub = AppState.addEventListener('change', (s) => s === 'active' && refreshCatalog(bump));
+    refreshCatalog(bump).catch(() => {}).finally(refreshNews);
+    const sub = AppState.addEventListener('change', (s) => s === 'active' && refreshCatalog(bump).catch(() => {}).finally(refreshNews));
     return () => sub.remove();
   }, []);
   const fontsReady = loaded || !!fontError;
@@ -123,7 +137,7 @@ export default function App() {
   return (
     <SafeAreaProvider>
       <View style={{ flex: 1, backgroundColor: C.bg }}>
-        {fontsReady && <PlayerProvider><Shell catalogVersion={catalogVersion} /></PlayerProvider>}
+        {fontsReady && <PlayerProvider><Shell catalogVersion={catalogVersion} splashDone={!splash} /></PlayerProvider>}
         {splash && <Splash ready={fontsReady} onDone={() => setSplash(false)} />}
       </View>
     </SafeAreaProvider>

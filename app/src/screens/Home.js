@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { ScrollView, View, Text, Pressable, Image, StyleSheet } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { C, F } from '../theme';
@@ -7,12 +7,15 @@ import { liveSurahs, playableLessons, covers, artFor } from '../catalog';
 import { usePlayer } from '../player';
 import { FadeIn, PressScale } from '../motion';
 import Art from '../Art';
+import { unreadCount, subscribe } from '../news';
 
 const fatiha = liveSurahs[1];
 const cardTints = [['#2D4A44', '#162320', '#BFE3D2'], ['#5A3B2C', '#21170F', '#F3D9A4'], ['#2F3556', '#14162A', '#C9CCF2']];
 
 export default function Home({ nav }) {
   const p = usePlayer();
+  const [unread, setUnread] = useState(unreadCount());
+  useEffect(() => subscribe(() => setUnread(unreadCount())), []);
   const tracks = playableLessons(fatiha);
   const cur = p.current;
   const progress = cur && p.status.duration ? p.status.currentTime / p.status.duration : 0;
@@ -24,7 +27,13 @@ export default function Home({ nav }) {
           <LinearGradient colors={[C.gold, '#B9835A']} style={st.logo}><Icon name="book" size={18} color={C.onGold} width={2} /></LinearGradient>
           <Text style={{ fontFamily: F.display, fontSize: 20, color: C.text }}>Beyond the Ayah</Text>
         </View>
-        <IconButton name="user" label="Profile" onPress={() => nav.push('Account')} style={st.ring} size={20} />
+        <View style={{ flexDirection: 'row', gap: 10 }}>
+          <View>
+            <IconButton name="bell" label={unread ? `Notifications, ${unread} new` : 'Notifications'} onPress={() => nav.push('News')} style={st.ring} size={20} />
+            {unread > 0 && <View pointerEvents="none" style={st.badge}><Text style={st.badgeText}>{unread > 9 ? '9+' : unread}</Text></View>}
+          </View>
+          <IconButton name="user" label="Profile" onPress={() => nav.push('Account')} style={st.ring} size={20} />
+        </View>
       </View>
       <FadeIn style={{ paddingHorizontal: 20, paddingTop: 18 }}>
         <Text style={T.muted}>Assalamu alaikum</Text>
@@ -103,6 +112,8 @@ const st = StyleSheet.create({
   top: { paddingHorizontal: 20, paddingTop: 12, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   logo: { width: 32, height: 32, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
   ring: { borderWidth: 1, borderColor: C.line, backgroundColor: C.surface },
+  badge: { position: 'absolute', top: -3, right: -3, minWidth: 18, height: 18, borderRadius: 9, paddingHorizontal: 4, backgroundColor: '#E2574C', alignItems: 'center', justifyContent: 'center' },
+  badgeText: { color: '#fff', fontSize: 10, fontFamily: F.semi },
   hero: { marginHorizontal: 20, marginTop: 18, borderRadius: 24, padding: 18, borderWidth: 1, borderColor: C.line },
   play: { width: 48, height: 48, borderRadius: 24, backgroundColor: C.text, alignItems: 'center', justifyContent: 'center' },
   track: { flex: 1, height: 4, borderRadius: 2, backgroundColor: C.line },

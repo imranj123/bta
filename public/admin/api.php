@@ -212,5 +212,28 @@ case 'traffic': {
   out($j['data']['viewer']['accounts'][0] ?? []);
 }
 
+case 'ann_list': {
+  [$raw] = gh_file('public/announcements.json'); $j = json_decode($raw, true) ?: ['items' => []];
+  out(['items' => $j['items'] ?? []]);
+}
+
+case 'ann_save': {
+  $items = $in['items'] ?? null; if (!is_array($items)) fail('Nothing to save.');
+  $clean = [];
+  foreach (array_slice($items, 0, 30) as $i) {
+    $t = trim($i['title'] ?? ''); if ($t === '') continue;
+    $url = trim($i['url'] ?? ''); if ($url && !preg_match('#^https?://#', $url)) $url = '';
+    $a = ['id' => preg_replace('/[^a-z0-9-]/', '', $i['id'] ?? '') ?: 'a' . time() . rand(10, 99), 'date' => $i['date'] ?? gmdate('c'),
+      'eyebrow' => mb_substr(trim($i['eyebrow'] ?? 'Announcement'), 0, 30), 'title' => mb_substr($t, 0, 90), 'body' => mb_substr(trim($i['body'] ?? ''), 0, 400),
+      'popup' => !empty($i['popup']), 'cta' => mb_substr(trim($i['cta'] ?? ''), 0, 24)];
+    if ($url) $a['url'] = $url;
+    if (!empty($i['target']['surah'])) $a['target'] = ['surah' => (int)$i['target']['surah']];
+    $clean[] = $a;
+  }
+  [$raw, $sha] = gh_file('public/announcements.json');
+  gh_put('public/announcements.json', enc(['items' => $clean]), $in['message'] ?? 'Update announcements', $sha);
+  out(['ok' => true, 'items' => $clean]);
+}
+
 default: fail('Unknown action.');
 }

@@ -237,16 +237,16 @@ function vLogin() {
   <form onsubmit="event.preventDefault();login()"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required>
   <button class="btn" style="margin-top:14px;width:100%;justify-content:center">Sign in</button></form><div id="lerr"></div></div>`;
 }
-const NAV = [['overview', 'Overview'], ['new', 'Add a lesson'], ['artwork', 'Artwork'], ['analytics', 'Analytics'], ['users', 'Users']];
+const NAV = [['overview', 'Overview'], ['new', 'Add a lesson'], ['artwork', 'Artwork'], ['ann', 'Announcements'], ['analytics', 'Analytics'], ['users', 'Users']];
 function render() {
   const r = $('#root');
   if (!S.authed) { r.innerHTML = vLogin(); return; }
-  const v = { overview: vOverview, new: vNew, artwork: vArtwork, users: vUsers, analytics: vAnalytics }[S.view]();
+  const v = { overview: vOverview, new: vNew, artwork: vArtwork, ann: vAnn, users: vUsers, analytics: vAnalytics }[S.view]();
   r.innerHTML = `<div class="app"><nav><div class="brand"><div class="logo">آية</div><div><div style="font-weight:800;font-size:15px">Beyond the Ayah</div><div style="font-size:12px;color:#A9CBBC">Admin</div></div></div>
   ${NAV.map(([k, l]) => `<button class="${S.view === k ? 'on' : ''}" onclick="go('${k}')">${l}</button>`).join('')}<div class="sp"></div>
   <button onclick="window.open('/app/','_blank')">Open the app ↗</button><button onclick="logout()">Sign out</button></nav><main>${v}</main></div>`;
 }
-function go(v) { S.view = v; render(); window.scrollTo(0, 0); }
+function go(v) { S.view = v; if (v === 'ann' && !S.ann) loadAnn(); render(); window.scrollTo(0, 0); }
 
 // ---------- actions ----------
 const login = safe(async () => { try { await api('login', { password: $('#pw').value }); await loadCore(); } catch (e) { $('#lerr').innerHTML = `<div class="err" style="margin-top:12px">${esc(e.message)}</div>`; } });
@@ -281,6 +281,56 @@ function exportCsv() {
   const csv = rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'beyond-the-ayah-users.csv'; a.click();
 }
+
+
+// ---------- announcements ----------
+const blankAnn = () => ({ eyebrow: 'Announcement', title: '', body: '', cta: '', link: 'none', surah: '', url: '', popup: true });
+const loadAnn = safe(async () => { const r = await api('ann_list'); S.ann = r.items; render(); });
+function vAnn() {
+  const f = S.annForm || (S.annForm = blankAnn());
+  const surahs = (S.lessons || []).map(x => `<option value="${x.surah}" ${+f.surah === x.surah ? 'selected' : ''}>${esc(x.name)}</option>`).join('');
+  const prev = `<div style="width:300px;max-width:100%;aspect-ratio:1199/1312;background:url('frame.jpg') center/cover, #f3e2b8;border-radius:18px;position:relative;flex:none">
+    <div style="position:absolute;left:15%;right:15%;top:20%;bottom:27%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden">
+    <div style="font-size:9px;letter-spacing:.18em;color:#9A6B2F;font-weight:700">${esc((f.eyebrow || 'ANNOUNCEMENT').toUpperCase())}</div>
+    <div style="font-family:Georgia,serif;font-size:19px;color:#3B2412;margin-top:6px;line-height:1.2">${esc(f.title) || 'Your title'}</div>
+    <div style="width:34px;height:2px;background:#D4A24C;margin:9px 0"></div>
+    <div style="font-size:11px;color:#5A3E26;line-height:1.5">${esc(f.body)}</div>
+    ${f.cta && f.link !== 'none' ? `<div style="margin-top:10px;background:#5A3A1C;color:#F6E7C4;border-radius:99px;padding:7px 14px;font-size:11px;font-weight:700">${esc(f.cta)}</div>` : ''}</div></div>`;
+  return `<div><div class="eyebrow">ANNOUNCEMENTS</div><h1>Send an announcement</h1></div>
+  <div class="card row" style="gap:24px;align-items:flex-start">
+    <div style="flex:1 1 340px;display:flex;flex-direction:column;gap:4px">
+      <label for="a-eb">Small label</label><input id="a-eb" value="${esc(f.eyebrow)}" maxlength="30" oninput="S.annForm.eyebrow=this.value;annPrev()">
+      <label for="a-t">Title</label><input id="a-t" value="${esc(f.title)}" maxlength="90" placeholder="e.g. Ramadan series starts this week" oninput="S.annForm.title=this.value;annPrev()">
+      <label for="a-b">Message</label><textarea id="a-b" maxlength="400" style="height:110px" oninput="S.annForm.body=this.value;annPrev()">${esc(f.body)}</textarea>
+      <label for="a-l">Button takes people to</label>
+      <select id="a-l" onchange="S.annForm.link=this.value;render()"><option value="none" ${f.link==='none'?'selected':''}>No button</option><option value="surah" ${f.link==='surah'?'selected':''}>A surah in the app</option><option value="url" ${f.link==='url'?'selected':''}>A web link</option></select>
+      ${f.link === 'surah' ? `<label for="a-s">Surah</label><select id="a-s" onchange="S.annForm.surah=this.value">${surahs}</select>` : ''}
+      ${f.link === 'url' ? `<label for="a-u">Link</label><input id="a-u" type="url" placeholder="https://" value="${esc(f.url)}" oninput="S.annForm.url=this.value">` : ''}
+      ${f.link !== 'none' ? `<label for="a-c">Button text</label><input id="a-c" maxlength="24" value="${esc(f.cta)}" placeholder="Listen now" oninput="S.annForm.cta=this.value;annPrev()">` : ''}
+      <label style="display:flex;gap:10px;align-items:center;margin-top:10px"><input type="checkbox" style="width:auto" ${f.popup ? 'checked' : ''} onchange="S.annForm.popup=this.checked"> Show as a popup when people open the app</label>
+      <div class="row" style="margin-top:10px"><button class="btn" ${S.busy ? 'disabled' : ''} onclick="sendAnn()">${S.busy === 'ann' ? 'Publishing…' : 'Publish announcement'}</button></div>
+      <div class="muted">Goes live in about 2 minutes. Everyone sees it in the bell on the home screen.</div>
+    </div>
+    <div id="annPrev">${prev}</div>
+  </div>
+  <div class="card"><h2>Published</h2><div class="muted" style="margin:4px 0 8px">New lessons are announced automatically when they go live — no need to post those.</div>
+  ${!S.ann ? '<div class="muted">Loading…</div>' : S.ann.length ? `<div class="scroll"><table style="min-width:560px"><thead><tr><th>ANNOUNCEMENT</th><th>DATE</th><th>POPUP</th><th></th></tr></thead><tbody>${S.ann.map((a, i) => `<tr><td><b>${esc(a.title)}</b><div class="muted">${esc(a.body)}</div></td><td>${fmtDate(a.date)}</td><td>${a.popup ? 'Yes' : 'No'}</td><td style="text-align:right"><button class="btn ghost" style="padding:8px 14px" onclick="delAnn(${i})">Remove</button></td></tr>`).join('')}</tbody></table></div>` : '<div class="muted">Nothing published yet.</div>'}</div>`;
+}
+function annPrev() { const el = $('#annPrev'); if (el) { const tmp = document.createElement('div'); tmp.innerHTML = vAnn(); el.innerHTML = tmp.querySelector('#annPrev').innerHTML; } }
+const sendAnn = safe(async () => {
+  const f = S.annForm; if (!f.title.trim()) return toast('Add a title first.');
+  if (f.link === 'surah' && !f.surah) f.surah = $('#a-s')?.value;
+  if (!confirm(`Publish "${f.title}" to everyone?`)) return;
+  const item = { id: 'a' + Date.now(), date: new Date().toISOString(), eyebrow: f.eyebrow, title: f.title, body: f.body, popup: f.popup,
+    cta: f.link === 'none' ? '' : (f.cta || 'Open'), url: f.link === 'url' ? f.url : '', target: f.link === 'surah' ? { surah: +f.surah } : null };
+  S.busy = 'ann'; render();
+  try { const r = await api('ann_save', { items: [item, ...(S.ann || [])], message: 'Announcement: ' + f.title }); S.ann = r.items; S.annForm = blankAnn(); toast('Published — live in about 2 minutes.'); }
+  finally { S.busy = false; render(); }
+});
+const delAnn = safe(async i => {
+  if (!confirm('Remove this announcement from the app?')) return;
+  const items = S.ann.filter((_, k) => k !== i); const r = await api('ann_save', { items, message: 'Remove announcement' }); S.ann = r.items; render();
+});
 
 loadCore().catch(() => { S.authed = false; render(); });
 </script>
