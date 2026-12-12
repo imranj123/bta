@@ -15,6 +15,7 @@ const CACHE_KEY = 'bta.catalog';
 export const liveSurahs = {};
 export const covers = {};
 export const lessonArt = {};
+export const seerahSeasons = [];
 const ayahCount = {};
 export let AUDIO_BASE = bundled.audioBase;
 let version = 0;
@@ -25,6 +26,7 @@ function apply(data) {
   version = data.version || 0;
   AUDIO_BASE = data.audioBase || AUDIO_BASE;
   for (const k of Object.keys(liveSurahs)) delete liveSurahs[k];
+  seerahSeasons.splice(0, seerahSeasons.length, ...(data.seerah || []));
   for (const s of data.surahs) {
     const id = String(s.surah).padStart(3, '0');
     liveSurahs[s.surah] = s;
@@ -83,4 +85,18 @@ export function recitationTrack(surah, ayah) {
 }
 export function playableLessons(surah) {
   return surah.lessons.filter((l) => l.hasAudio).map((l) => lessonTrack(surah, l));
+}
+
+// ---- Seerah series ----
+export const slideUri = (season, ep, n) => ({ uri: `${ART_BASE}/seerah-s${season}e${ep}-${n}.jpg` });
+export function seerahTrack(season, ep) {
+  return {
+    key: `seerah-s${season.season}-${ep.id}`, kind: 'seerah', season: season.season, epId: ep.id,
+    title: ep.title, subtitle: `The Seerah · Season ${season.season} · ${ep.label}`,
+    url: `${AUDIO_BASE}/seerah/s${season.season}/${ep.id}.mp3`, cover: slideUri(season.season, ep.id, 1),
+    slides: (ep.slides || []).map((sl) => ({ at: sl.at, source: slideUri(season.season, ep.id, sl.n) })), ayahs: [],
+  };
+}
+export function playableEpisodes(season) {
+  return season.episodes.filter((e) => e.hasAudio).map((e) => seerahTrack(season, e));
 }

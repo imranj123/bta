@@ -1,5 +1,5 @@
 {
- "version": 1797059663,
+ "version": 1797067905,
  "audioBase": "https://pub-b733805ea310402eaacba76cf02e66da.r2.dev/audio",
  "surahs": [
   {
@@ -412,10 +412,73 @@
     "lessons": [
      "01",
      "02",
-     "03"
+     "03",
+     "04"
     ]
    },
    "hasRecitation": true
+  }
+ ],
+ "seerah": [
+  {
+   "series": "seerah",
+   "season": 1,
+   "title": "Before the Prophethood",
+   "episodes": [
+    {
+     "id": "01",
+     "label": "Episode 1",
+     "title": "The Valley Without Water",
+     "summary": "Hajar and Ismail in the empty valley, the gift of Zamzam, the Kaaba raised by Ibrahim and Ismail, and a dua for a messenger.",
+     "slides": [
+      {
+       "n": 1,
+       "at": 0.0
+      },
+      {
+       "n": 2,
+       "at": 0.0772
+      },
+      {
+       "n": 3,
+       "at": 0.1322
+      },
+      {
+       "n": 4,
+       "at": 0.2043
+      },
+      {
+       "n": 5,
+       "at": 0.2832
+      },
+      {
+       "n": 6,
+       "at": 0.3682
+      },
+      {
+       "n": 7,
+       "at": 0.4396
+      },
+      {
+       "n": 8,
+       "at": 0.5948
+      },
+      {
+       "n": 9,
+       "at": 0.7192
+      },
+      {
+       "n": 10,
+       "at": 0.7456
+      },
+      {
+       "n": 11,
+       "at": 0.8872
+      }
+     ],
+     "hasAudio": false
+    }
+   ]
   }
  ]
 }

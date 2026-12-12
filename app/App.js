@@ -17,6 +17,7 @@ import Art from './src/Art';
 import Splash from './src/Splash';
 import Announcement from './src/Announcement';
 import News from './src/screens/News';
+import Seerah from './src/screens/Seerah';
 import { refreshNews, nextPopup, dismissPopup, subscribe as subscribeNews } from './src/news';
 import * as SplashScreen from 'expo-splash-screen';
 
@@ -31,7 +32,7 @@ import AdhkarReader from './src/screens/AdhkarReader';
 import AdhkarReminders from './src/screens/AdhkarReminders';
 import { setupNotifications, loadReminders, saveReminders } from './src/reminders';
 
-const SCREENS = { News, Home, Browse, Surah, Player, Account, Adhkar, AdhkarReader, AdhkarReminders };
+const SCREENS = { Seerah, News, Home, Browse, Surah, Player, Account, Adhkar, AdhkarReader, AdhkarReminders };
 const TABS = [['Home', 'home', 'Home'], ['Browse', 'list', 'Browse'], ['Adhkar', 'beads', 'Adhkar'], ['Downloads', 'download', 'Downloads'], ['Account', 'user', 'Profile']];
 
 function Shell({ catalogVersion, splashDone }) {

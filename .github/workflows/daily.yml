@@ -21,7 +21,7 @@ jobs:
       - id: p
         run: |
           git ls-tree -r --name-only HEAD public/audio > /tmp/have.txt
-          n=$(python3 -c "import glob,json;h=set(open('/tmp/have.txt').read().split());print(sum(1 for f in glob.glob('content/[0-9][0-9][0-9]-*.json') for c in [json.load(open(f))] for l in c['lessons'] if f\"public/audio/{c['surah']:03d}/tafsir/{l['id']}.mp3\" not in h))")
+          n=$(python3 -c "import glob,json;h=set(open('/tmp/have.txt').read().split());t=sum(1 for f in glob.glob('content/[0-9][0-9][0-9]-*.json') for c in [json.load(open(f))] for l in c['lessons'] if f\"public/audio/{c['surah']:03d}/tafsir/{l['id']}.mp3\" not in h);t+=sum(1 for f in glob.glob('content/seerah/s*.json') for c in [json.load(open(f))] for e in c['episodes'] if f\"public/audio/seerah/s{c['season']}/{e['id']}.mp3\" not in h);print(t)")
           echo "$n lesson(s) waiting"; echo "pending=$n" >> "$GITHUB_OUTPUT"
   voice:
     needs: check

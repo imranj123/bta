@@ -157,6 +157,34 @@ case 'art_generate': {
   $j = json_decode($res, true); out(['b64' => $j['data'][0]['b64_json'] ?? '']);
 }
 
+case 'seerah': {
+  [$cat] = gh_file('app/src/catalog.json'); $cat = json_decode($cat, true); $live = [];
+  foreach ($cat['seerah'] ?? [] as $se) foreach ($se['episodes'] as $e) $live[$se['season'] . '/' . $e['id']] = !empty($e['hasAudio']);
+  $out = [];
+  foreach (gh('GET', '/contents/content/seerah?ref=main') as $f) {
+    if (!preg_match('/^s\d+\.json$/', $f['name'])) continue;
+    [$raw] = gh_file($f['path']); $c = json_decode($raw, true);
+    foreach ($c['episodes'] as &$e) { $e['words'] = str_word_count($e['script'] ?? ''); unset($e['script']); $e['live'] = $live[$c['season'] . '/' . $e['id']] ?? false; }
+    $out[] = $c;
+  }
+  out(['seasons' => $out]);
+}
+
+case 'seerah_slide': {
+  $season = (int)$in['season']; $ep = preg_replace('/\D/', '', $in['ep'] ?? ''); $n = (int)$in['n'];
+  $bytes = base64_decode($in['b64'] ?? ''); if (!$bytes || !$season || !$ep || !$n) fail('Nothing to save.');
+  if (function_exists('imagecreatefromstring') && ($im = @imagecreatefromstring($bytes))) {
+    $w = imagesx($im); $h = imagesy($im); $sc = min(1, 1400 / max($w, $h));
+    $o = imagecreatetruecolor((int)($w * $sc), (int)($h * $sc)); imagecopyresampled($o, $im, 0, 0, 0, 0, (int)($w * $sc), (int)($h * $sc), $w, $h);
+    ob_start(); imagejpeg($o, null, 84); $bytes = ob_get_clean();
+  }
+  $name = "seerah-s{$season}e{$ep}-{$n}.jpg"; $old = null;
+  [$code, $res] = http('GET', 'https://api.github.com/repos/' . cfg('REPO') . '/contents/art-upload/' . $name . '?ref=main', ['Authorization: Bearer ' . cfg('GH_ADMIN_TOKEN'), 'Accept: application/vnd.github+json']);
+  if ($code === 200) $old = json_decode($res, true)['sha'];
+  gh_put('art-upload/' . $name, $bytes, "Seerah slide $name", $old);
+  out(['ok' => true, 'name' => $name]);
+}
+
 case 'art_save': {
   $surah = (int)$in['surah']; $kind = $in['kind'] ?? 'lesson'; $id = preg_replace('/\D/', '', $in['id'] ?? '');
   $bytes = base64_decode($in['b64'] ?? ''); if (!$bytes || !$surah) fail('Nothing to save.');

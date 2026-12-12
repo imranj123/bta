@@ -11,8 +11,17 @@ for f in sorted(glob.glob("content/[0-9][0-9][0-9]-*.json")):
         l["hasAudio"] = os.path.exists(f"public/audio/{s}/tafsir/{l['id']}.mp3")
     c["hasRecitation"] = os.path.exists(f"public/audio/{s}/recitation/alafasy/full.mp3")
     out.append(c)
+seerah = []
+for f in sorted(glob.glob("content/seerah/s*.json")):
+    c = json.load(open(f))
+    for e in c["episodes"]:
+        script = e.pop("script", "")
+        e["hasAudio"] = os.path.exists(f"public/audio/seerah/s{c['season']}/{e['id']}.mp3")
+        # Each slide starts where its phrase falls in the script (as a fraction of the episode).
+        e["slides"] = [{"n": sl["n"], "at": round(max(0, script.find(sl["from"])) / max(1, len(script)), 4)} for sl in e.get("slides", [])]
+    seerah.append(c)
 import time
-data = {"version": int(time.time()), "audioBase": "https://pub-b733805ea310402eaacba76cf02e66da.r2.dev/audio", "surahs": out}
+data = {"version": int(time.time()), "audioBase": "https://pub-b733805ea310402eaacba76cf02e66da.r2.dev/audio", "surahs": out, "seerah": seerah}
 json.dump(data, open("app/src/catalog.json", "w"), ensure_ascii=False, indent=1)
 # Same-origin copy for the web app (browsers block cross-site fetches to r2.dev)
 json.dump(data, open("public/catalog.json", "w"), ensure_ascii=False)

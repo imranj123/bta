@@ -7,6 +7,7 @@ import { liveSurahs, recitationTrack } from '../catalog';
 import { usePlayer } from '../player';
 import Seeker from '../Seeker';
 import Art from '../Art';
+import Slideshow from '../Slideshow';
 import { ease, FadeIn } from '../motion';
 
 export default function Player({ nav }) {
@@ -18,7 +19,8 @@ export default function Player({ nav }) {
   }, [p.status.playing]);
   const t = p.current;
   if (!t) return null;
-  const s = liveSurahs[t.surah];
+  const seerah = t.kind === 'seerah';
+  const s = liveSurahs[t.surah] || { ayahs: [], name: '' };
   const ayahs = (t.ayahs || []).map((n) => s.ayahs.find((x) => x.n === n)).filter(Boolean);
   const dur = p.status.duration || 0, pos = p.status.currentTime || 0;
   const art = Math.min(width - 48, 360);
@@ -29,15 +31,17 @@ export default function Player({ nav }) {
           <IconButton name="down" label="Close player" onPress={nav.back} />
           <View style={{ alignItems: 'center' }}>
             <Text style={[T.small, { letterSpacing: 1.2, textTransform: 'uppercase', color: C.muted }]}>Playing from</Text>
-            <Text style={{ fontFamily: F.semi, fontSize: 13, color: C.text }}>Surah {s.name}</Text>
+            <Text style={{ fontFamily: F.semi, fontSize: 13, color: C.text }}>{seerah ? 'The Seerah' : `Surah ${s.name}`}</Text>
           </View>
           <View style={{ width: 44 }} />
         </View>
         <Animated.View style={{ marginTop: 16, transform: [{ scale: art_v.interpolate({ inputRange: [0, 1], outputRange: [0.9, 1] }) }], shadowColor: '#000', shadowOpacity: 0.5, shadowRadius: 30, shadowOffset: { width: 0, height: 18 }, elevation: 16, borderRadius: 24 }}>
-          <Art source={t.cover} surah={t.surah} size={art} radius={24} />
+          {seerah
+            ? <Slideshow slides={t.slides || []} position={pos} duration={dur} width={Math.min(width - 32, 420)} height={Math.min(width - 32, 420) * 1.25} title={t.title} />
+            : <Art source={t.cover} surah={t.surah} size={art} radius={24} />}
         </Animated.View>
         <FadeIn key={t.key} delay={150} style={{ alignSelf: 'stretch', marginTop: 18 }}>
-          <Text style={T.eyebrow}>{t.kind === 'tafsir' ? t.subtitle.split(' · ')[1] : 'Recitation'}</Text>
+          <Text style={T.eyebrow}>{t.kind === 'tafsir' ? t.subtitle.split(' · ')[1] : seerah ? t.subtitle.split(' · ').slice(1).join(' · ') : 'Recitation'}</Text>
           <Text style={{ fontFamily: F.display, fontSize: 20, color: C.text, marginTop: 4, lineHeight: 26 }}>{t.title}</Text>
           {t.kind === 'recitation' && <Text style={[T.muted, { marginTop: 2 }]}>{t.subtitle}</Text>}
         </FadeIn>

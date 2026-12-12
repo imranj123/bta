@@ -3,7 +3,7 @@ import { ScrollView, View, Text, Pressable, Image, StyleSheet } from 'react-nati
 import { LinearGradient } from 'expo-linear-gradient';
 import { C, F } from '../theme';
 import { T, Icon, IconButton, PlayIcon, PauseIcon } from '../ui';
-import { liveSurahs, playableLessons, covers, artFor } from '../catalog';
+import { liveSurahs, playableLessons, covers, artFor, seerahSeasons, slideUri } from '../catalog';
 import { usePlayer } from '../player';
 import { FadeIn, PressScale } from '../motion';
 import Art from '../Art';
@@ -97,6 +97,19 @@ export default function Home({ nav }) {
         </ScrollView>
       </FadeIn>
 
+      {seerahSeasons.length > 0 && (
+        <FadeIn delay={480}>
+          <PressScale onPress={() => nav.push('Seerah')} style={st.seerah}>
+            <Image source={slideUri(1, '01', 1)} style={StyleSheet.absoluteFill} resizeMode="cover" />
+            <LinearGradient colors={['rgba(20,14,8,0.15)', 'rgba(20,14,8,0.9)']} style={StyleSheet.absoluteFill} />
+            <View style={{ flex: 1 }} />
+            <Text style={{ fontFamily: F.arabic, fontSize: 22, color: '#F3D9A4' }}>السيرة النبوية</Text>
+            <Text style={{ fontFamily: F.display, fontSize: 22, color: '#F7EEDD' }}>The Seerah</Text>
+            <Text style={{ fontFamily: F.body, fontSize: 13, color: '#E3D6BF', marginTop: 4 }}>The life of the Prophet, peace be upon him, as a story · New series</Text>
+          </PressScale>
+        </FadeIn>
+      )}
+
       <FadeIn delay={520}><Text style={[T.h2, { paddingHorizontal: 20, marginTop: 24, marginBottom: 10 }]}>Browse</Text>
       <View style={{ flexDirection: 'row', gap: 12, paddingHorizontal: 20 }}>
         {[['114', 'Surahs', 'surahs'], ['30', 'Juz', 'juz']].map(([n, l, tab]) => (
@@ -111,6 +124,7 @@ export default function Home({ nav }) {
 const st = StyleSheet.create({
   top: { paddingHorizontal: 20, paddingTop: 12, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   logo: { width: 32, height: 32, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
+  seerah: { marginHorizontal: 20, marginTop: 24, height: 190, borderRadius: 24, overflow: 'hidden', padding: 18, backgroundColor: '#2a2016' },
   ring: { borderWidth: 1, borderColor: C.line, backgroundColor: C.surface },
   badge: { position: 'absolute', top: -3, right: -3, minWidth: 18, height: 18, borderRadius: 9, paddingHorizontal: 4, backgroundColor: '#E2574C', alignItems: 'center', justifyContent: 'center' },
   badgeText: { color: '#fff', fontSize: 10, fontFamily: F.semi },

@@ -26,11 +26,14 @@ jobs:
           ls -la art | head -40
           python3 -m pip install -q pillow
           python3 -c "
-          import glob
+          import glob, os
           from PIL import Image
-          for f in glob.glob('art/*.jpg'):
-              im = Image.open(f).convert('RGB'); im.thumbnail((800, 800))
-              im.save(f, 'JPEG', quality=78, optimize=True, progressive=True)
+          # Only shrink the newly uploaded files (re-saving the rest every run would slowly blur them).
+          for src in glob.glob('art-upload/*.jpg'):
+              f = 'art/' + os.path.basename(src)
+              size = 1400 if os.path.basename(f).startswith('seerah-') else 800
+              im = Image.open(f).convert('RGB'); im.thumbnail((size, size))
+              im.save(f, 'JPEG', quality=80, optimize=True, progressive=True)
           "
           ls -la art | head -40
           aws s3 sync art "s3://$BUCKET/art" --endpoint-url "$R2" --content-type image/jpeg --cache-control "public, max-age=86400" --size-only --no-progress

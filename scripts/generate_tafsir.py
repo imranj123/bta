@@ -86,7 +86,7 @@ def write_mp3(pcm, path):
                    input=pcm, check=True)
 
 
-def make_lesson(s, l, voice, key, style, silence):
+def make_lesson(s, l, voice, key, style, silence, out=None):
     """Voice one lesson. Returns False if the daily quota ran out (finished chunks stay cached)."""
     parts = chunks(l["script"])
     print(f"Surah {s} lesson {l['id']}: {l['title']} ({len(parts)} chunks)")
@@ -99,9 +99,10 @@ def make_lesson(s, l, voice, key, style, silence):
         done = sum(os.path.exists(os.path.join(CACHE, hashlib.sha1(f"{MODELS[0]}|{voice}|{style}|{t}".encode()).hexdigest() + ".pcm")) for t in parts)
         print(f"Daily quota reached. {done}/{len(parts)} chunks of this lesson are saved; continuing next run.")
         return False
-    os.makedirs(f"public/audio/{s}/tafsir", exist_ok=True)
-    write_mp3(pcm, f"public/audio/{s}/tafsir/{l['id']}.mp3")
-    print(f"  saved public/audio/{s}/tafsir/{l['id']}.mp3")
+    out = out or f"public/audio/{s}/tafsir/{l['id']}.mp3"
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    write_mp3(pcm, out)
+    print(f"  saved {out}")
     return True
 
 
@@ -120,10 +121,17 @@ def main():
         todo = []
         for f in sorted(glob.glob("content/[0-9][0-9][0-9]-*.json")):
             c = json.load(open(f)); s = f"{c['surah']:03d}"
-            todo += [(s, c, l) for l in c["lessons"] if not os.path.exists(f"public/audio/{s}/tafsir/{l['id']}.mp3")]
-        print(f"{len(todo)} lesson(s) waiting for audio")
-        for s, c, l in todo:
-            if not make_lesson(s, l, a.voice, key, style, silence):
+            todo += [(s, l, None) for l in c["lessons"] if not os.path.exists(f"public/audio/{s}/tafsir/{l['id']}.mp3")]
+        seerah = []
+        for f in sorted(glob.glob("content/seerah/s*.json")):
+            c = json.load(open(f))
+            for e in c["episodes"]:
+                out = f"public/audio/seerah/s{c['season']}/{e['id']}.mp3"
+                if e.get("script") and not os.path.exists(out): seerah.append((f"Seerah S{c['season']}", e, out))
+        todo[1:1] = seerah  # Seerah episodes go right after the lesson currently being voiced
+        print(f"{len(todo)} lesson(s)/episode(s) waiting for audio")
+        for s, l, out in todo:
+            if not make_lesson(s, l, a.voice, key, style, silence, out):
                 break
         return
     content = json.load(open(glob.glob(f"content/{a.surah}-*.json")[0]))
