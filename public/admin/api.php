@@ -1,6 +1,7 @@
 <?php
 // Beyond the Ayah admin API. Secrets live in config.php (written at deploy time from GitHub secrets).
 session_start();
+@set_time_limit(600);
 header('Content-Type: application/json');
 header('Cache-Control: no-store');
 $C = @include __DIR__ . '/config.php';
@@ -142,11 +143,17 @@ case 'art_generate': {
     . (empty($in['text']) ? 'No text, no letters, no faces in detail, no depiction of prophets.' : 'Only this text: ' . $in['text'] . '. No faces in detail.');
   [$rc, $ref] = http('GET', cfg('MEDIA') . '/art/' . ($in['ref'] ?? '002-lesson-03.jpg'));
   $tmp = tempnam(sys_get_temp_dir(), 'ref') . '.jpg'; file_put_contents($tmp, $ref);
-  $post = ['model' => 'gpt-image-1', 'prompt' => $full, 'size' => '1024x1024', 'quality' => 'medium', 'n' => 1];
-  if ($rc < 300) $post['image[]'] = new CURLFile($tmp, 'image/jpeg', 'ref.jpg');
-  [$code, $res] = http('POST', 'https://api.openai.com/v1/images/' . ($rc < 300 ? 'edits' : 'generations'), ['Authorization: Bearer ' . cfg('OPENAI_API_KEY')], $rc < 300 ? $post : json_encode($post), 240);
+  $useRef = $rc < 300; $lastErr = '';
+  foreach (['gpt-image-2.5-sunburst', 'gpt-image-2.5-flare', 'gpt-image-2', 'gpt-image-1.5', 'chatgpt-image-latest'] as $model) {
+    $post = ['model' => $model, 'prompt' => $full, 'size' => '1024x1024', 'quality' => 'medium', 'n' => 1];
+    if ($useRef) $post['image[]'] = new CURLFile($tmp, 'image/jpeg', 'ref.jpg');
+    [$code, $res] = http('POST', 'https://api.openai.com/v1/images/' . ($useRef ? 'edits' : 'generations'), ['Authorization: Bearer ' . cfg('OPENAI_API_KEY')], $useRef ? $post : json_encode($post), 240);
+    if ($code < 300) break;
+    $lastErr = 'OpenAI said ' . $code . ': ' . substr($res, 0, 300);
+    if (!preg_match('/model|does not exist|not supported|invalid_value/i', $res)) break; // a real error, not a model-name problem
+  }
   @unlink($tmp);
-  if ($code >= 300) fail('OpenAI said ' . $code . ': ' . substr($res, 0, 300), 502);
+  if ($code >= 300) fail($lastErr, 502);
   $j = json_decode($res, true); out(['b64' => $j['data'][0]['b64_json'] ?? '']);
 }
 
