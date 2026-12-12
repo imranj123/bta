@@ -128,7 +128,7 @@ function vOverview() {
   </div>
   <div class="grid">
     <div class="card span2" style="display:flex;flex-direction:column;gap:12px">
-      <div class="row between"><h2>Voice queue</h2><span class="muted">Gemini free tier · runs daily at 1:47 pm</span></div>
+      <div class="row between"><h2>Voice queue</h2><span class="muted">Gemini free tier · checks every hour</span></div>
       ${pending.length ? pending.map(r => `<div class="row" style="padding:12px;border-radius:14px;${r.st==='voicing'?'background:#F1F7F3':'border:1px solid var(--line)'}">
         <img class="thumb" src="${artUrl(r.surah, r.id)}" alt="" onerror="this.style.visibility='hidden'">
         <div style="flex:1;min-width:180px"><b>${esc(r.sname)} · ${esc(r.title)}</b><div class="muted">${r.words} words · ~${Math.round(r.words/140)} min</div></div>${pill(r.st)}</div>`).join('') : '<div class="muted">Nothing waiting — every lesson is live.</div>'}

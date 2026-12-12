@@ -1,16 +1,31 @@
 name: Daily voice generation (free tier)
-# Gemini's free tier only allows a few voice requests a day. This runs once a day, just after the
-# quota resets, voices as many pending lesson chunks as it can (keeping finished ones in the cache),
+# Gemini's free tier only allows a few voice requests at a time. This runs every hour (skipping fast
+# when nothing is waiting), voices as many pending lesson chunks as it can (keeping finished ones in the cache),
 # and when a lesson is complete it rebuilds the web app and publishes everything.
 on:
   schedule:
-    - cron: "17 8 * * *"   # 08:17 UTC = 13:47 Sri Lanka, just after the Pacific-midnight quota reset
+    - cron: "17 * * * *"   # every hour at :17; a quick check skips the run when nothing is waiting
   workflow_dispatch:
 permissions:
   contents: write
 concurrency: { group: daily-voice, cancel-in-progress: false }
 jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      pending: ${{ steps.p.outputs.pending }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: content }
+      - id: p
+        run: |
+          git ls-tree -r --name-only HEAD public/audio > /tmp/have.txt
+          n=$(python3 -c "import glob,json;h=set(open('/tmp/have.txt').read().split());print(sum(1 for f in glob.glob('content/[0-9][0-9][0-9]-*.json') for c in [json.load(open(f))] for l in c['lessons'] if f\"public/audio/{c['surah']:03d}/tafsir/{l['id']}.mp3\" not in h))")
+          echo "$n lesson(s) waiting"; echo "pending=$n" >> "$GITHUB_OUTPUT"
   voice:
+    needs: check
+    if: needs.check.outputs.pending != '0' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
