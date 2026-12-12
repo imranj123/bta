@@ -33,7 +33,7 @@ import AdhkarReminders from './src/screens/AdhkarReminders';
 import { setupNotifications, loadReminders, saveReminders } from './src/reminders';
 
 const SCREENS = { Seerah, News, Home, Browse, Surah, Player, Account, Adhkar, AdhkarReader, AdhkarReminders };
-const TABS = [['Home', 'home', 'Home'], ['Browse', 'list', 'Browse'], ['Adhkar', 'beads', 'Adhkar'], ['Downloads', 'download', 'Downloads'], ['Account', 'user', 'Profile']];
+const TABS = [['Home', 'home', 'Home'], ['Browse', 'list', 'Browse'], ['Seerah', 'moon', 'Seerah'], ['Adhkar', 'beads', 'Adhkar'], ['Account', 'user', 'Profile']];
 
 function Shell({ catalogVersion, splashDone }) {
   const p = usePlayer();
@@ -41,6 +41,7 @@ function Shell({ catalogVersion, splashDone }) {
   const [user, setUser] = useState(null);
   const top = stack[stack.length - 1];
   const nav = {
+    canBack: stack.length > 1,
     push: (name, params) => setStack((s) => [...s, { name, params, kind: name === 'Player' ? 'modal' : 'page' }]),
     back: () => setStack((s) => (s.length > 1 ? s.slice(0, -1) : s)),
     tab: (name, params) => setStack([{ name, params, kind: 'tab' }]),
@@ -80,7 +81,7 @@ function Shell({ catalogVersion, splashDone }) {
   const Screen = SCREENS[top.name];
   const isPlayer = top.name === 'Player';
   const showChrome = !isPlayer && !['Account', 'AdhkarReader', 'AdhkarReminders'].includes(top.name);
-  const activeTab = stack[0].name === 'Adhkar' ? 'Adhkar' : top.name === 'Browse' ? (top.params?.tab === 'downloads' ? 'Downloads' : 'Browse') : stack[0].name === 'Browse' ? 'Browse' : top.name === 'Account' ? 'Account' : 'Home';
+  const activeTab = stack[0].name === 'Seerah' ? 'Seerah' : stack[0].name === 'Adhkar' ? 'Adhkar' : top.name === 'Browse' ? (top.params?.tab === 'downloads' ? 'Downloads' : 'Browse') : stack[0].name === 'Browse' ? 'Browse' : top.name === 'Account' ? 'Account' : 'Home';
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: C.bg }} edges={['top', 'bottom']}>
       <StatusBar style={C.status} />

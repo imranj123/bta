@@ -62,7 +62,7 @@ export default function Surah({ nav, params, user }) {
               <Art source={artFor(s.surah, l)} surah={s.surah} size={48} style={{ borderWidth: active ? 2 : 0, borderColor: C.gold }} />
               <View style={{ flex: 1 }}>
                 <Text numberOfLines={1} style={{ fontFamily: active ? F.semi : F.medium, fontSize: 14, color: active ? C.gold : C.text }}>{l.title}</Text>
-                <Text style={[T.small, { marginTop: 2 }]}>{l.label}{l.ayahs.length ? ` · Ayah ${l.ayahs.join(', ')}` : ''}{l.hasAudio ? '' : ' · Coming soon'}</Text>
+                <Text style={[T.small, { marginTop: 2 }]}>{l.label}{l.ayahs.length ? (l.ayahs.length > 1 ? ` · Ayahs ${l.ayahs[0]}–${l.ayahs[l.ayahs.length - 1]}` : ` · Ayah ${l.ayahs[0]}`) : ''}{l.hasAudio ? '' : ' · Coming soon'}</Text>
               </View>
               {l.hasAudio && canDownload && (
                 p.busy[t.key] ? <ActivityIndicator color={C.gold} style={{ width: 40 }} /> :

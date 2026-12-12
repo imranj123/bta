@@ -6,6 +6,7 @@ import { C, F } from './theme';
 const paths = {
   back: <Path d="M15 18l-6-6 6-6" />,
   down: <Path d="M6 9l6 6 6-6" />,
+  moon: <><Path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" /><Path d="M17 3v4M15 5h4" /></>,
   home: <Path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />,
   list: <Path d="M4 6h16M4 12h16M4 18h10" />,
   download: <Path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14" />,

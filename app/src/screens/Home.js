@@ -99,7 +99,7 @@ export default function Home({ nav }) {
 
       {seerahSeasons.length > 0 && (
         <FadeIn delay={480}>
-          <PressScale onPress={() => nav.push('Seerah')} style={st.seerah}>
+          <PressScale onPress={() => nav.tab('Seerah')} style={st.seerah}>
             <Image source={slideUri(1, '01', 1)} style={StyleSheet.absoluteFill} resizeMode="cover" />
             <LinearGradient colors={['rgba(20,14,8,0.15)', 'rgba(20,14,8,0.9)']} style={StyleSheet.absoluteFill} />
             <View style={{ flex: 1 }} />

@@ -12,7 +12,7 @@ export default function Seerah({ nav }) {
   return (
     <ScrollView contentContainerStyle={{ paddingBottom: 32 }}>
       <View style={st.top}>
-        <IconButton name="back" label="Back" onPress={nav.back} style={st.ring} size={20} />
+        {nav.canBack ? <IconButton name="back" label="Back" onPress={nav.back} style={st.ring} size={20} /> : <View style={{ height: 44 }} />}
         <View style={{ width: 44 }} />
       </View>
       <FadeIn style={{ paddingHorizontal: 20, paddingTop: 8 }}>
