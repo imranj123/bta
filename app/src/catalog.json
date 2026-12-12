@@ -1,5 +1,5 @@
 {
- "version": 1797052232,
+ "version": 1797059663,
  "audioBase": "https://pub-b733805ea310402eaacba76cf02e66da.r2.dev/audio",
  "surahs": [
   {
@@ -315,6 +315,36 @@
      "translit": "Yakaadul-barqu yakhtafu absaarahum, kullamaa adaa'a lahum mashaw feeh, wa idhaa adhlama 'alayhim qaamoo, wa law shaa'allaahu ladhahaba bisam'ihim wa absaarihim, innallaaha 'alaa kulli shay'in qadeer",
      "translation": "The lightning almost snatches away their sight. Every time it lights [the way] for them, they walk therein; but when darkness comes over them, they stand still. And if Allah had willed, He could have taken away their hearing and their sight. Indeed, Allah is over all things competent.",
      "arabic": "يَكَادُ ٱلْبَرْقُ يَخْطَفُ أَبْصَٰرَهُمْ ۖ كُلَّمَآ أَضَآءَ لَهُم مَّشَوْا۟ فِيهِ وَإِذَآ أَظْلَمَ عَلَيْهِمْ قَامُوا۟ ۚ وَلَوْ شَآءَ ٱللَّهُ لَذَهَبَ بِسَمْعِهِمْ وَأَبْصَٰرِهِمْ ۚ إِنَّ ٱللَّهَ عَلَىٰ كُلِّ شَىْءٍۢ قَدِيرٌۭ"
+    },
+    {
+     "n": 21,
+     "translit": "Yaa ayyuhan-naasu'budoo rabbakumul-ladhee khalaqakum wal-ladheena min qablikum la'allakum tattaqoon",
+     "translation": "O mankind, worship your Lord, who created you and those before you, so that you may become righteous.",
+     "arabic": "يَٰٓأَيُّهَا ٱلنَّاسُ ٱعْبُدُوا۟ رَبَّكُمُ ٱلَّذِى خَلَقَكُمْ وَٱلَّذِينَ مِن قَبْلِكُمْ لَعَلَّكُمْ تَتَّقُونَ"
+    },
+    {
+     "n": 22,
+     "translit": "Alladhee ja'ala lakumul-arda firaashanw-was-samaa'a binaa'anw-wa anzala minas-samaa'i maa'an fa akhraja bihee minath-thamaraati rizqal-lakum, falaa taj'aloo lillaahi andaadanw-wa antum ta'lamoon",
+     "translation": "[He] made the earth a resting place for you and the sky a canopy, and sent down rain from the sky and brought forth thereby fruits as provision for you. So do not set up rivals to Allah while you know.",
+     "arabic": "ٱلَّذِى جَعَلَ لَكُمُ ٱلْأَرْضَ فِرَٰشًۭا وَٱلسَّمَآءَ بِنَآءًۭ وَأَنزَلَ مِنَ ٱلسَّمَآءِ مَآءًۭ فَأَخْرَجَ بِهِۦ مِنَ ٱلثَّمَرَٰتِ رِزْقًۭا لَّكُمْ ۖ فَلَا تَجْعَلُوا۟ لِلَّهِ أَندَادًۭا وَأَنتُمْ تَعْلَمُونَ"
+    },
+    {
+     "n": 23,
+     "translit": "Wa in kuntum fee raybim-mimmaa nazzalnaa 'alaa 'abdinaa fa'too bisooratim-mim-mithlihee wad'oo shuhadaa'akum-min doonil-laahi in kuntum saadiqeen",
+     "translation": "And if you are in doubt about what We have sent down upon Our Servant, then produce a surah the like thereof and call upon your witnesses other than Allah, if you should be truthful.",
+     "arabic": "وَإِن كُنتُمْ فِى رَيْبٍۢ مِّمَّا نَزَّلْنَا عَلَىٰ عَبْدِنَا فَأْتُوا۟ بِسُورَةٍۢ مِّن مِّثْلِهِۦ وَٱدْعُوا۟ شُهَدَآءَكُم مِّن دُونِ ٱللَّهِ إِن كُنتُمْ صَٰدِقِينَ"
+    },
+    {
+     "n": 24,
+     "translit": "Fa il-lam taf'aloo wa lan taf'aloo fattaqun-naaral-latee waqooduhan-naasu wal-hijaaratu u'iddat lil-kaafireen",
+     "translation": "But if you do not — and you will never be able to — then fear the Fire, whose fuel is people and stones, prepared for the disbelievers.",
+     "arabic": "فَإِن لَّمْ تَفْعَلُوا۟ وَلَن تَفْعَلُوا۟ فَٱتَّقُوا۟ ٱلنَّارَ ٱلَّتِى وَقُودُهَا ٱلنَّاسُ وَٱلْحِجَارَةُ ۖ أُعِدَّتْ لِلْكَٰفِرِينَ"
+    },
+    {
+     "n": 25,
+     "translit": "Wa bashshiril-ladheena aamanoo wa 'amilus-saalihaati anna lahum jannaatin tajree min tahtihal-anhaar, kullamaa ruziqoo minhaa min thamaratir-rizqan qaaloo haadhal-ladhee ruziqnaa min qablu wa utoo bihee mutashaabihaa, wa lahum feehaa azwaajum-mutahharatunw-wa hum feehaa khaalidoon",
+     "translation": "And give good tidings to those who believe and do righteous deeds that they will have gardens beneath which rivers flow. Whenever they are provided with a fruit therefrom, they will say, 'This is what we were provided with before,' and it is given to them in likeness. And they will have purified spouses therein, and they will abide therein eternally.",
+     "arabic": "وَبَشِّرِ ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ أَنَّ لَهُمْ جَنَّٰتٍۢ تَجْرِى مِن تَحْتِهَا ٱلْأَنْهَٰرُ ۖ كُلَّمَا رُزِقُوا۟ مِنْهَا مِن ثَمَرَةٍۢ رِّزْقًۭا ۙ قَالُوا۟ هَٰذَا ٱلَّذِى رُزِقْنَا مِن قَبْلُ ۖ وَأُتُوا۟ بِهِۦ مُتَشَٰبِهًۭا ۖ وَلَهُمْ فِيهَآ أَزْوَٰجٌۭ مُّطَهَّرَةٌۭ ۖ وَهُمْ فِيهَا خَٰلِدُونَ"
     }
    ],
    "lessons": [
@@ -359,6 +389,19 @@
       18,
       19,
       20
+     ],
+     "hasAudio": false
+    },
+    {
+     "id": "04",
+     "label": "Lesson 4",
+     "title": "The Call to Worship Allah and the Promise of Paradise",
+     "ayahs": [
+      21,
+      22,
+      23,
+      24,
+      25
      ],
      "hasAudio": false
     }
