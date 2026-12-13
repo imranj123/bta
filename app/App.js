@@ -34,7 +34,7 @@ import AdhkarReminders from './src/screens/AdhkarReminders';
 import { setupNotifications, loadReminders, saveReminders } from './src/reminders';
 
 const SCREENS = { Seerah, News, Home, Browse, Surah, Player, Account, Adhkar, AdhkarReader, AdhkarReminders };
-const TABS = [['Home', 'home', 'Home'], ['Browse', 'list', 'Browse'], ['Seerah', 'moon', 'Seerah'], ['Adhkar', 'beads', 'Adhkar'], ['Account', 'user', 'Profile']];
+const TABS = [['Home', 'home', 'Home'], ['Browse', 'list', 'Surahs'], ['Seerah', 'moon', 'Seerah'], ['Adhkar', 'beads', 'Adhkar'], ['Account', 'user', 'Profile']];
 
 function Shell({ catalogVersion, splashDone }) {
   const p = usePlayer();

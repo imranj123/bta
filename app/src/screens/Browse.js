@@ -19,7 +19,7 @@ export default function Browse({ nav, params }) {
         </View>
         <View style={{ flex: 1 }}>
           <Text style={{ fontFamily: F.semi, fontSize: 15, color: C.text }}>{s.name}</Text>
-          <Text style={[T.small, { marginTop: 2 }]}>{s.meaning} · {s.ayahs} ayahs{live ? ` · ${live.lessons.length} lessons` : ' · Recitation'}</Text>
+          <Text style={[T.small, { marginTop: 2 }]}>{s.meaning} · {s.ayahs} ayahs{live ? ` · ${live.lessons.length} lessons` : ' · Tafsir coming soon'}</Text>
         </View>
         {live && <Text style={[T.arabic, { fontSize: 20, color: C.gold }]}>{live.arabicName}</Text>}
       </Pressable>
@@ -46,7 +46,7 @@ export default function Browse({ nav, params }) {
   return (
     <View style={{ flex: 1 }}>
       <View style={{ paddingHorizontal: 20, paddingTop: 16 }}>
-        <Text style={T.h1}>Browse</Text>
+        <Text style={T.h1}>Surahs</Text>
         <View style={st.search}>
           <Icon name="search" size={18} color={C.faint} />
           <TextInput value={q} onChangeText={setQ} placeholder="Search surah" placeholderTextColor={C.faint} style={st.input} accessibilityLabel="Search" />
