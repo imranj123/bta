@@ -3,6 +3,10 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import index from './quran-index.json';
 
 export const surahIndex = index.surahs;
+import { getReciter, reciterLabel } from './reciters';
+const CDN = 'https://cdn.islamic.network/quran';
+const firstAyah = (() => { const f = [0]; let n = 0; for (const s of index.surahs) { f.push(n + 1); n += s.ayahs; } return f; })();
+export const globalAyah = (surah, ayah) => firstAyah[surah] + ayah - 1;
 export const juzIndex = index.juz;
 // Media lives in Cloudflare R2 (bucket: beyond-the-ayah).
 export const MEDIA_BASE = 'https://pub-b733805ea310402eaacba76cf02e66da.r2.dev';
@@ -76,6 +80,12 @@ export function lessonTrack(surah, lesson) {
 export function recitationTrack(surah, ayah) {
   const s = pad(surah.surah);
   const a = ayah ? pad(ayah) : 'full';
+  const r = getReciter();
+  // One ayah in the chosen reciter's voice when the CDN has it; otherwise our own Mishary files.
+  if (ayah && r.id !== 'alafasy' && r.ayah) {
+    return { key: `${s}-r-${a}-${r.id}`, kind: 'recitation', surah: surah.surah, title: `Ayah ${ayah} recitation`, subtitle: reciterLabel(r),
+      url: `${CDN}/audio/128/${r.ayah}/${globalAyah(surah.surah, ayah)}.mp3`, cover: artFor(surah.surah, null, ayah), ayahs: [ayah] };
+  }
   return {
     key: `${s}-r-${a}`, kind: 'recitation', surah: surah.surah,
     title: ayah ? `Ayah ${ayah} recitation` : `${surah.name} · full recitation`,
@@ -83,16 +93,19 @@ export function recitationTrack(surah, ayah) {
     cover: artFor(surah.surah, null, ayah), ayahs: ayah ? [ayah] : [],
   };
 }
-// Full-surah recitation for any of the 114 surahs (Mishary Alafasy, streamed from the Islamic Network CDN).
-export function fullRecitationTrack(n) {
+// The whole surah in the chosen reciter's voice: one file, or a queue of ayahs for ayah-by-ayah reciters.
+export function surahRecitation(n) {
   const meta = surahIndex[n - 1];
   const live = liveSurahs[n];
-  if (live && live.hasRecitation) return recitationTrack(live);
-  return {
-    key: `${pad(n)}-r-full`, kind: 'recitation', surah: n, surahName: meta.name,
-    title: `${meta.name} · full recitation`, subtitle: 'Mishary Rashid Alafasy',
-    url: `https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/${n}.mp3`, cover: covers[pad(n)] || null, ayahs: [],
-  };
+  const r = getReciter();
+  const cover = covers[pad(n)] || null;
+  if (r.id === 'alafasy' && live && live.hasRecitation) return [recitationTrack(live)];
+  if (r.full) {
+    return [{ key: `${pad(n)}-r-full-${r.id}`, kind: 'recitation', surah: n, surahName: meta.name, title: `${meta.name} · full recitation`,
+      subtitle: reciterLabel(r), url: `${CDN}/audio-surah/128/${r.full}/${n}.mp3`, cover, ayahs: [] }];
+  }
+  return Array.from({ length: meta.ayahs }, (_, i) => ({ key: `${pad(n)}-r-${pad(i + 1)}-${r.id}`, kind: 'recitation', surah: n, surahName: meta.name,
+    title: `${meta.name} · Ayah ${i + 1}`, subtitle: reciterLabel(r), url: `${CDN}/audio/128/${r.ayah}/${globalAyah(n, i + 1)}.mp3`, cover, ayahs: [i + 1] }));
 }
 export function playableLessons(surah) {
   return surah.lessons.filter((l) => l.hasAudio).map((l) => lessonTrack(surah, l));

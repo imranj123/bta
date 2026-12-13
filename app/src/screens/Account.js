@@ -3,6 +3,7 @@ import { View, Text, TextInput, Pressable, StyleSheet, ScrollView, KeyboardAvoid
 import { LinearGradient } from 'expo-linear-gradient';
 import { C, F } from '../theme';
 import { T, Button, IconButton, Icon } from '../ui';
+import { reciterLabel } from '../reciters';
 import { supabase } from '../supabase';
 import { themeChoice, setTheme } from '../theme';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -21,6 +22,19 @@ function Appearance() {
           </Pressable>
         ))}
       </View>
+    </View>
+  );
+}
+
+function ReciterRow({ nav }) {
+  return (
+    <View style={{ marginTop: 24 }}>
+      <Text style={[T.eyebrow, { color: C.faint }]}>Reciter</Text>
+      <Pressable onPress={() => nav.push('Reciter')} accessibilityRole="button"
+        style={{ marginTop: 10, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: 14, borderRadius: 16, borderWidth: 1, borderColor: C.line, backgroundColor: C.surface }}>
+        <Text style={{ fontFamily: F.semi, fontSize: 14, color: C.text }}>{reciterLabel()}</Text>
+        <Text style={{ fontFamily: F.semi, fontSize: 13, color: C.gold }}>Change ›</Text>
+      </Pressable>
     </View>
   );
 }
@@ -44,6 +58,7 @@ export default function Account({ nav, params, user }) {
           {user.user_metadata?.marketing_consent ? 'You will get an email when new surahs and lessons are added.' : 'You have chosen not to receive update emails.'}
         </Text>
         <Appearance />
+        <ReciterRow nav={nav} />
         <Button title="Sign out" kind="ghost" style={{ marginTop: 28 }} onPress={() => supabase.auth.signOut()} />
       </View>
     );
@@ -102,6 +117,7 @@ export default function Account({ nav, params, user }) {
           </Pressable>
           <Pressable onPress={() => { AsyncStorage.setItem('bta.signupSkip', String(Date.now())).catch(() => {}); nav.back(); }} style={{ padding: 8, alignItems: 'center' }}><Text style={T.muted}>Not now, just listen</Text></Pressable>
           <Appearance />
+          <ReciterRow nav={nav} />
         </ScrollView>
       </LinearGradient>
     </KeyboardAvoidingView>

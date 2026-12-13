@@ -8,6 +8,7 @@ import { usePlayer } from '../player';
 import Seeker from '../Seeker';
 import Art from '../Art';
 import Slideshow from '../Slideshow';
+import { reciterLabel } from '../reciters';
 import { ease, FadeIn } from '../motion';
 
 export default function Player({ nav }) {
@@ -57,6 +58,9 @@ export default function Player({ nav }) {
         </View>
         {ayahs.length > 0 && (
           <View style={{ alignSelf: 'stretch', marginTop: 18 }}>
+            <Pressable onPress={() => nav.push('Reciter')} accessibilityRole="button" style={{ alignSelf: 'flex-start', marginBottom: 10 }}>
+              <Text style={[T.small, { color: C.muted }]}>Ayah recitation: {reciterLabel()} · <Text style={{ color: C.gold }}>Change</Text></Text>
+            </Pressable>
             <Text style={[T.eyebrow, { color: C.muted, marginBottom: 8 }]}>{ayahs.length > 1 ? `Ayahs ${ayahs[0].n}–${ayahs[ayahs.length - 1].n} in this lesson` : `Ayah ${ayahs[0].n} in this lesson`}</Text>
             {ayahs.map((a) => (
               <Pressable key={a.n} onPress={() => p.interject(recitationTrack(s, a.n))} style={st.ayah} accessibilityRole="button" accessibilityLabel={`Hear ayah ${a.n} recited`}>

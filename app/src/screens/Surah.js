@@ -3,8 +3,9 @@ import { ScrollView, View, Text, Pressable, Image, StyleSheet, ActivityIndicator
 import { LinearGradient } from 'expo-linear-gradient';
 import { C, F } from '../theme';
 import { T, Icon, IconButton, Button, PlayIcon } from '../ui';
-import { liveSurahs, surahIndex, playableLessons, lessonTrack, recitationTrack, fullRecitationTrack, covers, artFor } from '../catalog';
+import { liveSurahs, surahIndex, playableLessons, lessonTrack, recitationTrack, surahRecitation, covers, artFor } from '../catalog';
 import { usePlayer } from '../player';
+import { reciterLabel } from '../reciters';
 import { canDownload } from '../downloads';
 import { FadeIn } from '../motion';
 import Art from '../Art';
@@ -14,8 +15,8 @@ export default function Surah({ nav, params, user }) {
   const s = liveSurahs[params.n];
   if (!s) {
     const meta = surahIndex[params.n - 1];
-    const rec = fullRecitationTrack(params.n);
-    const on = p.current?.key === rec.key;
+    const rec = surahRecitation(params.n);
+    const on = rec.some((x) => x.key === p.current?.key);
     return (
       <ScrollView contentContainerStyle={{ paddingBottom: 32 }}>
         <LinearGradient colors={[C.plum, C.plumDeep, C.bg]} start={{ x: 0.8, y: 0 }} end={{ x: 0.3, y: 1 }} style={{ paddingHorizontal: 20, paddingTop: 12, paddingBottom: 40 }}>
@@ -28,8 +29,8 @@ export default function Surah({ nav, params, user }) {
         </LinearGradient>
         <View style={{ paddingHorizontal: 20, marginTop: -20 }}>
           <Button title={on && p.status.playing ? 'Pause recitation' : 'Listen to the recitation'} icon={<Icon name="music" size={18} color={C.onGold} />}
-            onPress={() => { if (on) p.toggle(); else { p.playQueue([rec], 0); nav.push('Player'); } }} />
-          <Text style={[T.small, { marginTop: 10, textAlign: 'center', color: C.muted }]}>Full surah · Mishary Rashid Alafasy</Text>
+            onPress={() => { if (on) p.toggle(); else { p.playQueue(rec, 0); nav.push('Player'); } }} />
+          <Pressable onPress={() => nav.push('Reciter')} accessibilityRole="button"><Text style={[T.small, { marginTop: 10, textAlign: 'center', color: C.muted }]}>Full surah · {reciterLabel()} · <Text style={{ color: C.gold }}>Change</Text></Text></Pressable>
           <Text style={[T.body, { marginTop: 24, color: C.muted, lineHeight: 22, textAlign: 'center' }]}>Tafsir lessons for this surah are coming soon, in sha Allah.</Text>
         </View>
       </ScrollView>
@@ -56,7 +57,7 @@ export default function Surah({ nav, params, user }) {
       </LinearGradient>
       <View style={{ flexDirection: 'row', gap: 10, paddingHorizontal: 20, marginTop: -30 }}>
         <Button title="Play tafsir" style={{ flex: 1 }} icon={<PlayIcon size={18} color={C.onGold} />} onPress={() => { p.playQueue(tracks, 0); nav.push('Player'); }} />
-        <Button title="Recitation" kind="ghost" style={{ flex: 1 }} icon={<Icon name="music" size={18} />} onPress={() => { p.playQueue([fullRecitationTrack(s.surah)], 0); nav.push('Player'); }} />
+        <Button title="Recitation" kind="ghost" style={{ flex: 1 }} icon={<Icon name="music" size={18} />} onPress={() => { p.playQueue(surahRecitation(s.surah), 0); nav.push('Player'); }} />
       </View>
       <View style={{ paddingHorizontal: 20, paddingTop: 20, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' }}>
         <Text style={T.h2}>{s.lessons.length} lesson{s.lessons.length === 1 ? '' : 's'}</Text>

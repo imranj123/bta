@@ -19,6 +19,8 @@ import Announcement from './src/Announcement';
 import TabBar from './src/TabBar';
 import News from './src/screens/News';
 import Seerah from './src/screens/Seerah';
+import Reciter from './src/screens/Reciter';
+import { loadReciter } from './src/reciters';
 import { refreshNews, nextPopup, dismissPopup, subscribe as subscribeNews } from './src/news';
 import * as SplashScreen from 'expo-splash-screen';
 
@@ -33,7 +35,7 @@ import AdhkarReader from './src/screens/AdhkarReader';
 import AdhkarReminders from './src/screens/AdhkarReminders';
 import { setupNotifications, loadReminders, saveReminders } from './src/reminders';
 
-const SCREENS = { Seerah, News, Home, Browse, Surah, Player, Account, Adhkar, AdhkarReader, AdhkarReminders };
+const SCREENS = { Reciter, Seerah, News, Home, Browse, Surah, Player, Account, Adhkar, AdhkarReader, AdhkarReminders };
 const TABS = [['Home', 'home', 'Home'], ['Browse', 'list', 'Surahs'], ['Seerah', 'moon', 'Seerah'], ['Adhkar', 'beads', 'Adhkar'], ['Account', 'user', 'Profile']];
 
 function Shell({ catalogVersion, splashDone }) {
@@ -119,6 +121,7 @@ export default function App() {
   // New lessons: check R2 for an updated catalogue on start and whenever the app comes back to the foreground.
   useEffect(() => {
     const bump = () => setCatalogVersion((v) => v + 1);
+    loadReciter();
     refreshCatalog(bump).catch(() => {}).finally(refreshNews);
     const sub = AppState.addEventListener('change', (s) => s === 'active' && refreshCatalog(bump).catch(() => {}).finally(refreshNews));
     return () => sub.remove();
