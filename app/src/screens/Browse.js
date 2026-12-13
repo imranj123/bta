@@ -19,7 +19,7 @@ export default function Browse({ nav, params }) {
         </View>
         <View style={{ flex: 1 }}>
           <Text style={{ fontFamily: F.semi, fontSize: 15, color: C.text }}>{s.name}</Text>
-          <Text style={[T.small, { marginTop: 2 }]}>{s.meaning} · {s.ayahs} ayahs{live ? ` · ${live.lessons.length} lessons` : ' · Coming soon'}</Text>
+          <Text style={[T.small, { marginTop: 2 }]}>{s.meaning} · {s.ayahs} ayahs{live ? ` · ${live.lessons.length} lessons` : ' · Recitation'}</Text>
         </View>
         {live && <Text style={[T.arabic, { fontSize: 20, color: C.gold }]}>{live.arabicName}</Text>}
       </Pressable>

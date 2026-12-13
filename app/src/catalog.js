@@ -83,6 +83,17 @@ export function recitationTrack(surah, ayah) {
     cover: artFor(surah.surah, null, ayah), ayahs: ayah ? [ayah] : [],
   };
 }
+// Full-surah recitation for any of the 114 surahs (Mishary Alafasy, streamed from the Islamic Network CDN).
+export function fullRecitationTrack(n) {
+  const meta = surahIndex[n - 1];
+  const live = liveSurahs[n];
+  if (live && live.hasRecitation) return recitationTrack(live);
+  return {
+    key: `${pad(n)}-r-full`, kind: 'recitation', surah: n, surahName: meta.name,
+    title: `${meta.name} · full recitation`, subtitle: 'Mishary Rashid Alafasy',
+    url: `https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/${n}.mp3`, cover: covers[pad(n)] || null, ayahs: [],
+  };
+}
 export function playableLessons(surah) {
   return surah.lessons.filter((l) => l.hasAudio).map((l) => lessonTrack(surah, l));
 }

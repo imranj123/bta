@@ -20,7 +20,7 @@ export default function Player({ nav }) {
   const t = p.current;
   if (!t) return null;
   const seerah = t.kind === 'seerah';
-  const s = liveSurahs[t.surah] || { ayahs: [], name: '' };
+  const s = liveSurahs[t.surah] || { ayahs: [], name: t.surahName || '' };
   const ayahs = (t.ayahs || []).map((n) => s.ayahs.find((x) => x.n === n)).filter(Boolean);
   const dur = p.status.duration || 0, pos = p.status.currentTime || 0;
   const art = Math.min(width - 48, 360);

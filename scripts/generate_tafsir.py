@@ -65,7 +65,7 @@ def _tts(text, voice, key, style):
                 secs = len(pcm) / (RATE * 2)
                 words = len(text.split())
                 # Guard against cut-off or runaway audio: expect roughly 1.7–4.5 words per second.
-                if not (words / 4.5 <= secs <= words / 1.7 + 4):
+                if not (words / 4.5 <= secs <= words / 1.1 + 8):  # Gemini reads transliterated Arabic slowly, so allow slower pacing
                     raise ValueError(f"suspicious length {secs:.1f}s for {words} words")
                 print(f"    ok via {model} ({secs:.1f}s)")
                 return pcm
