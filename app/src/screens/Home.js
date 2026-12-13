@@ -7,6 +7,7 @@ import { liveSurahs, playableLessons, covers, artFor, seerahSeasons, slideUri } 
 import { usePlayer } from '../player';
 import { FadeIn, PressScale } from '../motion';
 import Art from '../Art';
+import DailyHero from '../DailyHero';
 import { unreadCount, subscribe } from '../news';
 
 const fatiha = liveSurahs[1];
@@ -22,6 +23,7 @@ export default function Home({ nav }) {
   const left = cur && p.status.duration ? Math.ceil((p.status.duration - p.status.currentTime) / 60) : null;
   return (
     <ScrollView contentContainerStyle={{ paddingBottom: 32 }}>
+      <DailyHero top={
       <View style={st.top}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
           <LinearGradient colors={[C.gold, '#B9835A']} style={st.logo}><Icon name="book" size={18} color={C.onGold} width={2} /></LinearGradient>
@@ -35,10 +37,7 @@ export default function Home({ nav }) {
           <IconButton name="user" label="Profile" onPress={() => nav.push('Account')} style={st.ring} size={20} />
         </View>
       </View>
-      <FadeIn style={{ paddingHorizontal: 20, paddingTop: 18 }}>
-        <Text style={T.muted}>Assalamu alaikum</Text>
-        <Text style={[T.h1, { marginTop: 4, lineHeight: 34 }]}>Understand what you recite.</Text>
-      </FadeIn>
+      } />
 
       <FadeIn delay={120}><PressScale onPress={() => (cur ? nav.push('Player') : p.playQueue(tracks, 0))} accessibilityRole="button" scale={0.985}>
         <LinearGradient colors={[C.plum, C.plumDeep, C.bg]} start={{ x: 1, y: 0 }} end={{ x: 0, y: 1 }} style={st.hero}>

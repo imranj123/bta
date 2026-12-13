@@ -7,7 +7,7 @@ import { supabase } from './supabase';
 export const CF_BEACON_TOKEN = 'c9bc367818fa4c58b54ac8d123c6a329';
 
 let device = null;
-async function deviceId() {
+export async function deviceId() {
   if (device) return device;
   try {
     device = await AsyncStorage.getItem('bta.anon');
