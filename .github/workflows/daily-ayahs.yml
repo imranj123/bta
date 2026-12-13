@@ -1,0 +1,17 @@
+name: Refresh ayahs for today
+on:
+  workflow_dispatch:
+  push:
+    paths: [content/daily-ayahs.txt]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/fetch_daily_ayahs.py
+      - run: |
+          git config user.name "bta-bot"; git config user.email "bot@thedifferencedigital.com"
+          git add app/src/daily-ayahs.json
+          git diff --cached --quiet || (git commit -m "Refresh ayahs for today" && git pull --rebase && git push)
