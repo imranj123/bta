@@ -1,5 +1,5 @@
 {
- "version": 1797067905,
+ "version": 1797210664,
  "audioBase": "https://pub-b733805ea310402eaacba76cf02e66da.r2.dev/audio",
  "surahs": [
   {
@@ -474,6 +474,59 @@
       {
        "n": 11,
        "at": 0.8872
+      }
+     ],
+     "hasAudio": false
+    },
+    {
+     "id": "02",
+     "label": "Episode 2",
+     "title": "The Keeper of Zamzam",
+     "summary": "Zamzam lost and found: Qusayy, Hashim and the caravans of Quraysh, Abd al-Muttalib's dreams, and Abdullah ransomed with a hundred camels.",
+     "slides": [
+      {
+       "n": 1,
+       "at": 0.0
+      },
+      {
+       "n": 2,
+       "at": 0.0952
+      },
+      {
+       "n": 3,
+       "at": 0.1268
+      },
+      {
+       "n": 4,
+       "at": 0.1706
+      },
+      {
+       "n": 5,
+       "at": 0.2523
+      },
+      {
+       "n": 6,
+       "at": 0.2866
+      },
+      {
+       "n": 7,
+       "at": 0.5226
+      },
+      {
+       "n": 8,
+       "at": 0.5702
+      },
+      {
+       "n": 9,
+       "at": 0.6219
+      },
+      {
+       "n": 10,
+       "at": 0.8055
+      },
+      {
+       "n": 11,
+       "at": 0.9005
       }
      ],
      "hasAudio": false
