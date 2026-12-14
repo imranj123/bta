@@ -7,6 +7,7 @@ import { usePlayer } from './player';
 import { supabase } from './supabase';
 import { deviceId } from './analytics';
 import AYAHS from './daily-ayahs.json';
+import ShareCard from './ShareCard';
 
 const native = Platform.OS !== 'web';
 
@@ -59,7 +60,8 @@ export default function DailyHero({ top }) {
   const w = Math.min(width, 520);
   const fade = (d) => ({ opacity: rise, transform: [{ translateY: rise.interpolate({ inputRange: [0, 1], outputRange: [14 + d, 0] }) }] });
   const listen = () => ayah && p.playQueue(ayah.audio.map((url, i) => ({ key: `daily-${ayah.ref}-${i}`, kind: 'daily', title: ayah.ref, subtitle: 'Ayah for today', url, ayahs: [] })), 0);
-  const share = () => ayah && Share.share({ message: `${ayah.arabic}\n\n“${ayah.english}”\n— ${ayah.ref}\n\nvia Beyond the Ayah · https://bta.thedifferencedigital.com` }).catch(() => {});
+  const [sharing, setSharing] = useState(false);
+  const share = () => setSharing(true);
   return (
     <View>
       <View pointerEvents="none" style={{ position: 'absolute', left: 0, right: 0, top: 0, height: 560, overflow: 'hidden' }}>
@@ -88,6 +90,7 @@ export default function DailyHero({ top }) {
           </View>
         </Animated.View>
       )}
+      <ShareCard ayah={ayah} visible={sharing} onClose={() => setSharing(false)} />
     </View>
   );
 }
