@@ -116,7 +116,7 @@ function vOverview() {
   const runs = (S.runs || []).slice(0, 5);
   const tq = pending.map(r => ({ name: `${r.sname} · ${r.title}`, meta: `${r.words.toLocaleString()} words · ~${Math.round(r.words / 140)} min`, thumb: artUrl(r.surah, r.id), progress: r.progress }));
   const sq = (S.seerahQ || []).map(e => ({ name: `The Seerah · ${e.title}`, meta: `Season ${e.season} · ${e.label}`, thumb: `${S.media}/art/seerah-s${e.season}e${e.id}-1.jpg`, progress: e.progress }));
-  const queue = tq.slice(0, 1).concat(sq, tq.slice(1)); // same order the voice job works in
+  const queue = tq.concat(sq); // same order the voice job works in: tafsir first, then Seerah
   const attn = [];
   if (!S.connected.openai) attn.push(['Connect OpenAI', 'Needed for one-click artwork']);
   if (!S.connected.cloudflare) attn.push(['Connect Cloudflare', 'Needed for website visits']);

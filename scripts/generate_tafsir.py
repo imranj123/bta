@@ -142,7 +142,7 @@ def main():
             for e in c["episodes"]:
                 out = f"public/audio/seerah/s{c['season']}/{e['id']}.mp3"
                 if e.get("script") and not os.path.exists(out): seerah.append((f"Seerah S{c['season']}", e, out))
-        todo[1:1] = seerah  # Seerah episodes go right after the lesson currently being voiced
+        todo += seerah  # tafsir lessons first, then Seerah episodes
         print(f"{len(todo)} lesson(s)/episode(s) waiting for audio")
         try:
             for s, l, out in todo:
