@@ -191,7 +191,7 @@ function vArtPanel(surah, id, title, cover) {
   const a = S.art && S.art.key === `${surah}/${id || 'cover'}` ? S.art : { prompt: cover ? `A cover for Surah ${title}: show only the surah name — large Arabic calligraphy with the English name below.` : `An illustration for the lesson "${title}".` };
   S.art = { ...a, key: `${surah}/${id || 'cover'}`, surah, id, title, cover };
   return `<div class="card row" style="gap:22px;align-items:flex-start" id="artPanel">
-    ${a.b64 ? `<img class="art" src="data:image/png;base64,${a.b64}" alt="Generated artwork">` : `<img class="art" src="${artUrl(surah, cover ? null : id)}?t=${Date.now()}" alt="" onerror="this.removeAttribute('src')">`}
+    ${a.b64 ? `<img class="art" src="data:image/jpeg;base64,${a.b64}" alt="Generated artwork">` : `<img class="art" src="${artUrl(surah, cover ? null : id)}?t=${Date.now()}" alt="" onerror="this.removeAttribute('src')">`}
     <div style="flex:1 1 320px;display:flex;flex-direction:column;gap:8px">
       <h2>${cover ? 'Surah cover' : '3 · Artwork'} — ${esc(title)}</h2>
       <div class="muted">${S.connected.openai ? 'Made by the ChatGPT image API in the house style (it uses your Lesson 3 art as the style reference), shrunk to 800px and published.' : 'OpenAI isn\'t connected yet — you can still upload your own image.'}</div>
@@ -282,7 +282,7 @@ const genArt = safe(async () => {
   S.busy = 'art'; render();
   try { const r = await api('art_generate', { prompt: S.art.prompt, text: S.art.cover ? 'the surah name in Arabic calligraphy with the English name below' : '' }); S.art.b64 = r.b64; } finally { S.busy = false; render(); }
 });
-function pickArt(el) { const f = el.files[0]; if (!f) return; const rd = new FileReader(); rd.onload = () => { S.art.b64 = rd.result.split(',')[1]; render(); }; rd.readAsDataURL(f); }
+function pickArt(el) { const f = el.files[0]; if (!f) return; shrinkImage(f, 1200).then((b) => { S.art.b64 = b; render(); }).catch((e) => toast(e.message)); }
 const saveArt = safe(async () => {
   S.busy = 'save'; render();
   try { await api('art_save', { surah: S.art.surah, id: S.art.id, kind: S.art.cover ? 'cover' : 'lesson', b64: S.art.b64 }); toast('Artwork published — it shows in the app in a few minutes.'); S.art.b64 = null; api('lessons').then(r => { S.lessons = r.surahs; render(); }); }
@@ -365,10 +365,25 @@ function vSeerah() {
 }
 function copyText(t) { navigator.clipboard?.writeText(t).then(() => toast('Prompt copied.'), () => toast('Copy failed — select the text instead.')); }
 function upSlide(el, season, ep, n) {
-  const f = el.files[0]; if (!f) return;
-  const rd = new FileReader();
-  rd.onload = safe(async () => { toast('Uploading…'); await api('seerah_slide', { season, ep, n, b64: rd.result.split(',')[1] }); toast(`Slide ${n} published — live in a few minutes.`); setTimeout(() => { S.slideBust = Date.now(); render(); }, 240000); });
-  rd.readAsDataURL(f);
+  const f = el.files[0]; if (!f) return; el.value = '';
+  safe(async () => {
+    toast(`Uploading slide ${n}…`);
+    const b64 = await shrinkImage(f, 1600);
+    await api('seerah_slide', { season, ep, n, b64 });
+    toast(`Slide ${n} published — it shows here and in the app in about 3–5 minutes.`);
+    setTimeout(() => { S.slideBust = Date.now(); render(); }, 240000);
+  })();
+}
+
+// Shrink a picture in the browser before upload (servers often refuse large uploads).
+function shrinkImage(file, max) {
+  return new Promise((res, rej) => {
+    const img = new Image(); const url = URL.createObjectURL(file);
+    img.onload = () => { const sc = Math.min(1, max / Math.max(img.width, img.height)); const c = document.createElement('canvas');
+      c.width = Math.round(img.width * sc); c.height = Math.round(img.height * sc); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', 0.86).split(',')[1]); };
+    img.onerror = () => rej(new Error('That file could not be read as a picture.')); img.src = url;
+  });
 }
 
 loadCore().catch(() => { S.authed = false; render(); });
