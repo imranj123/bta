@@ -166,7 +166,7 @@ def main():
             c = json.load(open(f))
             for e in c["episodes"]:
                 out = f"public/audio/seerah/s{c['season']}/{e['id']}.mp3"
-                if e.get("script") and not os.path.exists(out): seerah.append((f"Seerah S{c['season']}", e, out))
+                if e.get("script") and not e.get("paused") and not os.path.exists(out): seerah.append((f"Seerah S{c['season']}", e, out))
         todo += seerah  # tafsir lessons first, then Seerah episodes
         print(f"{len(todo)} lesson(s)/episode(s) waiting for audio")
         try:
