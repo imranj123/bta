@@ -1,5 +1,5 @@
 {
- "version": 1797327451,
+ "version": 1797343922,
  "audioBase": "https://pub-b733805ea310402eaacba76cf02e66da.r2.dev/audio",
  "surahs": [
   {
@@ -477,7 +477,7 @@
       }
      ],
      "music": "desert-whale.mp3",
-     "hasAudio": false
+     "hasAudio": true
     },
     {
      "id": "02",
