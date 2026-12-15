@@ -86,12 +86,13 @@ def write_mp3(pcm, path):
                    input=pcm, check=True)
 
 
-BED = "content/seerah/music/bed.mp3"
+MUSIC_DIR = "content/seerah/music"
 
 
-def add_music_bed(path):
-    """Lay a quiet music bed under a Seerah episode (only if content/seerah/music/bed.mp3 exists)."""
-    if not os.path.exists(BED):
+def add_music_bed(path, music):
+    """Lay a quiet music bed under a Seerah episode that names a track in its "music" field."""
+    BED = os.path.join(MUSIC_DIR, music or "")
+    if not music or not os.path.exists(BED):
         return
     import subprocess
     dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path],
@@ -139,7 +140,7 @@ def make_lesson(s, l, voice, key, style, silence, out=None):
     os.makedirs(os.path.dirname(out), exist_ok=True)
     write_mp3(pcm, out)
     if "/seerah/" in out:
-        add_music_bed(out)
+        add_music_bed(out, l.get("music"))
     print(f"  saved {out}")
     return True
 
