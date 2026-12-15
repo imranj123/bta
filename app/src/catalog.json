@@ -1,5 +1,5 @@
 {
- "version": 1797343922,
+ "version": 1797364383,
  "audioBase": "https://pub-b733805ea310402eaacba76cf02e66da.r2.dev/audio",
  "surahs": [
   {
@@ -476,7 +476,6 @@
        "at": 0.8872
       }
      ],
-     "music": "desert-whale.mp3",
      "hasAudio": true
     },
     {
@@ -531,8 +530,54 @@
       }
      ],
      "hasAudio": false
+    },
+    {
+     "id": "03",
+     "label": "Episode 3",
+     "title": "The Year of the Elephant",
+     "summary": "Abrahah marches on Makkah with an elephant to destroy the House, Abd al-Muttalib's famous words, and the birds of Surah Al-Fil.",
+     "slides": [
+      {
+       "n": 1,
+       "at": 0.0
+      },
+      {
+       "n": 2,
+       "at": 0.0965
+      },
+      {
+       "n": 3,
+       "at": 0.1778
+      },
+      {
+       "n": 4,
+       "at": 0.2861
+      },
+      {
+       "n": 5,
+       "at": 0.448
+      },
+      {
+       "n": 6,
+       "at": 0.4867
+      },
+      {
+       "n": 7,
+       "at": 0.6309
+      },
+      {
+       "n": 8,
+       "at": 0.7573
+      },
+      {
+       "n": 9,
+       "at": 0.8775
+      }
+     ],
+     "hasAudio": false
     }
-   ]
+   ],
+   "music": "desert-whale.mp3"
   }
  ]
 }
