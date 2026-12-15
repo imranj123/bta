@@ -86,6 +86,28 @@ def write_mp3(pcm, path):
                    input=pcm, check=True)
 
 
+BED = "content/seerah/music/bed.mp3"
+
+
+def add_music_bed(path):
+    """Lay a quiet music bed under a Seerah episode (only if content/seerah/music/bed.mp3 exists)."""
+    if not os.path.exists(BED):
+        return
+    import subprocess
+    dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path],
+                               capture_output=True, text=True).stdout.strip() or 0)
+    if not dur:
+        return
+    tmp = path + ".mix.mp3"
+    fade_out = max(0, dur - 6)
+    flt = (f"[1:a]volume=0.10,afade=t=in:st=0:d=4,afade=t=out:st={fade_out}:d=6[bed];"
+           f"[0:a][bed]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[m]")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", path, "-stream_loop", "-1", "-i", BED,
+                    "-filter_complex", flt, "-map", "[m]", "-c:a", "libmp3lame", "-b:a", "128k", tmp], check=True)
+    os.replace(tmp, path)
+    print(f"  added music bed under {path}")
+
+
 def write_progress(todo, voice, style):
     """Record how many voice parts of each waiting lesson are done, for the dashboard's progress bars."""
     prog = {}
@@ -116,6 +138,8 @@ def make_lesson(s, l, voice, key, style, silence, out=None):
     out = out or f"public/audio/{s}/tafsir/{l['id']}.mp3"
     os.makedirs(os.path.dirname(out), exist_ok=True)
     write_mp3(pcm, out)
+    if "/seerah/" in out:
+        add_music_bed(out)
     print(f"  saved {out}")
     return True
 
