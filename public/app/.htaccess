@@ -1,3 +1,8 @@
 RewriteEngine On
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteRule ^ index.html [L]
+<IfModule mod_headers.c>
+<FilesMatch "^(sw\.js|index\.html|manifest\.json)$">
+  Header set Cache-Control "no-cache"
+</FilesMatch>
+</IfModule>
