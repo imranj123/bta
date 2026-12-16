@@ -352,18 +352,26 @@ function vSeerah() {
   if (!S.seerah) return '<div class="card muted">Loading…</div>';
   return `<div><div class="eyebrow">SERIES</div><h1>The Seerah</h1></div>
   <div class="muted">Each slide's prompt is ready to paste into ChatGPT or any image tool. Upload the finished painting in the matching slot — it's resized and published automatically, and the app shows it as the narration reaches that scene.</div>
-  ${S.seerah.map(se => se.episodes.map(e => `<div class="card" style="display:flex;flex-direction:column;gap:12px">
-    <div class="row between"><div><div class="eyebrow">SEASON ${se.season} · ${esc(e.label).toUpperCase()}</div><h2 style="margin-top:4px">${esc(e.title)}</h2></div>
-    <span class="pill ${e.live ? 'live' : 'queued'}">${e.live ? 'Live' : 'Waiting for voice'}</span></div>
-    <div class="muted">${e.words.toLocaleString()} words · ~${Math.round(e.words / 140)} min · ${e.slides.length} slides</div>
-    <div class="grid" style="--c:3">${e.slides.map(sl => `<div style="border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px;background:var(--field)">
-      <div class="row between"><b>Slide ${sl.n}</b><span class="muted">from “${esc(sl.from)}…”</span></div>
-      <img src="${slideSrc(se.season, e.id, sl.n)}?t=${S.slideBust || 0}" alt="" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;background:linear-gradient(160deg,#3a2a1a,#15110c)" onerror="this.style.opacity=.15">
-      <textarea readonly style="height:110px;font-size:12px;line-height:1.5" aria-label="Prompt for slide ${sl.n}">${esc(sl.prompt)}</textarea>
-      <div class="row"><button class="btn ghost" style="padding:8px 14px" onclick="copyText(this.parentNode.previousElementSibling.value)">Copy prompt</button>
-      <input type="file" accept="image/*" hidden id="sl-${se.season}-${e.id}-${sl.n}" onchange="upSlide(this,${se.season},'${e.id}',${sl.n})">
-      <button class="btn" style="padding:8px 14px" onclick="$('#sl-${se.season}-${e.id}-${sl.n}').click()">Upload painting</button></div></div>`).join('')}</div></div>`).join('')).join('')}`;
+  ${S.seerah.map(se => se.episodes.map(e => { const key = `${se.season}-${e.id}`; const open = S.open && S.open[key]; return `<div class="card" style="display:flex;flex-direction:column;gap:12px">
+    <button onclick="toggleEp('${key}')" aria-expanded="${!!open}" style="all:unset;cursor:pointer;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+      <img src="${slideSrc(se.season, e.id, 1)}?t=${S.slideBust || 0}" alt="" style="width:56px;height:70px;object-fit:cover;border-radius:10px;background:linear-gradient(160deg,#3a2a1a,#15110c)" onerror="this.style.opacity=.2">
+      <div style="flex:1;min-width:180px"><div class="eyebrow">SEASON ${se.season} · ${esc(e.label).toUpperCase()}</div><h2 style="margin-top:4px">${esc(e.title)}</h2>
+      <div class="muted">${e.words.toLocaleString()} words · ~${Math.round(e.words / 140)} min · ${e.slides.length} slides</div></div>
+      <span class="pill ${e.live ? 'live' : 'queued'}">${e.live ? 'Live' : e.paused ? 'Paused' : 'Waiting for voice'}</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="transform:rotate(${open ? 180 : 0}deg);transition:transform .2s" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    ${open ? `<div style="display:flex;flex-direction:column">${e.slides.map(sl => `<div style="display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid #EEE9DE">
+      <img src="${slideSrc(se.season, e.id, sl.n)}?t=${S.slideBust || 0}" alt="" style="width:64px;height:80px;flex:none;object-fit:cover;border-radius:10px;background:linear-gradient(160deg,#3a2a1a,#15110c)" onerror="this.style.opacity=.2">
+      <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px">
+        <div><b>Slide ${sl.n}</b> <span class="muted">· from “${esc(sl.from)}…”</span></div>
+        <div class="muted" style="font-size:12px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${esc(sl.prompt)}</div>
+        <textarea hidden>${esc(sl.prompt)}</textarea>
+        <div class="row"><button class="btn ghost" style="padding:7px 12px;font-size:13px" onclick="copyText(this.parentNode.previousElementSibling.value)">Copy prompt</button>
+        <input type="file" accept="image/*" hidden id="sl-${se.season}-${e.id}-${sl.n}" onchange="upSlide(this,${se.season},'${e.id}',${sl.n})">
+        <button class="btn" style="padding:7px 12px;font-size:13px" onclick="$('#sl-${se.season}-${e.id}-${sl.n}').click()">Upload painting</button></div>
+      </div></div>`).join('')}</div>` : ''}</div>`; }).join('')).join('')}`;
 }
+function toggleEp(k) { S.open = S.open || {}; S.open[k] = !S.open[k]; render(); }
 function copyText(t) { navigator.clipboard?.writeText(t).then(() => toast('Prompt copied.'), () => toast('Copy failed — select the text instead.')); }
 function upSlide(el, season, ep, n) {
   const f = el.files[0]; if (!f) return; el.value = '';
