@@ -1,5 +1,5 @@
 // Beyond the Ayah service worker: makes the app installable and keeps it opening offline.
-const V = 'bta-v1';
+const V = 'bta-v2';
 self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(V).then((c) => c.addAll(['/app/', '/app/manifest.json']).catch(() => {}))); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== V).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', (e) => {
