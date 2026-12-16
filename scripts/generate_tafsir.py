@@ -109,6 +109,9 @@ def add_music_bed(path, music):
     print(f"  added music bed under {path}")
 
 
+QUOTA_HIT = False
+
+
 def write_progress(todo, voice, style):
     """Record how many voice parts of each waiting lesson are done, for the dashboard's progress bars."""
     prog = {}
@@ -119,7 +122,7 @@ def write_progress(todo, voice, style):
         done = sum(os.path.exists(os.path.join(CACHE, hashlib.sha1(f"{MODELS[0]}|{voice}|{style}|{t}".encode()).hexdigest() + ".pcm")) for t in parts)
         key = out.replace("public/audio/", "") if out else f"{s}/tafsir/{l['id']}.mp3"
         prog[key] = {"done": done, "total": len(parts)}
-    json.dump({"updated": int(time.time()), "items": prog}, open("progress.json", "w"))
+    json.dump({"updated": int(time.time()), "quota": QUOTA_HIT, "items": prog}, open("progress.json", "w"))
     print("progress:", prog)
 
 
@@ -134,6 +137,7 @@ def make_lesson(s, l, voice, key, style, silence, out=None):
             pcm += tts(t, voice, key, style) + (silence if i < len(parts) - 1 else b"")
     except QuotaExhausted:
         done = sum(os.path.exists(os.path.join(CACHE, hashlib.sha1(f"{MODELS[0]}|{voice}|{style}|{t}".encode()).hexdigest() + ".pcm")) for t in parts)
+        global QUOTA_HIT; QUOTA_HIT = True
         print(f"Daily quota reached. {done}/{len(parts)} chunks of this lesson are saved; continuing next run.")
         return False
     out = out or f"public/audio/{s}/tafsir/{l['id']}.mp3"

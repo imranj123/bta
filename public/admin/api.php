@@ -85,7 +85,7 @@ case 'lessons': {
   foreach ($cat['seerah'] ?? [] as $se) foreach ($se['episodes'] as $e)
     if (empty($e['hasAudio'])) $seerah[] = ['season' => $se['season'], 'id' => $e['id'], 'title' => $e['title'], 'label' => $e['label'],
       'progress' => $items["seerah/s{$se['season']}/{$e['id']}.mp3"] ?? null];
-  out(['surahs' => $surahs, 'seerah' => $seerah, 'progressUpdated' => $prog['updated'] ?? null]);
+  out(['surahs' => $surahs, 'seerah' => $seerah, 'progressUpdated' => $prog['updated'] ?? null, 'quota' => !empty($prog['quota'])]);
 }
 
 case 'runs': {
