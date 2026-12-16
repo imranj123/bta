@@ -8,22 +8,25 @@ const native = Platform.OS !== 'web';
 // Paintings that change with the story. The next painting is loaded first, then slowly
 // cross-fades over the current one, so it never jumps in.
 export default function Slideshow({ slides, position, duration, width, height, title }) {
-  const idx = Math.max(0, slides.reduce((acc, s, i) => (duration && position / duration >= s.at ? i : acc), 0));
+  const [failed, setFailed] = useState({});
+  const raw = Math.max(0, slides.reduce((acc, s, i) => (duration && position / duration >= s.at ? i : acc), 0));
+  // If a painting hasn't been uploaded yet, keep showing the last one that exists.
+  let idx = raw; while (idx > 0 && failed[idx]) idx--;
   const [shown, setShown] = useState(idx);      // painting fully visible
   const [next, setNext] = useState(null);       // painting fading in on top
-  const [failed, setFailed] = useState({});
   const fade = useRef(new Animated.Value(0)).current;
   const drift = useRef(new Animated.Value(0)).current;
 
   // Warm the cache so each painting is ready before its moment.
   useEffect(() => {
-    slides.forEach((s) => {
-      if (Platform.OS === 'web') { const im = new window.Image(); im.src = s.source.uri; }
-      else Image.prefetch(s.source.uri).catch(() => {});
+    const miss = (i) => setFailed((f) => ({ ...f, [i]: true }));
+    slides.forEach((s, i) => {
+      if (Platform.OS === 'web') { const im = new window.Image(); im.onerror = () => miss(i); im.src = s.source.uri; }
+      else Image.prefetch(s.source.uri).catch(() => miss(i));
     });
   }, [slides.length]);
 
-  useEffect(() => { if (idx !== shown && idx !== next) { fade.setValue(0); setNext(idx); } }, [idx]);
+  useEffect(() => { if (idx !== shown && idx !== next && !failed[idx]) { fade.setValue(0); setNext(idx); } }, [idx, failed[idx]]);
 
   const startFade = () => {
     Animated.timing(fade, { toValue: 1, duration: 2200, easing: Easing.inOut(Easing.quad), useNativeDriver: native }).start(({ finished }) => {
