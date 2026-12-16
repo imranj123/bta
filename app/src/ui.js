@@ -23,6 +23,7 @@ const paths = {
   undo: <><Path d="M3 12a9 9 0 1 0 3-6.7" /><Path d="M3 4v5h5" /></>,
   book: <><Path d="M4 19V6a2 2 0 0 1 2-2h5v15H6a2 2 0 0 0-2 2" /><Path d="M20 19V6a2 2 0 0 0-2-2h-5v15h5a2 2 0 0 1 2 2" /></>,
   rewind: <><Path d="M3 12a9 9 0 1 0 3-6.7" /><Path d="M3 4v5h5" /></>,
+  share: <><Path d="M12 3v12" /><Path d="M7 8l5-5 5 5" /><Path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" /></>,
   forward: <><Path d="M21 12a9 9 0 1 1-3-6.7" /><Path d="M21 4v5h-5" /></>,
 };
 export function Icon({ name, size = 22, color = C.text, width = 1.8 }) {

@@ -120,14 +120,15 @@ export default function DailyHero({ top }) {
       {ayah && (
         <Animated.View style={[st.card, { backgroundColor: C.card }, fade(10)]}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
-            <Text style={[T.eyebrow, { color: C.gold }]}>Ayah for today</Text>
-            <Text style={[T.small, { color: C.muted }]}>{ayah.ref}</Text>
+            <Text style={[st.tag, { color: C.text }]}>Ayah for today</Text>
+            <Text style={{ fontFamily: F.medium, fontSize: 12, color: C.muted }}>{ayah.ref}</Text>
           </View>
-          <Text style={{ fontFamily: F.arabic, fontSize: 26, lineHeight: 50, color: C.text, textAlign: 'center', marginTop: 14, writingDirection: 'rtl' }}>{ayah.arabic}</Text>
-          <Text style={{ fontFamily: F.display, fontSize: 17, lineHeight: 26, color: C.text, textAlign: 'center', marginTop: 10 }}>“{ayah.english}”</Text>
-          <View style={{ flexDirection: 'row', justifyContent: 'center', gap: 10, marginTop: 18 }}>
-            <Pressable onPress={listen} style={st.primary} accessibilityRole="button"><PlayIcon size={13} color={C.onGold} /><Text style={{ fontFamily: F.semi, color: C.onGold, fontSize: 14 }}>Hear it recited</Text></Pressable>
-            <Pressable onPress={share} style={st.ghost} accessibilityRole="button"><Text style={{ fontFamily: F.semi, color: C.text, fontSize: 14 }}>Share</Text></Pressable>
+          <Text style={{ fontFamily: F.arabic, fontSize: 27, lineHeight: 50, color: C.text, textAlign: 'center', marginTop: 14, writingDirection: 'rtl' }}>{ayah.arabic}</Text>
+          <Text style={{ fontFamily: F.semi, fontSize: 20, lineHeight: 26, letterSpacing: -0.3, color: C.text, marginTop: 8 }}>{ayah.english}</Text>
+          <View style={st.divider} />
+          <View style={st.bar}>
+            <Pressable onPress={share} style={st.round} accessibilityRole="button" accessibilityLabel="Share"><Icon name="share" size={19} color={C.text} /></Pressable>
+            <Pressable onPress={listen} style={st.primary} accessibilityRole="button"><PlayIcon size={14} color={C.onGold} /><Text style={{ fontFamily: F.semi, color: C.onGold, fontSize: 15 }}>Hear it recited</Text></Pressable>
           </View>
         </Animated.View>
       )}
@@ -136,8 +137,12 @@ export default function DailyHero({ top }) {
   );
 }
 const st = StyleSheet.create({
-  card: { marginHorizontal: 20, marginTop: 26, borderRadius: 26, padding: 20, borderWidth: 1, borderColor: C.cardLine,
+  card: { marginHorizontal: 20, marginTop: 26, borderRadius: 30, paddingTop: 22, paddingHorizontal: 20, paddingBottom: 18, borderWidth: 1, borderColor: C.cardLine,
     ...(Platform.OS === 'web' ? { backdropFilter: 'blur(22px)', WebkitBackdropFilter: 'blur(22px)' } : null) },
-  primary: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: C.gold, borderRadius: 999, paddingVertical: 11, paddingHorizontal: 18 },
+  primary: { flex: 1, height: 46, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, backgroundColor: C.gold, borderRadius: 23 },
+  tag: { fontFamily: F.medium, fontSize: 12, paddingVertical: 6, paddingHorizontal: 12, borderRadius: 99, overflow: 'hidden', backgroundColor: C.status === 'light' ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.06)' },
+  divider: { height: 1, backgroundColor: C.line, marginTop: 14, marginBottom: 10 },
+  bar: { flexDirection: 'row', alignItems: 'center', gap: 8, padding: 6, borderRadius: 30, backgroundColor: C.status === 'light' ? 'rgba(0,0,0,0.35)' : 'rgba(0,0,0,0.05)' },
+  round: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
   ghost: { borderWidth: 1, borderColor: C.line, backgroundColor: C.card, borderRadius: 999, paddingVertical: 11, paddingHorizontal: 16 },
 });
