@@ -1,5 +1,5 @@
 {
- "version": 1797364383,
+ "version": 1797432788,
  "audioBase": "https://pub-b733805ea310402eaacba76cf02e66da.r2.dev/audio",
  "surahs": [
   {
@@ -572,6 +572,92 @@
       {
        "n": 9,
        "at": 0.8775
+      }
+     ],
+     "hasAudio": false
+    },
+    {
+     "id": "04",
+     "label": "Episode 4",
+     "title": "A Child Is Born",
+     "summary": "Abdullah's death before his son's birth, Aminah, the birth in the Year of the Elephant, and the name Muhammad.",
+     "slides": [
+      {
+       "n": 1,
+       "at": 0.0
+      },
+      {
+       "n": 2,
+       "at": 0.1264
+      },
+      {
+       "n": 3,
+       "at": 0.1408
+      },
+      {
+       "n": 4,
+       "at": 0.2841
+      },
+      {
+       "n": 5,
+       "at": 0.4062
+      },
+      {
+       "n": 6,
+       "at": 0.4795
+      },
+      {
+       "n": 7,
+       "at": 0.6617
+      },
+      {
+       "n": 8,
+       "at": 0.8297
+      }
+     ],
+     "hasAudio": false
+    },
+    {
+     "id": "05",
+     "label": "Episode 5",
+     "title": "Among the Banu Sa'd",
+     "summary": "Halimah takes the orphan no one wanted, the blessings that follow, and the opening of the chest.",
+     "slides": [
+      {
+       "n": 1,
+       "at": 0.0
+      },
+      {
+       "n": 2,
+       "at": 0.1493
+      },
+      {
+       "n": 3,
+       "at": 0.2828
+      },
+      {
+       "n": 4,
+       "at": 0.3833
+      },
+      {
+       "n": 5,
+       "at": 0.4465
+      },
+      {
+       "n": 6,
+       "at": 0.5178
+      },
+      {
+       "n": 7,
+       "at": 0.6372
+      },
+      {
+       "n": 8,
+       "at": 0.8268
+      },
+      {
+       "n": 9,
+       "at": 0.8499
       }
      ],
      "hasAudio": false
