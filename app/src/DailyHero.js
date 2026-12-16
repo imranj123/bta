@@ -44,10 +44,11 @@ function Ray({ x, w, rot, dur }) {
   }, []);
   const id = 'ray' + x;
   return (
-    <Animated.View pointerEvents="none" style={{ position: 'absolute', left: x - w / 2, top: -40, width: w, height: 520, opacity: t.interpolate({ inputRange: [0, 1], outputRange: [0.35, 1] }),
+    <Animated.View pointerEvents="none" style={{ position: 'absolute', left: x - w / 2, top: -40, width: w, height: 520, opacity: t.interpolate({ inputRange: [0, 1], outputRange: [0.25, 0.7] }),
+      ...(Platform.OS === 'web' ? { filter: 'blur(16px)' } : null),
       transform: [{ translateY: -260 }, { rotate: `${rot}deg` }, { translateY: 260 }] }}>
       <Svg width={w} height={520}>
-        <Defs><LinearGradient id={id} x1="0" y1="0" x2="0" y2="1"><Stop offset="0" stopColor={C.ray} stopOpacity="0.28" /><Stop offset="0.8" stopColor={C.ray} stopOpacity="0" /></LinearGradient></Defs>
+        <Defs><LinearGradient id={id} x1="0" y1="0" x2="0" y2="1"><Stop offset="0" stopColor={C.ray} stopOpacity="0.35" /><Stop offset="0.8" stopColor={C.ray} stopOpacity="0" /></LinearGradient></Defs>
         <Rect x={w * 0.15} width={w * 0.7} height={520} rx={w * 0.35} fill={`url(#${id})`} />
       </Svg>
     </Animated.View>
@@ -102,7 +103,7 @@ export default function DailyHero({ top }) {
         <Blob color={C.glow[0]} opacity={0.95} size={w * 1.05} x={-w * 0.2} y={0} dx={36} dy={26} dur={7000} />
         <Blob color={C.glow[1]} opacity={dark ? 0.75 : 0.8} size={w * 0.95} x={w * 0.3} y={110} dx={-44} dy={-18} dur={8500} />
         <Blob color={C.glow[2]} opacity={0.85} size={w * 0.75} x={w * 0.05} y={220} dx={24} dy={-24} dur={6000} />
-        {[[0.44, 40, -18, 3500], [0.5, 24, -4, 4500], [0.56, 50, 10, 4000], [0.63, 20, 24, 5000]].map(([x, rw, r, du]) => <Ray key={x} x={w * x} w={rw} rot={r} dur={du} />)}
+        {[[0.42, 90, -16, 3500], [0.52, 70, -2, 4500], [0.62, 100, 12, 4000]].map(([x, rw, r, du]) => <Ray key={x} x={w * x} w={rw} rot={r} dur={du} />)}
         {MOTES.map((m, i) => <Mote key={i} x={m.x * w} size={m.size} dur={m.dur} delay={m.delay} />)}
         <Svg width="100%" height={200} style={{ position: 'absolute', left: 0, bottom: 0 }} preserveAspectRatio="none" viewBox="0 0 10 10">
           <Defs><LinearGradient id="herofade" x1="0" y1="0" x2="0" y2="1"><Stop offset="0" stopColor={C.bg} stopOpacity="0" /><Stop offset="1" stopColor={C.bg} stopOpacity="1" /></LinearGradient></Defs>
