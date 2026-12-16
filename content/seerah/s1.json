@@ -1,293 +1,602 @@
 {
-  "series": "seerah",
-  "season": 1,
-  "title": "Before the Prophethood",
-  "episodes": [
+ "series": "seerah",
+ "season": 1,
+ "title": "Before the Prophethood",
+ "episodes": [
+  {
+   "id": "01",
+   "label": "Episode 1",
+   "title": "The Valley Without Water",
+   "summary": "Hajar and Ismail in the empty valley, the gift of Zamzam, the Kaaba raised by Ibrahim and Ismail, and a dua for a messenger.",
+   "slides": [
     {
-      "id": "01",
-      "label": "Episode 1",
-      "title": "The Valley Without Water",
-      "summary": "Hajar and Ismail in the empty valley, the gift of Zamzam, the Kaaba raised by Ibrahim and Ismail, and a dua for a messenger.",
-      "slides": [
-        {
-          "n": 1,
-          "from": "The Seerah. Season one",
-          "prompt": "A vast, silent desert valley in ancient Arabia at first light, bare dark granite mountains on both sides, dry cracked sand floor, no plants, no water, soft gold and rose dawn sky, a deep sense of emptiness and stillness. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
-        },
-        {
-          "n": 2,
-          "from": "Then came a test",
-          "prompt": "A long, lonely desert road winding south between barren mountains under a pale blue sky, heat haze, tiny distant figure of a camel far away on the path, immense scale, quiet and solemn. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
-        },
-        {
-          "n": 3,
-          "from": "He left them a leather bag",
-          "prompt": "Close-up still life on the sand: an old leather bag of dates and a small worn water skin resting on rippled desert sand, warm low sunlight, long soft shadows, mountains blurred behind. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
-        },
-        {
-          "n": 4,
-          "from": "When Ibrahim reached a high pass",
-          "prompt": "View from a high rocky mountain pass at golden sunset looking down into a wide empty valley far below, warm amber light spilling across the rocks, vast sky with glowing clouds, a feeling of prayer and longing. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
-        },
-        {
-          "n": 5,
-          "from": "She climbed the nearest hill, Safa",
-          "prompt": "Two low rocky hills facing each other across a dry valley floor under a fierce white midday sun, shimmering heat, harsh shadows, a sense of urgency and searching, no people. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
-        },
-        {
-          "n": 6,
-          "from": "Jibreel struck the ground",
-          "prompt": "Fresh clear water bursting up from the desert sand into a small hand-shaped basin, sunlight sparkling on the ripples and droplets, wet dark sand around it, a soft heavenly light falling from above, a moment of mercy. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
-        },
-        {
-          "n": 7,
-          "from": "Where there is water in the desert",
-          "prompt": "Flocks of birds circling high over a desert valley with a small glimmer of water below, in the far distance a line of camel riders on the horizon turning towards it, warm late afternoon light. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
-        },
-        {
-          "n": 8,
-          "from": "So father and son raised the foundations",
-          "prompt": "Rough-cut dark stone foundations of a simple cube-shaped house rising in the desert valley, stones stacked by hand, a single flat stone placed beside the walls, golden light, mountains around, sacred and humble. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
-        },
-        {
-          "n": 9,
-          "from": "Centuries passed",
-          "prompt": "The valley of ancient Makkah centuries later at dusk, a simple stone Kaaba at the centre surrounded by small clay houses, pilgrims' tents and camels in the distance, warm lamplight, purple and gold sky. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
-        },
-        {
-          "n": 10,
-          "from": "But slowly, very slowly, things changed",
-          "prompt": "Dark, moody night scene: carved stone idols standing in shadow around a simple ancient cube-shaped house, flickering torchlight, heavy clouds, a sense of something lost, no people. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
-        },
-        {
-          "n": 11,
-          "from": "Before we close, let us take one lesson",
-          "prompt": "A single small spring of water glowing in a wide desert valley at dawn, first rays of sun touching the water, mountains softened by mist, hopeful and peaceful, painterly sky. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
-        }
-      ],
-      "script": "The Seerah. Season one, Before the Prophethood. Episode one: The Valley Without Water.\n\nThe story of the Prophet Muhammad, peace be upon him, does not begin on the day he was born. It begins thousands of years earlier, in a dry and silent valley in Arabia, with a mother, a baby, and a promise from Allah.\n\nTo understand the man, we must first understand the place. And to understand the place, we must go back to the Prophet Ibrahim, peace be upon him.\n\nIbrahim had spent his life calling people to worship Allah alone. He had left his homeland, his people and everything familiar. In his old age, Allah blessed him with a son, Ismail, from his wife Hajar.\n\nThen came a test that no father would choose. Allah commanded Ibrahim to take Hajar and the infant Ismail far to the south, to a valley between bare mountains. There was no river there. No trees. No people. Not even water.\n\nThe companion Abdullah ibn Abbas, may Allah be pleased with him, narrated what happened next, in a long report preserved in Sahih al-Bukhari.\n\nIbrahim brought them to the place where the Kaaba stands today. At that time, there was nothing there. He left them a leather bag of dates and a small skin of water. Then he turned, and began to walk away.\n\nHajar followed him. She called out: O Ibrahim, where are you going, leaving us in this valley where there is no one, and nothing? She asked again, and again. He did not turn to look at her.\n\nThen she asked the question that changed everything. Has Allah commanded you to do this?\n\nHe said: Yes.\n\nAnd she said: Then He will not abandon us.\n\nShe went back to her child. A mother alone in a desert, with a few dates and a little water, and a certainty in her heart that was stronger than the mountains around her.\n\nWhen Ibrahim reached a high pass where they could no longer see him, he faced the place of the House, raised his hands, and made a dua that Allah preserved in the Quran, in Surah Ibrahim:\n\nOur Lord, I have settled some of my descendants in an uncultivated valley near Your Sacred House, our Lord, that they may establish prayer. So make the hearts of people incline towards them, and provide for them from the fruits, that they may be grateful.\n\nAn empty valley. And a prayer that people's hearts would one day long for it.\n\nThe dates ran out. The water ran out. Hajar's milk dried up, and baby Ismail began to cry, and twist in thirst. His mother could not bear to watch.\n\nShe climbed the nearest hill, Safa, and looked out over the valley, hoping to see someone. There was no one. She came down, crossed the low ground, running where the valley dipped, and climbed the opposite hill, Marwah. Again, she looked. Again, no one.\n\nSeven times she went between Safa and Marwah. The Prophet, peace be upon him, said about this: That is the walking of the people between them. Every pilgrim who walks between Safa and Marwah today, in Hajj and Umrah, is following the footsteps of this one mother, searching for help for her child.\n\nOn the seventh time, as she stood on Marwah, she heard a sound. She said: I hear you. If you have any help, then help.\n\nAnd there, at the place of her child, was an angel. Jibreel struck the ground, and water burst out. Hajar began to make a basin around it with her hands, scooping water into her skin, while the water kept rising.\n\nThe Prophet, peace be upon him, said: May Allah have mercy on the mother of Ismail. Had she left Zamzam alone, it would have become a flowing spring on the surface of the earth.\n\nThis was the well of Zamzam. The angel told her: Do not fear being lost. Here will be the House of Allah, which this boy and his father will build. And Allah does not abandon His people.\n\nSo Hajar drank, and nursed her son. And the valley without water now had water.\n\nWhere there is water in the desert, there are birds. And where there are birds, travellers notice. Some time later, a tribe from Yemen called Jurhum was passing near Makkah. They saw birds circling over the valley, and said: These birds must be circling over water, yet we have never known water in this valley.\n\nThey sent riders to look, and they found Hajar beside the spring. They asked: Will you allow us to settle near you? She agreed, on the condition that the water would remain hers. The Prophet, peace be upon him, said that Hajar was pleased with this, because she loved to have company.\n\nAnd so the empty valley became a small settlement. Ismail grew up among Jurhum. He learned their Arabic, and they admired him. When he became a young man, he married from among them. Some time later, his mother Hajar passed away.\n\nIbrahim visited the valley over the years. And Allah commanded him to do something great.\n\nIbrahim came to Ismail, who was sitting under a tree near Zamzam, sharpening his arrows. When he saw his father, he stood up to greet him, as a son greets his father after a long absence.\n\nIbrahim said: O Ismail, Allah has commanded me to do something. Will you help me?\n\nIsmail said: I will help you.\n\nIbrahim pointed to a raised mound of earth, and said: Allah has commanded me to build a House here.\n\nSo father and son raised the foundations of the Kaaba. Ismail carried the stones, and Ibrahim built. When the walls grew high, Ismail brought a stone for his father to stand on. That place, where Ibrahim stood, is still known today as Maqam Ibrahim.\n\nAs they lifted each stone, they made a dua that Allah recorded in Surah Al-Baqarah:\n\nRabbana taqabbal minna, innaka antas-Sami'ul-'Alim. Our Lord, accept this from us. Indeed, You are the All-Hearing, the All-Knowing.\n\nThink about that. Two prophets, building the House of Allah with their own hands. And still they were worried whether it would be accepted.\n\nThen they made another dua. And this one is the reason our story begins here:\n\nOur Lord, and raise up among them a messenger from themselves, who will recite to them Your verses, and teach them the Book and wisdom, and purify them. Indeed, You are the Exalted in Might, the Wise.\n\nA messenger from the descendants of Ismail, living in this very valley. Ibrahim asked for him. And the answer to that dua would come, but not for a very, very long time.\n\nCenturies passed. The descendants of Ismail filled the valley and spread across Arabia. People came every year to the House to make pilgrimage, as Ibrahim had called them to do. For a long time, they worshipped Allah alone.\n\nBut slowly, very slowly, things changed.\n\nA man named Amr ibn Luhayy, a leader in Makkah, travelled north. There he saw people worshipping idols. He brought idols back with him and set them up around the Kaaba. People followed him. Generation after generation, more idols came, until the House that Ibrahim built for the worship of Allah alone was surrounded by statues.\n\nThe Prophet, peace be upon him, later said that he saw Amr ibn Luhayy in the Fire, because he was the first to change the religion of Ismail. That is how serious it is to lead people away from the worship of Allah.\n\nAnd yet, not everything was lost. People still honoured the House. They still made the pilgrimage, even if they had filled it with things Ibrahim never taught. A few individuals still searched quietly for the pure religion of Ibrahim. And the well of Zamzam was still there, until one day, even the well itself was covered over and forgotten. That is a story for the next episode.\n\nSo here is where our story stands. A valley that began with one mother's trust. A House built by two prophets. A dua for a messenger, still waiting for its answer. And a people who had slowly forgotten what their father Ibrahim stood for.\n\nBefore we close, let us take one lesson from Hajar.\n\nWhen she was left in that valley, she did not know how the story would end. She did not know about Zamzam, or the Kaaba, or the millions who would one day walk in her footsteps. All she had was one sentence: If Allah commanded this, He will not abandon us.\n\nAnd still, she did not sit and wait. She ran between Safa and Marwah. She searched. She did everything she could. Trust in Allah, and effort, together.\n\nWhen life puts us in a valley without water, when the way out cannot be seen, may we remember Hajar. Trust that Allah will not abandon us, and keep walking.\n\nLet us end with the dua of Ibrahim and Ismail, as they raised the House: Rabbana taqabbal minna, innaka antas-Sami'ul-'Alim. Our Lord, accept from us. Indeed, You are the All-Hearing, the All-Knowing.\n\nIn the next episode: the keepers of the House, the tribe of Quraysh, and a grandfather who dreamed of a hidden well.\n\nAnd Allah knows best."
+     "n": 1,
+     "from": "The Seerah. Season one",
+     "prompt": "A vast, silent desert valley in ancient Arabia at first light, bare dark granite mountains on both sides, dry cracked sand floor, no plants, no water, soft gold and rose dawn sky, a deep sense of emptiness and stillness. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
     },
     {
-      "id": "02",
-      "label": "Episode 2",
-      "title": "The Keeper of Zamzam",
-      "summary": "Zamzam lost and found: Qusayy, Hashim and the caravans of Quraysh, Abd al-Muttalib's dreams, and Abdullah ransomed with a hundred camels.",
-      "slides": [
-        {
-          "n": 1,
-          "from": "The Seerah. Season one",
-          "prompt": "The ancient valley of Makkah seen from a hillside at dawn, a simple Kaaba in the centre, small clay houses, soft pink and gold light, peaceful and timeless. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
-        },
-        {
-          "n": 2,
-          "from": "Before Jurhum left",
-          "prompt": "Night scene: an old stone well being filled with earth, shovels and baskets of sand beside it, glinting gold objects half-buried, lantern light, secretive mood, no faces. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
-        },
-        {
-          "n": 3,
-          "from": "The well of Hajar and Ismail disappeared",
-          "prompt": "Smooth, empty sand where a well once was, footprints fading in the wind, the Kaaba in the background, long shadows, a sense of something forgotten. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
-        },
-        {
-          "n": 4,
-          "from": "The man who gathered Quraysh together",
-          "prompt": "Tents and clay houses gathering closer around the Kaaba in the valley, camel caravans arriving, evening light, a town taking shape. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
-        },
-        {
-          "n": 5,
-          "from": "Ibn Ishaq tells us how he earned that name",
-          "prompt": "Large clay cooking pots steaming over fires, baskets of broken bread, a long line of bowls on cloth on the ground, warm firelight, generosity in a famine. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
-        },
-        {
-          "n": 6,
-          "from": "Hashim is also remembered",
-          "prompt": "A great camel caravan crossing golden dunes under a vast sky, one half of the sky winter-grey, the other summer-bright, epic and calm. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
-        },
-        {
-          "n": 7,
-          "from": "When Abd al-Muttalib woke, he understood",
-          "prompt": "A crow with a white mark on its wing pecking at the ground near an ant nest in the sand, beside a pickaxe, early morning light, mysterious and quiet. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
-        },
-        {
-          "n": 8,
-          "from": "when he reached the stone lining of the old well",
-          "prompt": "A deep stone-lined well revealed in the sand, fresh clear water glinting at the bottom, two small golden gazelle statues and old swords beside it, rays of light. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
-        },
-        {
-          "n": 9,
-          "from": "On the journey, in the open desert",
-          "prompt": "A small group of camels in an endless dry desert at midday, empty water skins on the sand, heat haze, and a sudden spring bubbling up from the sand beside one camel's hoof. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
-        },
-        {
-          "n": 10,
-          "from": "So they began. Ten camels",
-          "prompt": "A large herd of one hundred camels gathered in the valley of Makkah at golden hour, dust in the air, the Kaaba in the distance, solemn and vast. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
-        },
-        {
-          "n": 11,
-          "from": "Before we close, let us take one lesson",
-          "prompt": "A lone camel walking forward across a desert at sunrise, fresh hoofprints behind it, a thin stream of water shining in the sand, hopeful and serene. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
-        }
-      ],
-      "script": "The Seerah. Season one, Before the Prophethood. Episode two: The Keeper of Zamzam.\n\nIn the last episode, we left the valley of Makkah with a House built by two prophets, a well that Allah had given to a thirsty mother, and a dua for a messenger that was still waiting for its answer. We also saw the people slowly drift away from the pure worship that Ibrahim had taught.\n\nIn this episode, we meet the family into which the Prophet, peace be upon him, would be born. And we follow his grandfather, a man who was guided in his sleep to dig for something the whole valley had forgotten.\n\nFor many generations after Ismail, the tribe of Jurhum held authority in Makkah. They were the guardians of the House. But the historians of the seerah, like Ibn Ishaq, tell us that over time Jurhum became arrogant. They treated the sacred valley without respect, wronged the visitors who came to the House, and took what was not theirs.\n\nEventually another tribe, Khuza'ah, rose against them and drove them out of Makkah. Before Jurhum left, their chief did something that would shape the story for centuries. He took the treasures that had been given to the House, among them two gazelles made of gold, and swords and armour, and buried them in the well of Zamzam. Then he filled the well with earth and levelled the ground, so that no one would find it.\n\nThe well of Hajar and Ismail disappeared beneath the sand. Years passed, then generations. People forgot exactly where it had been. The valley that Allah had blessed with water had to bring its water from other wells again.\n\nKhuza'ah ruled Makkah for a long time. It was during their rule that Amr ibn Luhayy brought idols into the valley, as we heard in the last episode. Then, slowly, power shifted to another family descended from Ismail: the tribe of Quraysh.\n\nThe man who gathered Quraysh together was called Qusayy ibn Kilab. Before him, the clans of Quraysh were scattered in the valleys and hills around Makkah. Qusayy brought them into the valley itself, settled them around the House, and took the leadership of Makkah from Khuza'ah.\n\nQusayy was a capable organiser. He built a meeting house, Dar an-Nadwah, where the leaders of Quraysh would gather to decide their affairs. And he set up the great duties of Makkah: holding the keys of the Kaaba, giving water to the pilgrims, feeding the pilgrims who came from far away, and carrying the banner in war.\n\nGiving water and food to the guests of the House was seen as the highest honour in Makkah. Remember that. It will matter very soon.\n\nQusayy's son Abd Manaf became a respected leader. And Abd Manaf had a son named Amr, who became known by a different name: Hashim.\n\nIbn Ishaq tells us how he earned that name. A famine struck Makkah, and people were hungry. Amr travelled, bought flour, and returned. He broke bread into pieces, made a broth with meat, and fed the people of Makkah until they were satisfied. The Arabic word for breaking or crushing is hashama. So they called him Hashim: the one who broke bread for his people.\n\nHashim is also remembered for organising the two great trade journeys of Quraysh: a winter caravan south to Yemen, and a summer caravan north to Syria. These journeys brought wealth and safety to Makkah. Allah mentions them in the Quran, in Surah Quraysh:\n\nFor the security of Quraysh, their security during the journey of winter and summer, let them worship the Lord of this House, who has fed them against hunger and made them safe from fear.\n\nHashim himself is the reason the family of the Prophet, peace be upon him, is called Banu Hashim.\n\nOn one of his journeys north, Hashim stopped in the town of Yathrib, the town that would later be called Madinah. There he married a noble woman named Salma, from the clan of Banu an-Najjar. Hashim continued his journey to Syria, and he died there, in Gaza, far from home. Salma gave birth to a son in Yathrib. His name was Shaybah, because he was born with a streak of white in his hair.\n\nShaybah grew up in Yathrib with his mother's family. Years later, Hashim's brother, al-Muttalib, went to bring his nephew home to Makkah. Ibn Ishaq narrates that when al-Muttalib rode into Makkah with the boy sitting behind him on his camel, the people saw a young stranger and said: That is the servant of al-Muttalib. In Arabic: Abd al-Muttalib.\n\nAl-Muttalib told them: He is my nephew, the son of my brother Hashim. But the name stayed. And so the boy Shaybah became known to history as Abd al-Muttalib, the grandfather of the Prophet, peace be upon him.\n\nAbd al-Muttalib grew into a dignified and generous man. After his uncle died, he took over the honoured duties of giving water and food to the pilgrims. And it was while he was carrying this duty, providing water to the guests of the House, that the dream came.\n\nIbn Ishaq narrates from Ali ibn Abi Talib that Abd al-Muttalib said: I was sleeping in the Hijr, near the Kaaba, when someone came to me in my sleep and said: Dig Taybah. I asked: What is Taybah? And he left me.\n\nThe next night he came again and said: Dig Barrah. Then: Dig al-Madnunah. Each time Abd al-Muttalib asked what it was, and each time the visitor left.\n\nOn the fourth night, the voice said: Dig Zamzam. Abd al-Muttalib asked: And what is Zamzam? And this time he was told. It is a well that will never run dry, and will never be exhausted. It will give water to the great gatherings of pilgrims. And he was given signs to find it: near a place of blood and dung, where a crow with a white mark would be pecking, near a nest of ants.\n\nWhen Abd al-Muttalib woke, he understood. The forgotten well of Hajar and Ismail was being returned to the keeper of the pilgrims' water.\n\nHe took a pickaxe and went to the place, with his only son at that time, al-Harith. He found the signs and began to dig, right near the idols that Quraysh had placed by the House. The people of Quraysh gathered and objected. Some mocked him. He had only one son to help him, and in that society, a man with few sons had little protection.\n\nBut he kept digging. And when he reached the stone lining of the old well, he called out: Allahu Akbar. He had found Zamzam.\n\nAs he dug further, he found the treasures that Jurhum had buried long before: the two golden gazelles, the swords and the armour.\n\nNow Quraysh came to him and said: Abd al-Muttalib, this is the well of our father Ismail, and we have a right to it. Give us a share. He refused, saying that this was something given to him alone.\n\nThe dispute grew. They agreed to go to a well-known judge, a woman in the highlands of Syria, to decide between them. On the journey, in the open desert, their water ran out. They were close to death. Abd al-Muttalib told each man to dig his own grave, so that if they died, the last one alive could bury the others.\n\nThen he said: By Allah, to give up and wait for death without trying is weakness. Let us move on; perhaps Allah will give us water. He mounted his camel, and as the camel rose, water gushed from beneath its hoof. Abd al-Muttalib called out Allahu Akbar, and his companions drank and filled their skins.\n\nThe men of Quraysh said: By Allah, the matter has been decided for you, Abd al-Muttalib. The One who gave you water in this desert is the One who gave you Zamzam. Go back. Zamzam is yours. They returned to Makkah without seeing the judge, and Abd al-Muttalib became the keeper of Zamzam.\n\nBut the episode of the digging left a mark on him. He had felt how weak a man was with only one son. So, according to the reports in Ibn Ishaq, he made a vow: if Allah gave him ten sons who grew up to stand beside him, he would sacrifice one of them at the Kaaba.\n\nYears passed. Abd al-Muttalib was given ten sons. And he remembered his vow.\n\nHe gathered his sons and told them. They accepted their father's word. They drew lots with arrows at the Kaaba, as the Arabs of that time did, and the arrow fell on the youngest and the most beloved of them: Abdullah.\n\nAbd al-Muttalib took Abdullah by the hand and walked towards the place of sacrifice. But the people of Quraysh, and Abdullah's uncles from his mother's side, stood in his way. They said: If you do this, it will become a custom; every man will come and sacrifice his son. Find another way.\n\nThey advised him to consult a wise woman known for judging such matters. She told them to bring ten camels, the blood money of a life, and to draw lots between Abdullah and the camels. If the arrow fell on Abdullah, they should add ten more camels, and draw again, until the arrow fell on the camels.\n\nSo they began. Ten camels, and the arrow fell on Abdullah. Twenty, and again on Abdullah. Thirty, forty, fifty. Each time, Abdullah. Until, at one hundred camels, the arrow finally fell on the camels.\n\nAbd al-Muttalib drew again, to be sure, and again it fell on the camels. The hundred camels were sacrificed, and their meat was left for people and animals to eat. Abdullah's life was spared.\n\nThis Abdullah, the young man saved by a hundred camels, would become the father of the Prophet Muhammad, peace be upon him.\n\nWe should pause on one point. The drawing of arrows to decide matters was a custom of the days of ignorance. When the Quran came, it forbade this practice. We are telling the story as it happened among the Arabs before Islam, not as something to follow.\n\nSo here is where our story stands. A forgotten well, returned to the man responsible for the pilgrims' water. A family known for feeding the hungry and giving water to the thirsty. And a young man, Abdullah, whose life was spared.\n\nBefore we close, let us take one lesson from Abd al-Muttalib in the desert.\n\nWhen the water ran out, his companions were ready to lie down and wait for death. He said that giving up without trying is weakness. And as he moved, Allah brought water from beneath his camel's feet.\n\nThere are moments in life when it feels easier to stop. When the problem looks too big, and help looks too far away. This story reminds us to keep moving, keep making the effort, and leave the result to Allah. Water came to Hajar as she ran between the hills, and it came again to her descendant as he rose to keep going.\n\nLet us end with a dua from the Quran, the dua of Ibrahim for this valley and its people: Rabbij'al hadhal-balada aminan, warzuq ahlahu minath-thamarat. My Lord, make this a city of security, and provide its people with fruits.\n\nIn the next episode: an army marches on Makkah with an elephant at its head, to destroy the House. And the grandfather of the Prophet says something about that House that every believer should remember.\n\nAnd Allah knows best."
+     "n": 2,
+     "from": "Then came a test",
+     "prompt": "A long, lonely desert road winding south between barren mountains under a pale blue sky, heat haze, tiny distant figure of a camel far away on the path, immense scale, quiet and solemn. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
     },
     {
-      "id": "03",
-      "label": "Episode 3",
-      "title": "The Year of the Elephant",
-      "summary": "Abrahah marches on Makkah with an elephant to destroy the House, Abd al-Muttalib's famous words, and the birds of Surah Al-Fil.",
-      "slides": [
-        {
-          "n": 1,
-          "from": "The Seerah. Season one",
-          "prompt": "The valley of ancient Makkah at dusk under a heavy, ominous sky, the simple Kaaba at the centre, a feeling of something approaching. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
-        },
-        {
-          "n": 2,
-          "from": "He wanted that honour for himself",
-          "prompt": "A grand, ornate ancient church in a Yemeni city, golden domes and coloured stone, glowing in sunset light, no people. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
-        },
-        {
-          "n": 3,
-          "from": "He gathered a huge army",
-          "prompt": "A vast ancient army on the march across a desert plain, dust clouds rising, a giant war elephant at the front seen from far behind, no faces. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
-        },
-        {
-          "n": 4,
-          "from": "Abd al-Muttalib went to meet Abrahah",
-          "prompt": "The inside of a large royal war tent, a rich carpet on the floor, cushions and brass lamps, soft light through the canvas, empty of people. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
-        },
-        {
-          "n": 5,
-          "from": "He took hold of the ring of its door",
-          "prompt": "Close view of an ancient wooden door of the Kaaba with a heavy metal ring, warm torchlight, a quiet, solemn night. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
-        },
-        {
-          "n": 6,
-          "from": "The next morning, Abrahah prepared his army",
-          "prompt": "A huge elephant kneeling in the sand on the edge of a valley at dawn, refusing to move, soldiers' spears blurred in the background, no faces. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
-        },
-        {
-          "n": 7,
-          "from": "Then came the birds.",
-          "prompt": "Countless small birds in flocks filling a golden sky over desert hills, coming from the direction of the sea, dramatic and awe-inspiring. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
-        },
-        {
-          "n": 8,
-          "from": "The people of Makkah came down",
-          "prompt": "Morning light over the valley of Makkah, the Kaaba untouched and peaceful, an abandoned battlefield of broken spears and scattered dust beyond it. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
-        },
-        {
-          "n": 9,
-          "from": "Before we close, let us take one lesson",
-          "prompt": "A herd of camels resting peacefully near the Kaaba at sunrise, mountains around, calm and full of trust. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
-        }
-      ],
-      "script": "The Seerah. Season one, Before the Prophethood. Episode three: The Year of the Elephant.\n\nIn the last episode, Abd al-Muttalib found the lost well of Zamzam, and his son Abdullah was spared, ransomed with a hundred camels. Now the valley of Makkah is about to face the greatest danger it had ever known. An army is coming to destroy the House.\n\nAt that time, Yemen was ruled by the kingdom of Abyssinia, across the Red Sea. Its governor there was a man named Abrahah. Abrahah saw how the Arabs travelled from every direction to visit the Kaaba in Makkah. Every year, the roads were full of pilgrims, and with them came trade, honour and attention.\n\nHe wanted that honour for himself. So, as Ibn Ishaq reports, he built a magnificent church in the city of San'a, decorated with gold and precious stones, and announced that he would turn the pilgrimage of the Arabs away from Makkah, towards his church.\n\nThe Arabs refused. To them, the Kaaba was the House of their father Ibrahim. The reports say that a man from the Arabs went to the church and defiled it, to show his contempt. When Abrahah heard, he was furious. He swore that he would march to Makkah and tear down the Kaaba, stone by stone.\n\nHe gathered a huge army. And at its head, he placed something the Arabs had never seen in war: an elephant. Some reports say there was one great elephant, named Mahmud; others say there were several. To the people of the desert, it was a terrifying sight, an animal as large as a small house, marching towards them.\n\nArab tribes on the way tried to resist, but they were defeated. As the army came close to Makkah, Abrahah's soldiers seized the animals of Quraysh grazing outside the town. Among them were two hundred camels belonging to Abd al-Muttalib.\n\nAbrahah sent a message to Makkah: I have not come to fight you. I have come only to destroy this House. If you do not stand in my way, I have no need to spill your blood.\n\nAbd al-Muttalib went to meet Abrahah himself. He was a tall, dignified man, and Abrahah was impressed by him. He came down from his seat and sat beside him on the carpet. Then he asked, through his translator: What do you need?\n\nAbd al-Muttalib said: I need the king to return two hundred camels of mine that his army has taken.\n\nAbrahah was surprised, and disappointed. He said: When I saw you, I admired you. But now you speak to me about two hundred camels, and you say nothing about the House that is your religion and the religion of your fathers, which I have come to destroy?\n\nAnd Abd al-Muttalib gave an answer that has been remembered ever since. He said: I am the owner of the camels. And the House has its own Lord, who will protect it.\n\nAbrahah said: He cannot protect it from me. Abd al-Muttalib replied: That is between you and Him. And Abrahah returned his camels.\n\nAbd al-Muttalib went back to Makkah and told Quraysh to leave the town and take shelter in the mountains, so that the army would not kill them. Before he left, he went to the Kaaba with a few men of Quraysh. He took hold of the ring of its door, and called upon Allah to protect His House.\n\nThink about this. Makkah had filled the House with idols. And yet, in the moment of real danger, Abd al-Muttalib did not call on the idols. He called on the Lord of the House.\n\nThe next morning, Abrahah prepared his army to enter Makkah. The elephant was brought forward and turned towards the town. And then something strange happened. The elephant knelt down, and refused to move.\n\nThe soldiers beat it. They struck it with iron bars. They pulled and pushed. It would not rise to walk towards Makkah. When they turned it to face Yemen, it got up and walked quickly. When they turned it to face Syria, it walked. When they turned it to face the east, it walked. But every time they turned it back towards the House, it knelt down again.\n\nMany years later, the Prophet, peace be upon him, would remember this event. In Sahih al-Bukhari, we read that during the journey of Hudaybiyah, his camel, al-Qaswa, knelt and refused to go on towards Makkah. The people said she had become stubborn. The Prophet, peace be upon him, said: She has not become stubborn, that is not her nature. But she has been held back by the One who held back the elephant.\n\nThen came the birds.\n\nAllah tells us what happened in a short surah, Surah Al-Fil:\n\nHave you not considered how your Lord dealt with the companions of the elephant? Did He not make their plan go astray? And He sent against them birds in flocks, striking them with stones of hard clay, and He made them like eaten straw.\n\nFlocks of birds came from the direction of the sea. Each bird carried small stones, one in its beak and two in its feet, as the reports describe. They dropped them on the army, and wherever the stones struck, the soldiers fell. The great army broke apart. Men fled back along the road they had come, falling as they ran. Abrahah himself was struck, and the reports say he died on the way back to Yemen.\n\nThe army that had come to destroy the House was left, as Allah describes it, like straw that has been chewed and scattered.\n\nThe people of Makkah came down from the mountains and saw what had happened. The House was untouched. The Arabs never forgot it. They called it the Year of the Elephant, and they began to count other events from it. They would say: this happened so many years after the Elephant.\n\nAnd the Quran reminded Quraysh of this favour, in the very next surah, Surah Quraysh, which we heard in the last episode: let them worship the Lord of this House, who has fed them against hunger, and made them safe from fear.\n\nBut there is something else about this year, something far greater than the defeat of an army.\n\nIt was in this same year, the Year of the Elephant, that a child was born in Makkah. The child whose coming Ibrahim had prayed for at the foundations of the House. That is the story of our next episode.\n\nBefore we close, let us take one lesson from Abd al-Muttalib's words.\n\nI am the owner of the camels, and the House has its own Lord who will protect it.\n\nWe each have our own camels: the things that are truly our responsibility. Our work, our family, our duties. We should take care of them, and ask for them, as he did. But there are matters far bigger than us, which only Allah can protect. When we have done what is ours to do, we can leave the rest to the Lord of the House, and trust Him with it.\n\nLet us end with a dua: Hasbunallahu wa ni'mal wakil. Allah is sufficient for us, and He is the best Disposer of affairs.\n\nIn the next episode: a widow in Makkah, a child born without a father, and a grandfather who carries him to the Kaaba and gives him a name the Arabs had rarely heard: Muhammad.\n\nAnd Allah knows best."
+     "n": 3,
+     "from": "He left them a leather bag",
+     "prompt": "Close-up still life on the sand: an old leather bag of dates and a small worn water skin resting on rippled desert sand, warm low sunlight, long soft shadows, mountains blurred behind. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
     },
     {
-      "id": "04",
-      "label": "Episode 4",
-      "title": "A Child Is Born",
-      "summary": "Abdullah's death before his son's birth, Aminah, the birth in the Year of the Elephant, and the name Muhammad.",
-      "slides": [
-        {
-          "n": 1,
-          "from": "The Seerah. Season one",
-          "prompt": "Ancient Makkah at first light after the Year of the Elephant, the Kaaba calm in the centre, soft rose and gold sky, a sense of new beginning. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
-        },
-        {
-          "n": 2,
-          "from": "Then, as was the way of Quraysh",
-          "prompt": "A trade caravan leaving Makkah at dawn, a long line of camels heading north through a mountain pass, golden dust in the air. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
-        },
-        {
-          "n": 3,
-          "from": "On the way back, he fell ill",
-          "prompt": "A quiet palm grove in old Yathrib at dusk, mud-brick houses and date palms, a single lamp in a window, melancholy and still. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
-        },
-        {
-          "n": 4,
-          "from": "The months passed",
-          "prompt": "A simple mud-brick house in old Makkah at night, warm lamplight in the doorway, a clear sky full of stars. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
-        },
-        {
-          "n": 5,
-          "from": "And my mother saw",
-          "prompt": "A soft, radiant light spreading across the night sky from the valley of Makkah towards distant palaces on the northern horizon, majestic and gentle. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
-        },
-        {
-          "n": 6,
-          "from": "He took his grandson in his arms",
-          "prompt": "The Kaaba at sunrise, light falling on its walls, the courtyard empty and peaceful, doves in the air. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
-        },
-        {
-          "n": 7,
-          "from": "Now, there was a custom",
-          "prompt": "Wide open desert at morning, clean air, low tents of a Bedouin camp in the distance, sheep grazing, mountains blue on the horizon. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
-        },
-        {
-          "n": 8,
-          "from": "Before we close, let us take one lesson",
-          "prompt": "A small, single date palm growing alone in the desert, catching the first light of the sun, humble and full of promise. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
-        }
-      ],
-      "script": "The Seerah. Season one, Before the Prophethood. Episode four: A Child Is Born.\n\nIn the last episode, an army came to destroy the House, and Allah turned it back with birds from the sea. The Arabs called that year the Year of the Elephant. Now we come to the event that gives that year its real meaning.\n\nLet us go back a little, to Abdullah, the young man ransomed with a hundred camels. When he reached the age of marriage, his father Abd al-Muttalib chose for him a bride from one of the noblest families of Quraysh: Aminah, the daughter of Wahb, from the clan of Banu Zuhrah. She was known for her character and her family's honour.\n\nAbdullah and Aminah were married, and for a short time they lived together in Makkah. Then, as was the way of Quraysh, Abdullah set out with a trade caravan to Syria.\n\nOn the way back, he fell ill. The caravan stopped at Yathrib, where his grandmother's family, Banu an-Najjar, lived. Abdullah stayed there to rest, while the caravan returned to Makkah without him. When Abd al-Muttalib heard, he sent his son al-Harith to bring him home. But by the time al-Harith arrived, Abdullah had passed away. He was buried in Yathrib, still a young man.\n\nHe left behind very little: five camels, a few sheep, and a young servant woman from Abyssinia named Barakah, who would later be known as Umm Ayman. And he left behind his wife, Aminah, who was expecting a child.\n\nSo the Prophet, peace be upon him, was an orphan before he was even born. He would never see his father's face.\n\nAllah would later say to him in the Quran, in Surah Ad-Duha: Did He not find you an orphan, and give you shelter?\n\nThe months passed. And in the Year of the Elephant, in the month of Rabi al-Awwal, Aminah gave birth to a son.\n\nWe know from an authentic hadith the day of the week. In Sahih Muslim, the Prophet, peace be upon him, was asked about fasting on Mondays. He said: That is the day on which I was born, and the day on which revelation came to me. As for the exact date in the month, the historians mention different days. The twelfth is the most well known, but the scholars of seerah differ on it, and Allah knows best.\n\nThe Prophet, peace be upon him, also spoke about what his mother saw. In a narration recorded by Imam Ahmad, he said: I am the dua of my father Ibrahim, and the glad tidings of Isa. And my mother saw, when she gave birth to me, a light come out from her that lit up the palaces of Syria.\n\nThe dua of Ibrahim. Remember the first episode: Ibrahim and Ismail at the foundations of the Kaaba, asking Allah to raise up among their descendants a messenger from themselves. Now, in that same valley, the answer to their dua had been born.\n\nAminah sent word to Abd al-Muttalib. The old man came, full of joy. He took his grandson in his arms and carried him to the Kaaba. There, at the House that his family had served for generations, he thanked Allah for this child.\n\nThen he gave him a name: Muhammad.\n\nIt was not a common name among the Arabs. Muhammad means the one who is praised, again and again. The reports say that when people asked Abd al-Muttalib why he had not named the boy after one of his forefathers, he said: I hope that he will be praised by Allah in the heavens, and by the people on earth.\n\nHe also has another name, Ahmad, which the Quran mentions in Surah As-Saff, in the words of the Prophet Isa: a messenger who will come after me, whose name is Ahmad.\n\nIn the first days of his life, the child was nursed by Thuwaybah, a servant woman of his uncle Abu Lahab. We know this from Sahih al-Bukhari, where the Prophet, peace be upon him, mentions that Thuwaybah nursed both him and his cousin Abu Salamah. He never forgot her. Years later, in Madinah, he would send her gifts and clothing, out of gratitude for those first days.\n\nNow, there was a custom among the noble families of Makkah. They would send their newborn children out to the desert, to be nursed and raised for their first years among the Bedouin tribes. The air of the desert was clean, away from the diseases of the town. And the Arabic spoken in the desert was the purest, most eloquent Arabic. A child raised there would grow up strong, and speak beautifully.\n\nSo Aminah waited for the women of the desert tribes, who came to Makkah each year looking for babies to nurse, in return for payment from the families.\n\nBut there was a problem. The women came hoping for a child from a wealthy family, whose father would reward them well. And this child had no father. His mother was a widow of modest means. One after another, the nurses came, heard that he was an orphan, and turned away.\n\nOne woman, though, would not leave Makkah empty-handed. And her decision would change her life. That is the story of our next episode.\n\nBefore we close, let us take one lesson from this birth.\n\nThe greatest human being who ever lived came into the world as an orphan. His father had died. His family had little wealth. The nurses of the desert looked at him and saw nothing worth choosing.\n\nPeople often measure worth by wealth, by family, by what can be seen. Allah measures differently. The orphan whom the nurses passed over was the one Allah had chosen above all of creation.\n\nIf you ever feel overlooked, or that you started life with less than others, remember how this story began. Allah's choice does not follow the choices of people.\n\nLet us end by sending peace and blessings upon him: Allahumma salli 'ala Muhammad, wa 'ala ali Muhammad. O Allah, send Your blessings upon Muhammad, and upon the family of Muhammad.\n\nIn the next episode: a poor woman with a weak donkey and a hungry baby of her own takes the orphan no one wanted, and finds her whole life filled with blessing.\n\nAnd Allah knows best."
+     "n": 4,
+     "from": "When Ibrahim reached a high pass",
+     "prompt": "View from a high rocky mountain pass at golden sunset looking down into a wide empty valley far below, warm amber light spilling across the rocks, vast sky with glowing clouds, a feeling of prayer and longing. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
     },
     {
-      "id": "05",
-      "label": "Episode 5",
-      "title": "Among the Banu Sa'd",
-      "summary": "Halimah takes the orphan no one wanted, the blessings that follow, and the opening of the chest.",
-      "slides": [
-        {
-          "n": 1,
-          "from": "The Seerah. Season one",
-          "prompt": "A wide, dry desert landscape in a drought year, cracked earth, thin scrub, a pale hazy sun, low Bedouin tents far away. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
-        },
-        {
-          "n": 2,
-          "from": "We travelled with the other women",
-          "prompt": "A small caravan of camels and one tired grey donkey on a dusty road towards a distant valley town, long shadows, no faces visible. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
-        },
-        {
-          "n": 3,
-          "from": "Then everything changed.",
-          "prompt": "A simple tent interior at night lit by a small oil lamp, a woven cradle and a clay bowl of milk, warm, peaceful and full of blessing. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
-        },
-        {
-          "n": 4,
-          "from": "Then we set out for home",
-          "prompt": "A grey donkey trotting ahead of a line of camels across golden dunes at morning, dust lifting from its hooves, joyful energy. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
-        },
-        {
-          "n": 5,
-          "from": "The blessing continued",
-          "prompt": "A flock of healthy sheep returning at sunset across dry hills to a Bedouin camp, their shadows long, a sense of abundance. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
-        },
-        {
-          "n": 6,
-          "from": "For two years, Halimah nursed him",
-          "prompt": "Open desert at dawn with clean, clear air, distant mountains, a Bedouin camp with smoke rising, children's footprints in the sand. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
-        },
-        {
-          "n": 7,
-          "from": "We have this event from an authentic hadith",
-          "prompt": "A glowing golden basin filled with clear water resting on the sand, soft heavenly light falling from above, mysterious and pure. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
-        },
-        {
-          "n": 8,
-          "from": "And so the boy",
-          "prompt": "The road from the desert winding back towards the valley of Makkah at golden hour, the Kaaba small in the distance. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
-        },
-        {
-          "n": 9,
-          "from": "Before we close, let us take one lesson",
-          "prompt": "A single camel with a full, healthy look standing beside a small spring in the desert at sunrise, calm and grateful. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
-        }
-      ],
-      "script": "The Seerah. Season one, Before the Prophethood. Episode five: Among the Banu Sa'd.\n\nIn the last episode, the Prophet, peace be upon him, was born in Makkah, an orphan whose father had died before he could see him. The women of the desert came to find babies to nurse, and one by one, they passed him by.\n\nThis episode is told largely in the words of one of those women. Her name was Halimah, the daughter of Abu Dhu'ayb, from the tribe of Banu Sa'd ibn Bakr. Ibn Ishaq preserved her story, as she told it.\n\nShe said: It was a year of drought, and we had nothing left. I set out with my husband and our little son, riding a weak, grey donkey that could barely carry me. We also had an old she-camel, and by Allah, she did not give a single drop of milk. We could not sleep at night, because our son was crying with hunger. I had no milk to give him, and the camel had none either.\n\nWe travelled with the other women of my tribe to Makkah, to look for children to nurse. My donkey was so slow and weak that it held up the whole group.\n\nWhen we reached Makkah, every woman was offered the child, Muhammad. And every one of them refused, when she was told that he was an orphan. We hoped for a reward from the child's father. An orphan? What could his mother and grandfather do for us?\n\nEvery woman with me found a baby to take, except me. When we were about to leave, I said to my husband: By Allah, I do not want to go back with my friends without a child. I will go to that orphan and take him.\n\nHe said: There is no harm in it. Perhaps Allah will put blessing in him for us.\n\nShe said: So I went and took him. And I only took him because I could not find anyone else.\n\nThen everything changed.\n\nHalimah said: When I brought him back to where we were staying, and held him to my chest, my milk came to him, as much as he wanted. He drank until he was full, and his foster brother drank until he was full too. Then they both slept. Before that, our son would not sleep at night.\n\nMy husband went to our old she-camel, and found her udders full of milk. He milked her, and we both drank until we were completely satisfied. We spent the best night we had known.\n\nIn the morning my husband said to me: Do you know, Halimah? By Allah, you have taken a blessed child.\n\nThen we set out for home. I rode my weak donkey and carried him with me. And by Allah, my donkey went ahead of the whole group, so fast that none of their animals could keep up. The other women said: Daughter of Abu Dhu'ayb, wait for us! Isn't this the same donkey you came on? I said: Yes, by Allah, it is the same one. They said: By Allah, something has happened to it.\n\nThe blessing continued when they reached their land. Halimah said that the land of Banu Sa'd was among the driest of all. Yet her sheep would return from grazing full, with milk in their udders, while the flocks of her neighbours came back hungry and dry. People began telling their shepherds: Take your sheep to graze where the sheep of Halimah graze. But still their animals came back hungry, and hers came back full.\n\nFor two years, Halimah nursed him, and he grew in the open desert, in clean air, among the Bedouin. He grew strong quickly, faster than other children his age. And he learned the clear, beautiful Arabic of the desert. Later in life, he would say that he was raised among the Banu Sa'd.\n\nAfter two years, it was time to return him to his mother. But Halimah did not want to let him go. She had seen the blessing he had brought. When they reached Makkah, she pleaded with Aminah: Let him stay with us a little longer, until he grows stronger. I fear for him the sickness of Makkah. Aminah agreed, and he went back to the desert.\n\nThen, some months later, something happened that frightened Halimah deeply.\n\nWe have this event from an authentic hadith, in Sahih Muslim, narrated by Anas ibn Malik. The Prophet, peace be upon him, was playing with the other boys, when the angel Jibreel came to him. He took him, laid him on the ground, and opened his chest. He took out his heart, and removed from it a small clot, and said: This is the share of Shaytan in you. Then he washed the heart in a basin of gold, with the water of Zamzam, and returned it to its place, and closed his chest.\n\nThe other boys ran to his foster mother, crying: Muhammad has been killed! They rushed to him, and found him standing, his face pale, but safe.\n\nAnas ibn Malik, who narrated this, added: I used to see the mark of that stitching on his chest.\n\nThe scholars explain that this was a purification from Allah. From his earliest childhood, his heart was protected and prepared for what was to come.\n\nBut Halimah and her husband were afraid. They did not understand what had happened, and they feared something might befall the child in their care. So Halimah took him back to Makkah, to his mother Aminah, and returned him to her, safe and well.\n\nAnd so the boy who had been passed over by every nurse in the desert came home. He had brought blessing to every household he entered.\n\nBefore we close, let us take one lesson from Halimah.\n\nShe took the orphan only because she could not find anyone else. It was a choice made from need, not from hope. And yet that simple choice, to not go home empty-handed, to take what others had refused, filled her life with blessing.\n\nWe never know where Allah has placed blessing. Sometimes it is in the very thing everyone else overlooked. Sometimes it is in the act of kindness we almost did not do. Do the good that is in front of you, even if it seems small, because you do not know what Allah will bring from it.\n\nLet us end with a dua: Allahumma barik lana fima a'taytana. O Allah, bless us in what You have given us.\n\nIn the next episode: a long journey with his mother, a grave by the side of the road, and a little boy who learns what it means to be alone, and how Allah gives shelter to the orphan.\n\nAnd Allah knows best."
+     "n": 5,
+     "from": "She climbed the nearest hill, Safa",
+     "prompt": "Two low rocky hills facing each other across a dry valley floor under a fierce white midday sun, shimmering heat, harsh shadows, a sense of urgency and searching, no people. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 6,
+     "from": "Jibreel struck the ground",
+     "prompt": "Fresh clear water bursting up from the desert sand into a small hand-shaped basin, sunlight sparkling on the ripples and droplets, wet dark sand around it, a soft heavenly light falling from above, a moment of mercy. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 7,
+     "from": "Where there is water in the desert",
+     "prompt": "Flocks of birds circling high over a desert valley with a small glimmer of water below, in the far distance a line of camel riders on the horizon turning towards it, warm late afternoon light. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 8,
+     "from": "So father and son raised the foundations",
+     "prompt": "Rough-cut dark stone foundations of a simple cube-shaped house rising in the desert valley, stones stacked by hand, a single flat stone placed beside the walls, golden light, mountains around, sacred and humble. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 9,
+     "from": "Centuries passed",
+     "prompt": "The valley of ancient Makkah centuries later at dusk, a simple stone Kaaba at the centre surrounded by small clay houses, pilgrims' tents and camels in the distance, warm lamplight, purple and gold sky. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 10,
+     "from": "But slowly, very slowly, things changed",
+     "prompt": "Dark, moody night scene: carved stone idols standing in shadow around a simple ancient cube-shaped house, flickering torchlight, heavy clouds, a sense of something lost, no people. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 11,
+     "from": "Before we close, let us take one lesson",
+     "prompt": "A single small spring of water glowing in a wide desert valley at dawn, first rays of sun touching the water, mountains softened by mist, hopeful and peaceful, painterly sky. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
     }
-  ],
-  "music": "desert-whale.mp3"
+   ],
+   "script": "The Seerah. Season one, Before the Prophethood. Episode one: The Valley Without Water.\n\nThe story of the Prophet Muhammad, peace be upon him, does not begin on the day he was born. It begins thousands of years earlier, in a dry and silent valley in Arabia, with a mother, a baby, and a promise from Allah.\n\nTo understand the man, we must first understand the place. And to understand the place, we must go back to the Prophet Ibrahim, peace be upon him.\n\nIbrahim had spent his life calling people to worship Allah alone. He had left his homeland, his people and everything familiar. In his old age, Allah blessed him with a son, Ismail, from his wife Hajar.\n\nThen came a test that no father would choose. Allah commanded Ibrahim to take Hajar and the infant Ismail far to the south, to a valley between bare mountains. There was no river there. No trees. No people. Not even water.\n\nThe companion Abdullah ibn Abbas, may Allah be pleased with him, narrated what happened next, in a long report preserved in Sahih al-Bukhari.\n\nIbrahim brought them to the place where the Kaaba stands today. At that time, there was nothing there. He left them a leather bag of dates and a small skin of water. Then he turned, and began to walk away.\n\nHajar followed him. She called out: O Ibrahim, where are you going, leaving us in this valley where there is no one, and nothing? She asked again, and again. He did not turn to look at her.\n\nThen she asked the question that changed everything. Has Allah commanded you to do this?\n\nHe said: Yes.\n\nAnd she said: Then He will not abandon us.\n\nShe went back to her child. A mother alone in a desert, with a few dates and a little water, and a certainty in her heart that was stronger than the mountains around her.\n\nWhen Ibrahim reached a high pass where they could no longer see him, he faced the place of the House, raised his hands, and made a dua that Allah preserved in the Quran, in Surah Ibrahim:\n\nOur Lord, I have settled some of my descendants in an uncultivated valley near Your Sacred House, our Lord, that they may establish prayer. So make the hearts of people incline towards them, and provide for them from the fruits, that they may be grateful.\n\nAn empty valley. And a prayer that people's hearts would one day long for it.\n\nThe dates ran out. The water ran out. Hajar's milk dried up, and baby Ismail began to cry, and twist in thirst. His mother could not bear to watch.\n\nShe climbed the nearest hill, Safa, and looked out over the valley, hoping to see someone. There was no one. She came down, crossed the low ground, running where the valley dipped, and climbed the opposite hill, Marwah. Again, she looked. Again, no one.\n\nSeven times she went between Safa and Marwah. The Prophet, peace be upon him, said about this: That is the walking of the people between them. Every pilgrim who walks between Safa and Marwah today, in Hajj and Umrah, is following the footsteps of this one mother, searching for help for her child.\n\nOn the seventh time, as she stood on Marwah, she heard a sound. She said: I hear you. If you have any help, then help.\n\nAnd there, at the place of her child, was an angel. Jibreel struck the ground, and water burst out. Hajar began to make a basin around it with her hands, scooping water into her skin, while the water kept rising.\n\nThe Prophet, peace be upon him, said: May Allah have mercy on the mother of Ismail. Had she left Zamzam alone, it would have become a flowing spring on the surface of the earth.\n\nThis was the well of Zamzam. The angel told her: Do not fear being lost. Here will be the House of Allah, which this boy and his father will build. And Allah does not abandon His people.\n\nSo Hajar drank, and nursed her son. And the valley without water now had water.\n\nWhere there is water in the desert, there are birds. And where there are birds, travellers notice. Some time later, a tribe from Yemen called Jurhum was passing near Makkah. They saw birds circling over the valley, and said: These birds must be circling over water, yet we have never known water in this valley.\n\nThey sent riders to look, and they found Hajar beside the spring. They asked: Will you allow us to settle near you? She agreed, on the condition that the water would remain hers. The Prophet, peace be upon him, said that Hajar was pleased with this, because she loved to have company.\n\nAnd so the empty valley became a small settlement. Ismail grew up among Jurhum. He learned their Arabic, and they admired him. When he became a young man, he married from among them. Some time later, his mother Hajar passed away.\n\nIbrahim visited the valley over the years. And Allah commanded him to do something great.\n\nIbrahim came to Ismail, who was sitting under a tree near Zamzam, sharpening his arrows. When he saw his father, he stood up to greet him, as a son greets his father after a long absence.\n\nIbrahim said: O Ismail, Allah has commanded me to do something. Will you help me?\n\nIsmail said: I will help you.\n\nIbrahim pointed to a raised mound of earth, and said: Allah has commanded me to build a House here.\n\nSo father and son raised the foundations of the Kaaba. Ismail carried the stones, and Ibrahim built. When the walls grew high, Ismail brought a stone for his father to stand on. That place, where Ibrahim stood, is still known today as Maqam Ibrahim.\n\nAs they lifted each stone, they made a dua that Allah recorded in Surah Al-Baqarah:\n\nRabbana taqabbal minna, innaka antas-Sami'ul-'Alim. Our Lord, accept this from us. Indeed, You are the All-Hearing, the All-Knowing.\n\nThink about that. Two prophets, building the House of Allah with their own hands. And still they were worried whether it would be accepted.\n\nThen they made another dua. And this one is the reason our story begins here:\n\nOur Lord, and raise up among them a messenger from themselves, who will recite to them Your verses, and teach them the Book and wisdom, and purify them. Indeed, You are the Exalted in Might, the Wise.\n\nA messenger from the descendants of Ismail, living in this very valley. Ibrahim asked for him. And the answer to that dua would come, but not for a very, very long time.\n\nCenturies passed. The descendants of Ismail filled the valley and spread across Arabia. People came every year to the House to make pilgrimage, as Ibrahim had called them to do. For a long time, they worshipped Allah alone.\n\nBut slowly, very slowly, things changed.\n\nA man named Amr ibn Luhayy, a leader in Makkah, travelled north. There he saw people worshipping idols. He brought idols back with him and set them up around the Kaaba. People followed him. Generation after generation, more idols came, until the House that Ibrahim built for the worship of Allah alone was surrounded by statues.\n\nThe Prophet, peace be upon him, later said that he saw Amr ibn Luhayy in the Fire, because he was the first to change the religion of Ismail. That is how serious it is to lead people away from the worship of Allah.\n\nAnd yet, not everything was lost. People still honoured the House. They still made the pilgrimage, even if they had filled it with things Ibrahim never taught. A few individuals still searched quietly for the pure religion of Ibrahim. And the well of Zamzam was still there, until one day, even the well itself was covered over and forgotten. That is a story for the next episode.\n\nSo here is where our story stands. A valley that began with one mother's trust. A House built by two prophets. A dua for a messenger, still waiting for its answer. And a people who had slowly forgotten what their father Ibrahim stood for.\n\nBefore we close, let us take one lesson from Hajar.\n\nWhen she was left in that valley, she did not know how the story would end. She did not know about Zamzam, or the Kaaba, or the millions who would one day walk in her footsteps. All she had was one sentence: If Allah commanded this, He will not abandon us.\n\nAnd still, she did not sit and wait. She ran between Safa and Marwah. She searched. She did everything she could. Trust in Allah, and effort, together.\n\nWhen life puts us in a valley without water, when the way out cannot be seen, may we remember Hajar. Trust that Allah will not abandon us, and keep walking.\n\nLet us end with the dua of Ibrahim and Ismail, as they raised the House: Rabbana taqabbal minna, innaka antas-Sami'ul-'Alim. Our Lord, accept from us. Indeed, You are the All-Hearing, the All-Knowing.\n\nIn the next episode: the keepers of the House, the tribe of Quraysh, and a grandfather who dreamed of a hidden well.\n\nAnd Allah knows best."
+  },
+  {
+   "id": "02",
+   "label": "Episode 2",
+   "title": "The Keeper of Zamzam",
+   "summary": "Zamzam lost and found: Qusayy, Hashim and the caravans of Quraysh, Abd al-Muttalib's dreams, and Abdullah ransomed with a hundred camels.",
+   "slides": [
+    {
+     "n": 1,
+     "from": "The Seerah. Season one",
+     "prompt": "The ancient valley of Makkah seen from a hillside at dawn, a simple Kaaba in the centre, small clay houses, soft pink and gold light, peaceful and timeless. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 2,
+     "from": "Before Jurhum left",
+     "prompt": "Night scene: an old stone well being filled with earth, shovels and baskets of sand beside it, glinting gold objects half-buried, lantern light, secretive mood, no faces. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 3,
+     "from": "The well of Hajar and Ismail disappeared",
+     "prompt": "Smooth, empty sand where a well once was, footprints fading in the wind, the Kaaba in the background, long shadows, a sense of something forgotten. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 4,
+     "from": "The man who gathered Quraysh together",
+     "prompt": "Tents and clay houses gathering closer around the Kaaba in the valley, camel caravans arriving, evening light, a town taking shape. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 5,
+     "from": "Ibn Ishaq tells us how he earned that name",
+     "prompt": "Large clay cooking pots steaming over fires, baskets of broken bread, a long line of bowls on cloth on the ground, warm firelight, generosity in a famine. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 6,
+     "from": "Hashim is also remembered",
+     "prompt": "A great camel caravan crossing golden dunes under a vast sky, one half of the sky winter-grey, the other summer-bright, epic and calm. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 7,
+     "from": "When Abd al-Muttalib woke, he understood",
+     "prompt": "A crow with a white mark on its wing pecking at the ground near an ant nest in the sand, beside a pickaxe, early morning light, mysterious and quiet. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 8,
+     "from": "when he reached the stone lining of the old well",
+     "prompt": "A deep stone-lined well revealed in the sand, fresh clear water glinting at the bottom, two small golden gazelle statues and old swords beside it, rays of light. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 9,
+     "from": "On the journey, in the open desert",
+     "prompt": "A small group of camels in an endless dry desert at midday, empty water skins on the sand, heat haze, and a sudden spring bubbling up from the sand beside one camel's hoof. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 10,
+     "from": "So they began. Ten camels",
+     "prompt": "A large herd of one hundred camels gathered in the valley of Makkah at golden hour, dust in the air, the Kaaba in the distance, solemn and vast. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 11,
+     "from": "Before we close, let us take one lesson",
+     "prompt": "A lone camel walking forward across a desert at sunrise, fresh hoofprints behind it, a thin stream of water shining in the sand, hopeful and serene. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    }
+   ],
+   "script": "The Seerah. Season one, Before the Prophethood. Episode two: The Keeper of Zamzam.\n\nIn the last episode, we left the valley of Makkah with a House built by two prophets, a well that Allah had given to a thirsty mother, and a dua for a messenger that was still waiting for its answer. We also saw the people slowly drift away from the pure worship that Ibrahim had taught.\n\nIn this episode, we meet the family into which the Prophet, peace be upon him, would be born. And we follow his grandfather, a man who was guided in his sleep to dig for something the whole valley had forgotten.\n\nFor many generations after Ismail, the tribe of Jurhum held authority in Makkah. They were the guardians of the House. But the historians of the seerah, like Ibn Ishaq, tell us that over time Jurhum became arrogant. They treated the sacred valley without respect, wronged the visitors who came to the House, and took what was not theirs.\n\nEventually another tribe, Khuza'ah, rose against them and drove them out of Makkah. Before Jurhum left, their chief did something that would shape the story for centuries. He took the treasures that had been given to the House, among them two gazelles made of gold, and swords and armour, and buried them in the well of Zamzam. Then he filled the well with earth and levelled the ground, so that no one would find it.\n\nThe well of Hajar and Ismail disappeared beneath the sand. Years passed, then generations. People forgot exactly where it had been. The valley that Allah had blessed with water had to bring its water from other wells again.\n\nKhuza'ah ruled Makkah for a long time. It was during their rule that Amr ibn Luhayy brought idols into the valley, as we heard in the last episode. Then, slowly, power shifted to another family descended from Ismail: the tribe of Quraysh.\n\nThe man who gathered Quraysh together was called Qusayy ibn Kilab. Before him, the clans of Quraysh were scattered in the valleys and hills around Makkah. Qusayy brought them into the valley itself, settled them around the House, and took the leadership of Makkah from Khuza'ah.\n\nQusayy was a capable organiser. He built a meeting house, Dar an-Nadwah, where the leaders of Quraysh would gather to decide their affairs. And he set up the great duties of Makkah: holding the keys of the Kaaba, giving water to the pilgrims, feeding the pilgrims who came from far away, and carrying the banner in war.\n\nGiving water and food to the guests of the House was seen as the highest honour in Makkah. Remember that. It will matter very soon.\n\nQusayy's son Abd Manaf became a respected leader. And Abd Manaf had a son named Amr, who became known by a different name: Hashim.\n\nIbn Ishaq tells us how he earned that name. A famine struck Makkah, and people were hungry. Amr travelled, bought flour, and returned. He broke bread into pieces, made a broth with meat, and fed the people of Makkah until they were satisfied. The Arabic word for breaking or crushing is hashama. So they called him Hashim: the one who broke bread for his people.\n\nHashim is also remembered for organising the two great trade journeys of Quraysh: a winter caravan south to Yemen, and a summer caravan north to Syria. These journeys brought wealth and safety to Makkah. Allah mentions them in the Quran, in Surah Quraysh:\n\nFor the security of Quraysh, their security during the journey of winter and summer, let them worship the Lord of this House, who has fed them against hunger and made them safe from fear.\n\nHashim himself is the reason the family of the Prophet, peace be upon him, is called Banu Hashim.\n\nOn one of his journeys north, Hashim stopped in the town of Yathrib, the town that would later be called Madinah. There he married a noble woman named Salma, from the clan of Banu an-Najjar. Hashim continued his journey to Syria, and he died there, in Gaza, far from home. Salma gave birth to a son in Yathrib. His name was Shaybah, because he was born with a streak of white in his hair.\n\nShaybah grew up in Yathrib with his mother's family. Years later, Hashim's brother, al-Muttalib, went to bring his nephew home to Makkah. Ibn Ishaq narrates that when al-Muttalib rode into Makkah with the boy sitting behind him on his camel, the people saw a young stranger and said: That is the servant of al-Muttalib. In Arabic: Abd al-Muttalib.\n\nAl-Muttalib told them: He is my nephew, the son of my brother Hashim. But the name stayed. And so the boy Shaybah became known to history as Abd al-Muttalib, the grandfather of the Prophet, peace be upon him.\n\nAbd al-Muttalib grew into a dignified and generous man. After his uncle died, he took over the honoured duties of giving water and food to the pilgrims. And it was while he was carrying this duty, providing water to the guests of the House, that the dream came.\n\nIbn Ishaq narrates from Ali ibn Abi Talib that Abd al-Muttalib said: I was sleeping in the Hijr, near the Kaaba, when someone came to me in my sleep and said: Dig Taybah. I asked: What is Taybah? And he left me.\n\nThe next night he came again and said: Dig Barrah. Then: Dig al-Madnunah. Each time Abd al-Muttalib asked what it was, and each time the visitor left.\n\nOn the fourth night, the voice said: Dig Zamzam. Abd al-Muttalib asked: And what is Zamzam? And this time he was told. It is a well that will never run dry, and will never be exhausted. It will give water to the great gatherings of pilgrims. And he was given signs to find it: near a place of blood and dung, where a crow with a white mark would be pecking, near a nest of ants.\n\nWhen Abd al-Muttalib woke, he understood. The forgotten well of Hajar and Ismail was being returned to the keeper of the pilgrims' water.\n\nHe took a pickaxe and went to the place, with his only son at that time, al-Harith. He found the signs and began to dig, right near the idols that Quraysh had placed by the House. The people of Quraysh gathered and objected. Some mocked him. He had only one son to help him, and in that society, a man with few sons had little protection.\n\nBut he kept digging. And when he reached the stone lining of the old well, he called out: Allahu Akbar. He had found Zamzam.\n\nAs he dug further, he found the treasures that Jurhum had buried long before: the two golden gazelles, the swords and the armour.\n\nNow Quraysh came to him and said: Abd al-Muttalib, this is the well of our father Ismail, and we have a right to it. Give us a share. He refused, saying that this was something given to him alone.\n\nThe dispute grew. They agreed to go to a well-known judge, a woman in the highlands of Syria, to decide between them. On the journey, in the open desert, their water ran out. They were close to death. Abd al-Muttalib told each man to dig his own grave, so that if they died, the last one alive could bury the others.\n\nThen he said: By Allah, to give up and wait for death without trying is weakness. Let us move on; perhaps Allah will give us water. He mounted his camel, and as the camel rose, water gushed from beneath its hoof. Abd al-Muttalib called out Allahu Akbar, and his companions drank and filled their skins.\n\nThe men of Quraysh said: By Allah, the matter has been decided for you, Abd al-Muttalib. The One who gave you water in this desert is the One who gave you Zamzam. Go back. Zamzam is yours. They returned to Makkah without seeing the judge, and Abd al-Muttalib became the keeper of Zamzam.\n\nBut the episode of the digging left a mark on him. He had felt how weak a man was with only one son. So, according to the reports in Ibn Ishaq, he made a vow: if Allah gave him ten sons who grew up to stand beside him, he would sacrifice one of them at the Kaaba.\n\nYears passed. Abd al-Muttalib was given ten sons. And he remembered his vow.\n\nHe gathered his sons and told them. They accepted their father's word. They drew lots with arrows at the Kaaba, as the Arabs of that time did, and the arrow fell on the youngest and the most beloved of them: Abdullah.\n\nAbd al-Muttalib took Abdullah by the hand and walked towards the place of sacrifice. But the people of Quraysh, and Abdullah's uncles from his mother's side, stood in his way. They said: If you do this, it will become a custom; every man will come and sacrifice his son. Find another way.\n\nThey advised him to consult a wise woman known for judging such matters. She told them to bring ten camels, the blood money of a life, and to draw lots between Abdullah and the camels. If the arrow fell on Abdullah, they should add ten more camels, and draw again, until the arrow fell on the camels.\n\nSo they began. Ten camels, and the arrow fell on Abdullah. Twenty, and again on Abdullah. Thirty, forty, fifty. Each time, Abdullah. Until, at one hundred camels, the arrow finally fell on the camels.\n\nAbd al-Muttalib drew again, to be sure, and again it fell on the camels. The hundred camels were sacrificed, and their meat was left for people and animals to eat. Abdullah's life was spared.\n\nThis Abdullah, the young man saved by a hundred camels, would become the father of the Prophet Muhammad, peace be upon him.\n\nWe should pause on one point. The drawing of arrows to decide matters was a custom of the days of ignorance. When the Quran came, it forbade this practice. We are telling the story as it happened among the Arabs before Islam, not as something to follow.\n\nSo here is where our story stands. A forgotten well, returned to the man responsible for the pilgrims' water. A family known for feeding the hungry and giving water to the thirsty. And a young man, Abdullah, whose life was spared.\n\nBefore we close, let us take one lesson from Abd al-Muttalib in the desert.\n\nWhen the water ran out, his companions were ready to lie down and wait for death. He said that giving up without trying is weakness. And as he moved, Allah brought water from beneath his camel's feet.\n\nThere are moments in life when it feels easier to stop. When the problem looks too big, and help looks too far away. This story reminds us to keep moving, keep making the effort, and leave the result to Allah. Water came to Hajar as she ran between the hills, and it came again to her descendant as he rose to keep going.\n\nLet us end with a dua from the Quran, the dua of Ibrahim for this valley and its people: Rabbij'al hadhal-balada aminan, warzuq ahlahu minath-thamarat. My Lord, make this a city of security, and provide its people with fruits.\n\nIn the next episode: an army marches on Makkah with an elephant at its head, to destroy the House. And the grandfather of the Prophet says something about that House that every believer should remember.\n\nAnd Allah knows best."
+  },
+  {
+   "id": "03",
+   "label": "Episode 3",
+   "title": "The Year of the Elephant",
+   "summary": "Abrahah marches on Makkah with an elephant to destroy the House, Abd al-Muttalib's famous words, and the birds of Surah Al-Fil.",
+   "slides": [
+    {
+     "n": 1,
+     "from": "The Seerah. Season one",
+     "prompt": "The valley of ancient Makkah at dusk under a heavy, ominous sky, the simple Kaaba at the centre, a feeling of something approaching. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 2,
+     "from": "He wanted that honour for himself",
+     "prompt": "A grand, ornate ancient church in a Yemeni city, golden domes and coloured stone, glowing in sunset light, no people. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 3,
+     "from": "He gathered a huge army",
+     "prompt": "A vast ancient army on the march across a desert plain, dust clouds rising, a giant war elephant at the front seen from far behind, no faces. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 4,
+     "from": "Abd al-Muttalib went to meet Abrahah",
+     "prompt": "The inside of a large royal war tent, a rich carpet on the floor, cushions and brass lamps, soft light through the canvas, empty of people. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 5,
+     "from": "He took hold of the ring of its door",
+     "prompt": "Close view of an ancient wooden door of the Kaaba with a heavy metal ring, warm torchlight, a quiet, solemn night. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 6,
+     "from": "The next morning, Abrahah prepared his army",
+     "prompt": "A huge elephant kneeling in the sand on the edge of a valley at dawn, refusing to move, soldiers' spears blurred in the background, no faces. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 7,
+     "from": "Then came the birds.",
+     "prompt": "Countless small birds in flocks filling a golden sky over desert hills, coming from the direction of the sea, dramatic and awe-inspiring. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 8,
+     "from": "The people of Makkah came down",
+     "prompt": "Morning light over the valley of Makkah, the Kaaba untouched and peaceful, an abandoned battlefield of broken spears and scattered dust beyond it. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 9,
+     "from": "Before we close, let us take one lesson",
+     "prompt": "A herd of camels resting peacefully near the Kaaba at sunrise, mountains around, calm and full of trust. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    }
+   ],
+   "script": "The Seerah. Season one, Before the Prophethood. Episode three: The Year of the Elephant.\n\nIn the last episode, Abd al-Muttalib found the lost well of Zamzam, and his son Abdullah was spared, ransomed with a hundred camels. Now the valley of Makkah is about to face the greatest danger it had ever known. An army is coming to destroy the House.\n\nAt that time, Yemen was ruled by the kingdom of Abyssinia, across the Red Sea. Its governor there was a man named Abrahah. Abrahah saw how the Arabs travelled from every direction to visit the Kaaba in Makkah. Every year, the roads were full of pilgrims, and with them came trade, honour and attention.\n\nHe wanted that honour for himself. So, as Ibn Ishaq reports, he built a magnificent church in the city of San'a, decorated with gold and precious stones, and announced that he would turn the pilgrimage of the Arabs away from Makkah, towards his church.\n\nThe Arabs refused. To them, the Kaaba was the House of their father Ibrahim. The reports say that a man from the Arabs went to the church and defiled it, to show his contempt. When Abrahah heard, he was furious. He swore that he would march to Makkah and tear down the Kaaba, stone by stone.\n\nHe gathered a huge army. And at its head, he placed something the Arabs had never seen in war: an elephant. Some reports say there was one great elephant, named Mahmud; others say there were several. To the people of the desert, it was a terrifying sight, an animal as large as a small house, marching towards them.\n\nArab tribes on the way tried to resist, but they were defeated. As the army came close to Makkah, Abrahah's soldiers seized the animals of Quraysh grazing outside the town. Among them were two hundred camels belonging to Abd al-Muttalib.\n\nAbrahah sent a message to Makkah: I have not come to fight you. I have come only to destroy this House. If you do not stand in my way, I have no need to spill your blood.\n\nAbd al-Muttalib went to meet Abrahah himself. He was a tall, dignified man, and Abrahah was impressed by him. He came down from his seat and sat beside him on the carpet. Then he asked, through his translator: What do you need?\n\nAbd al-Muttalib said: I need the king to return two hundred camels of mine that his army has taken.\n\nAbrahah was surprised, and disappointed. He said: When I saw you, I admired you. But now you speak to me about two hundred camels, and you say nothing about the House that is your religion and the religion of your fathers, which I have come to destroy?\n\nAnd Abd al-Muttalib gave an answer that has been remembered ever since. He said: I am the owner of the camels. And the House has its own Lord, who will protect it.\n\nAbrahah said: He cannot protect it from me. Abd al-Muttalib replied: That is between you and Him. And Abrahah returned his camels.\n\nAbd al-Muttalib went back to Makkah and told Quraysh to leave the town and take shelter in the mountains, so that the army would not kill them. Before he left, he went to the Kaaba with a few men of Quraysh. He took hold of the ring of its door, and called upon Allah to protect His House.\n\nThink about this. Makkah had filled the House with idols. And yet, in the moment of real danger, Abd al-Muttalib did not call on the idols. He called on the Lord of the House.\n\nThe next morning, Abrahah prepared his army to enter Makkah. The elephant was brought forward and turned towards the town. And then something strange happened. The elephant knelt down, and refused to move.\n\nThe soldiers beat it. They struck it with iron bars. They pulled and pushed. It would not rise to walk towards Makkah. When they turned it to face Yemen, it got up and walked quickly. When they turned it to face Syria, it walked. When they turned it to face the east, it walked. But every time they turned it back towards the House, it knelt down again.\n\nMany years later, the Prophet, peace be upon him, would remember this event. In Sahih al-Bukhari, we read that during the journey of Hudaybiyah, his camel, al-Qaswa, knelt and refused to go on towards Makkah. The people said she had become stubborn. The Prophet, peace be upon him, said: She has not become stubborn, that is not her nature. But she has been held back by the One who held back the elephant.\n\nThen came the birds.\n\nAllah tells us what happened in a short surah, Surah Al-Fil:\n\nHave you not considered how your Lord dealt with the companions of the elephant? Did He not make their plan go astray? And He sent against them birds in flocks, striking them with stones of hard clay, and He made them like eaten straw.\n\nFlocks of birds came from the direction of the sea. Each bird carried small stones, one in its beak and two in its feet, as the reports describe. They dropped them on the army, and wherever the stones struck, the soldiers fell. The great army broke apart. Men fled back along the road they had come, falling as they ran. Abrahah himself was struck, and the reports say he died on the way back to Yemen.\n\nThe army that had come to destroy the House was left, as Allah describes it, like straw that has been chewed and scattered.\n\nThe people of Makkah came down from the mountains and saw what had happened. The House was untouched. The Arabs never forgot it. They called it the Year of the Elephant, and they began to count other events from it. They would say: this happened so many years after the Elephant.\n\nAnd the Quran reminded Quraysh of this favour, in the very next surah, Surah Quraysh, which we heard in the last episode: let them worship the Lord of this House, who has fed them against hunger, and made them safe from fear.\n\nBut there is something else about this year, something far greater than the defeat of an army.\n\nIt was in this same year, the Year of the Elephant, that a child was born in Makkah. The child whose coming Ibrahim had prayed for at the foundations of the House. That is the story of our next episode.\n\nBefore we close, let us take one lesson from Abd al-Muttalib's words.\n\nI am the owner of the camels, and the House has its own Lord who will protect it.\n\nWe each have our own camels: the things that are truly our responsibility. Our work, our family, our duties. We should take care of them, and ask for them, as he did. But there are matters far bigger than us, which only Allah can protect. When we have done what is ours to do, we can leave the rest to the Lord of the House, and trust Him with it.\n\nLet us end with a dua: Hasbunallahu wa ni'mal wakil. Allah is sufficient for us, and He is the best Disposer of affairs.\n\nIn the next episode: a widow in Makkah, a child born without a father, and a grandfather who carries him to the Kaaba and gives him a name the Arabs had rarely heard: Muhammad.\n\nAnd Allah knows best."
+  },
+  {
+   "id": "04",
+   "label": "Episode 4",
+   "title": "A Child Is Born",
+   "summary": "Abdullah's death before his son's birth, Aminah, the birth in the Year of the Elephant, and the name Muhammad.",
+   "slides": [
+    {
+     "n": 1,
+     "from": "The Seerah. Season one",
+     "prompt": "Ancient Makkah at first light after the Year of the Elephant, the Kaaba calm in the centre, soft rose and gold sky, a sense of new beginning. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 2,
+     "from": "Then, as was the way of Quraysh",
+     "prompt": "A trade caravan leaving Makkah at dawn, a long line of camels heading north through a mountain pass, golden dust in the air. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 3,
+     "from": "On the way back, he fell ill",
+     "prompt": "A quiet palm grove in old Yathrib at dusk, mud-brick houses and date palms, a single lamp in a window, melancholy and still. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 4,
+     "from": "The months passed",
+     "prompt": "A simple mud-brick house in old Makkah at night, warm lamplight in the doorway, a clear sky full of stars. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 5,
+     "from": "And my mother saw",
+     "prompt": "A soft, radiant light spreading across the night sky from the valley of Makkah towards distant palaces on the northern horizon, majestic and gentle. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 6,
+     "from": "He took his grandson in his arms",
+     "prompt": "The Kaaba at sunrise, light falling on its walls, the courtyard empty and peaceful, doves in the air. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 7,
+     "from": "Now, there was a custom",
+     "prompt": "Wide open desert at morning, clean air, low tents of a Bedouin camp in the distance, sheep grazing, mountains blue on the horizon. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 8,
+     "from": "Before we close, let us take one lesson",
+     "prompt": "A small, single date palm growing alone in the desert, catching the first light of the sun, humble and full of promise. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    }
+   ],
+   "script": "The Seerah. Season one, Before the Prophethood. Episode four: A Child Is Born.\n\nIn the last episode, an army came to destroy the House, and Allah turned it back with birds from the sea. The Arabs called that year the Year of the Elephant. Now we come to the event that gives that year its real meaning.\n\nLet us go back a little, to Abdullah, the young man ransomed with a hundred camels. When he reached the age of marriage, his father Abd al-Muttalib chose for him a bride from one of the noblest families of Quraysh: Aminah, the daughter of Wahb, from the clan of Banu Zuhrah. She was known for her character and her family's honour.\n\nAbdullah and Aminah were married, and for a short time they lived together in Makkah. Then, as was the way of Quraysh, Abdullah set out with a trade caravan to Syria.\n\nOn the way back, he fell ill. The caravan stopped at Yathrib, where his grandmother's family, Banu an-Najjar, lived. Abdullah stayed there to rest, while the caravan returned to Makkah without him. When Abd al-Muttalib heard, he sent his son al-Harith to bring him home. But by the time al-Harith arrived, Abdullah had passed away. He was buried in Yathrib, still a young man.\n\nHe left behind very little: five camels, a few sheep, and a young servant woman from Abyssinia named Barakah, who would later be known as Umm Ayman. And he left behind his wife, Aminah, who was expecting a child.\n\nSo the Prophet, peace be upon him, was an orphan before he was even born. He would never see his father's face.\n\nAllah would later say to him in the Quran, in Surah Ad-Duha: Did He not find you an orphan, and give you shelter?\n\nThe months passed. And in the Year of the Elephant, in the month of Rabi al-Awwal, Aminah gave birth to a son.\n\nWe know from an authentic hadith the day of the week. In Sahih Muslim, the Prophet, peace be upon him, was asked about fasting on Mondays. He said: That is the day on which I was born, and the day on which revelation came to me. As for the exact date in the month, the historians mention different days. The twelfth is the most well known, but the scholars of seerah differ on it, and Allah knows best.\n\nThe Prophet, peace be upon him, also spoke about what his mother saw. In a narration recorded by Imam Ahmad, he said: I am the dua of my father Ibrahim, and the glad tidings of Isa. And my mother saw, when she gave birth to me, a light come out from her that lit up the palaces of Syria.\n\nThe dua of Ibrahim. Remember the first episode: Ibrahim and Ismail at the foundations of the Kaaba, asking Allah to raise up among their descendants a messenger from themselves. Now, in that same valley, the answer to their dua had been born.\n\nAminah sent word to Abd al-Muttalib. The old man came, full of joy. He took his grandson in his arms and carried him to the Kaaba. There, at the House that his family had served for generations, he thanked Allah for this child.\n\nThen he gave him a name: Muhammad.\n\nIt was not a common name among the Arabs. Muhammad means the one who is praised, again and again. The reports say that when people asked Abd al-Muttalib why he had not named the boy after one of his forefathers, he said: I hope that he will be praised by Allah in the heavens, and by the people on earth.\n\nHe also has another name, Ahmad, which the Quran mentions in Surah As-Saff, in the words of the Prophet Isa: a messenger who will come after me, whose name is Ahmad.\n\nIn the first days of his life, the child was nursed by Thuwaybah, a servant woman of his uncle Abu Lahab. We know this from Sahih al-Bukhari, where the Prophet, peace be upon him, mentions that Thuwaybah nursed both him and his cousin Abu Salamah. He never forgot her. Years later, in Madinah, he would send her gifts and clothing, out of gratitude for those first days.\n\nNow, there was a custom among the noble families of Makkah. They would send their newborn children out to the desert, to be nursed and raised for their first years among the Bedouin tribes. The air of the desert was clean, away from the diseases of the town. And the Arabic spoken in the desert was the purest, most eloquent Arabic. A child raised there would grow up strong, and speak beautifully.\n\nSo Aminah waited for the women of the desert tribes, who came to Makkah each year looking for babies to nurse, in return for payment from the families.\n\nBut there was a problem. The women came hoping for a child from a wealthy family, whose father would reward them well. And this child had no father. His mother was a widow of modest means. One after another, the nurses came, heard that he was an orphan, and turned away.\n\nOne woman, though, would not leave Makkah empty-handed. And her decision would change her life. That is the story of our next episode.\n\nBefore we close, let us take one lesson from this birth.\n\nThe greatest human being who ever lived came into the world as an orphan. His father had died. His family had little wealth. The nurses of the desert looked at him and saw nothing worth choosing.\n\nPeople often measure worth by wealth, by family, by what can be seen. Allah measures differently. The orphan whom the nurses passed over was the one Allah had chosen above all of creation.\n\nIf you ever feel overlooked, or that you started life with less than others, remember how this story began. Allah's choice does not follow the choices of people.\n\nLet us end by sending peace and blessings upon him: Allahumma salli 'ala Muhammad, wa 'ala ali Muhammad. O Allah, send Your blessings upon Muhammad, and upon the family of Muhammad.\n\nIn the next episode: a poor woman with a weak donkey and a hungry baby of her own takes the orphan no one wanted, and finds her whole life filled with blessing.\n\nAnd Allah knows best."
+  },
+  {
+   "id": "05",
+   "label": "Episode 5",
+   "title": "Among the Banu Sa'd",
+   "summary": "Halimah takes the orphan no one wanted, the blessings that follow, and the opening of the chest.",
+   "slides": [
+    {
+     "n": 1,
+     "from": "The Seerah. Season one",
+     "prompt": "A wide, dry desert landscape in a drought year, cracked earth, thin scrub, a pale hazy sun, low Bedouin tents far away. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 2,
+     "from": "We travelled with the other women",
+     "prompt": "A small caravan of camels and one tired grey donkey on a dusty road towards a distant valley town, long shadows, no faces visible. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 3,
+     "from": "Then everything changed.",
+     "prompt": "A simple tent interior at night lit by a small oil lamp, a woven cradle and a clay bowl of milk, warm, peaceful and full of blessing. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 4,
+     "from": "Then we set out for home",
+     "prompt": "A grey donkey trotting ahead of a line of camels across golden dunes at morning, dust lifting from its hooves, joyful energy. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 5,
+     "from": "The blessing continued",
+     "prompt": "A flock of healthy sheep returning at sunset across dry hills to a Bedouin camp, their shadows long, a sense of abundance. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 6,
+     "from": "For two years, Halimah nursed him",
+     "prompt": "Open desert at dawn with clean, clear air, distant mountains, a Bedouin camp with smoke rising, children's footprints in the sand. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 7,
+     "from": "We have this event from an authentic hadith",
+     "prompt": "A glowing golden basin filled with clear water resting on the sand, soft heavenly light falling from above, mysterious and pure. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 8,
+     "from": "And so the boy",
+     "prompt": "The road from the desert winding back towards the valley of Makkah at golden hour, the Kaaba small in the distance. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 9,
+     "from": "Before we close, let us take one lesson",
+     "prompt": "A single camel with a full, healthy look standing beside a small spring in the desert at sunrise, calm and grateful. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    }
+   ],
+   "script": "The Seerah. Season one, Before the Prophethood. Episode five: Among the Banu Sa'd.\n\nIn the last episode, the Prophet, peace be upon him, was born in Makkah, an orphan whose father had died before he could see him. The women of the desert came to find babies to nurse, and one by one, they passed him by.\n\nThis episode is told largely in the words of one of those women. Her name was Halimah, the daughter of Abu Dhu'ayb, from the tribe of Banu Sa'd ibn Bakr. Ibn Ishaq preserved her story, as she told it.\n\nShe said: It was a year of drought, and we had nothing left. I set out with my husband and our little son, riding a weak, grey donkey that could barely carry me. We also had an old she-camel, and by Allah, she did not give a single drop of milk. We could not sleep at night, because our son was crying with hunger. I had no milk to give him, and the camel had none either.\n\nWe travelled with the other women of my tribe to Makkah, to look for children to nurse. My donkey was so slow and weak that it held up the whole group.\n\nWhen we reached Makkah, every woman was offered the child, Muhammad. And every one of them refused, when she was told that he was an orphan. We hoped for a reward from the child's father. An orphan? What could his mother and grandfather do for us?\n\nEvery woman with me found a baby to take, except me. When we were about to leave, I said to my husband: By Allah, I do not want to go back with my friends without a child. I will go to that orphan and take him.\n\nHe said: There is no harm in it. Perhaps Allah will put blessing in him for us.\n\nShe said: So I went and took him. And I only took him because I could not find anyone else.\n\nThen everything changed.\n\nHalimah said: When I brought him back to where we were staying, and held him to my chest, my milk came to him, as much as he wanted. He drank until he was full, and his foster brother drank until he was full too. Then they both slept. Before that, our son would not sleep at night.\n\nMy husband went to our old she-camel, and found her udders full of milk. He milked her, and we both drank until we were completely satisfied. We spent the best night we had known.\n\nIn the morning my husband said to me: Do you know, Halimah? By Allah, you have taken a blessed child.\n\nThen we set out for home. I rode my weak donkey and carried him with me. And by Allah, my donkey went ahead of the whole group, so fast that none of their animals could keep up. The other women said: Daughter of Abu Dhu'ayb, wait for us! Isn't this the same donkey you came on? I said: Yes, by Allah, it is the same one. They said: By Allah, something has happened to it.\n\nThe blessing continued when they reached their land. Halimah said that the land of Banu Sa'd was among the driest of all. Yet her sheep would return from grazing full, with milk in their udders, while the flocks of her neighbours came back hungry and dry. People began telling their shepherds: Take your sheep to graze where the sheep of Halimah graze. But still their animals came back hungry, and hers came back full.\n\nFor two years, Halimah nursed him, and he grew in the open desert, in clean air, among the Bedouin. He grew strong quickly, faster than other children his age. And he learned the clear, beautiful Arabic of the desert. Later in life, he would say that he was raised among the Banu Sa'd.\n\nAfter two years, it was time to return him to his mother. But Halimah did not want to let him go. She had seen the blessing he had brought. When they reached Makkah, she pleaded with Aminah: Let him stay with us a little longer, until he grows stronger. I fear for him the sickness of Makkah. Aminah agreed, and he went back to the desert.\n\nThen, some months later, something happened that frightened Halimah deeply.\n\nWe have this event from an authentic hadith, in Sahih Muslim, narrated by Anas ibn Malik. The Prophet, peace be upon him, was playing with the other boys, when the angel Jibreel came to him. He took him, laid him on the ground, and opened his chest. He took out his heart, and removed from it a small clot, and said: This is the share of Shaytan in you. Then he washed the heart in a basin of gold, with the water of Zamzam, and returned it to its place, and closed his chest.\n\nThe other boys ran to his foster mother, crying: Muhammad has been killed! They rushed to him, and found him standing, his face pale, but safe.\n\nAnas ibn Malik, who narrated this, added: I used to see the mark of that stitching on his chest.\n\nThe scholars explain that this was a purification from Allah. From his earliest childhood, his heart was protected and prepared for what was to come.\n\nBut Halimah and her husband were afraid. They did not understand what had happened, and they feared something might befall the child in their care. So Halimah took him back to Makkah, to his mother Aminah, and returned him to her, safe and well.\n\nAnd so the boy who had been passed over by every nurse in the desert came home. He had brought blessing to every household he entered.\n\nBefore we close, let us take one lesson from Halimah.\n\nShe took the orphan only because she could not find anyone else. It was a choice made from need, not from hope. And yet that simple choice, to not go home empty-handed, to take what others had refused, filled her life with blessing.\n\nWe never know where Allah has placed blessing. Sometimes it is in the very thing everyone else overlooked. Sometimes it is in the act of kindness we almost did not do. Do the good that is in front of you, even if it seems small, because you do not know what Allah will bring from it.\n\nLet us end with a dua: Allahumma barik lana fima a'taytana. O Allah, bless us in what You have given us.\n\nIn the next episode: a long journey with his mother, a grave by the side of the road, and a little boy who learns what it means to be alone, and how Allah gives shelter to the orphan.\n\nAnd Allah knows best."
+  },
+  {
+   "id": "06",
+   "label": "Episode 6",
+   "title": "An Orphan in Makkah",
+   "summary": "The inside of a tiny rock cave at night, a sky full of stars visible through the opening, total stillness, no people.",
+   "script": "The Seerah. Season one, Before the Prophethood. Episode six: An Orphan in Makkah.\n\nIn the last episode, the Prophet, peace be upon him, spent his early years in the desert with Halimah, bringing blessing to her home, until she returned him safely to his mother in Makkah. Now he is home. But this home will not stay the same for long.\n\nWhen he was about six years old, his mother Aminah decided to take him on a journey north, to Yathrib. Her husband Abdullah was buried there, and his relatives from Banu an-Najjar lived there. She wanted her son to visit them, and perhaps to see the place where his father lay.\n\nWith them travelled Umm Ayman, the faithful servant woman who had belonged to his father. She would care for him all her life.\n\nThey stayed in Yathrib for about a month. Many years later, when the Prophet, peace be upon him, came to Madinah as a grown man, he would remember things from this visit: the house where they had stayed, and a pool where he had learned to swim as a little boy.\n\nThen they set out to return to Makkah. On the way, at a place called al-Abwa, between Yathrib and Makkah, Aminah fell ill. And there, by the side of the road, far from home, she passed away.\n\nShe was buried at al-Abwa.\n\nTry to picture it. A six-year-old boy, in the middle of a long desert road, who has just lost his mother. His father, he had never known. Now his mother, too, was gone. Umm Ayman gathered him up and brought him the rest of the way home to Makkah, to his grandfather.\n\nThe Prophet, peace be upon him, never forgot his mother. In Sahih Muslim, we read that many years later, he visited her grave. He wept, and those with him wept. Then he said: Visit the graves, for they remind you of death.\n\nIn Makkah, his grandfather, Abd al-Muttalib, took him into his care. And the old man loved him deeply.\n\nIbn Ishaq tells us that a special mat was laid out for Abd al-Muttalib in the shade of the Kaaba. His sons would sit around the edge of it, out of respect, and no one would sit on the mat itself. But the little boy would come and sit right on it. His uncles would try to move him away. And Abd al-Muttalib would say: Leave my son. By Allah, he has a great future. Then he would sit him beside him, stroke his back with his hand, and be pleased with whatever he did.\n\nBut this, too, would not last. When the boy was about eight years old, Abd al-Muttalib died, at a great age. The reports say the boy walked behind his grandfather's body, weeping.\n\nThree times now, he had lost the one who held him closest. His father, before he was born. His mother, on the road. And now, his grandfather.\n\nBefore he died, Abd al-Muttalib had made his wishes clear. The boy was to go to his uncle Abu Talib, who was the full brother of his father Abdullah.\n\nAbu Talib was respected in Makkah, but he was not wealthy. He had a large family and many mouths to feed. Yet he took his nephew into his home and loved him as if he were his own son, perhaps even more. The reports say he would not sleep unless the boy was beside him, and when he went out, he took the boy with him.\n\nAbu Talib's wife, Fatimah bint Asad, also cared for him tenderly. Years later, when she passed away in Madinah, the Prophet, peace be upon him, honoured her greatly, remembering how she had been a mother to him.\n\nAnd so the orphan grew up in his uncle's house. A full house, a poor house, but a house of love.\n\nAllah would later remind him of all of this, in Surah Ad-Duha. It is a surah that came at a time when he was sad, and it speaks to him directly:\n\nYour Lord has not taken leave of you, nor has He become displeased. And the Hereafter is better for you than the first life. And your Lord is going to give you, and you will be satisfied. Did He not find you an orphan, and give you shelter? And He found you lost, and guided you. And He found you poor, and made you self-sufficient.\n\nAnd then the surah gives an instruction: So as for the orphan, do not oppress him. And as for the one who asks, do not repel him. And as for the favour of your Lord, speak of it.\n\nThe one who had been an orphan was told to take care of orphans. The one who had known need was told not to turn away the one who asks.\n\nThe Prophet, peace be upon him, would later say, in a hadith in Sahih al-Bukhari: I and the one who takes care of an orphan will be in Paradise like this. And he held up his index finger and his middle finger, close together.\n\nBefore we close, let us take one lesson from these years.\n\nLoss came early and often to the Prophet, peace be upon him. And with each loss, Allah sent someone to shelter him: Umm Ayman on the road, his grandfather in Makkah, his uncle Abu Talib and his aunt Fatimah. Allah never left him without care.\n\nIf you have lost someone, or feel alone, remember the words Allah said to him: Did He not find you an orphan, and give you shelter? The same Lord who sheltered him is watching over you. And perhaps the pain you have known is preparing you to be gentle with someone else who is hurting.\n\nLet us end with the words of the surah: Wa lal-akhiratu khayrul laka minal-ula. And the Hereafter is better for you than the first life.\n\nIn the next episode: the young shepherd of Makkah, a journey to Syria with his uncle, and a pact of honour that he would remember all his life.\n\nAnd Allah knows best.",
+   "slides": [
+    {
+     "n": 1,
+     "from": "The Seerah. Season one",
+     "prompt": "A narrow street of old Makkah at morning, mud-brick houses, a wooden door ajar, soft light, quiet and homely. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 2,
+     "from": "When he was about six years old",
+     "prompt": "A small caravan of two camels setting out north from Makkah through rocky hills at dawn, long gentle shadows. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 3,
+     "from": "They stayed in Yathrib",
+     "prompt": "Old Yathrib among date palms, a small pool of still water reflecting the trees, peaceful afternoon light. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 4,
+     "from": "Then they set out to return to Makkah",
+     "prompt": "A lonely desert road at al-Abwa at dusk, a single simple grave marked with stones by the roadside, a purple sky. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 5,
+     "from": "In Makkah, his grandfather",
+     "prompt": "A woven mat laid in the shade beside the Kaaba, cushions around its edges, afternoon light and long shadows, no people. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 6,
+     "from": "Abu Talib was respected in Makkah",
+     "prompt": "A modest home in old Makkah at night, warm lamplight, simple bedding and bowls, a sense of a full, loving household. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 7,
+     "from": "Allah would later remind him",
+     "prompt": "Bright morning sunlight flooding over desert hills, the light of duha, warm and comforting. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 8,
+     "from": "Before we close, let us take one lesson",
+     "prompt": "Two date palms leaning towards each other in a desert oasis at sunset, gentle and protective. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    }
+   ]
+  },
+  {
+   "id": "07",
+   "label": "Episode 7",
+   "title": "The Young Shepherd",
+   "summary": "A small bundle of food and a water skin resting on a rocky mountain path at dawn, a lamp glowing in a house far below.",
+   "script": "The Seerah. Season one, Before the Prophethood. Episode seven: The Young Shepherd.\n\nIn the last episode, the Prophet, peace be upon him, lost his mother and then his grandfather, and came to live in the home of his uncle, Abu Talib. It was a home full of love, but not full of money. And so the boy began to work.\n\nHis first work was simple. He looked after sheep.\n\nIn Sahih al-Bukhari, the Prophet, peace be upon him, said: Allah did not send any prophet except that he herded sheep. His companions asked: And you too? He said: Yes. I used to herd them for the people of Makkah, for a few qirats, a small payment.\n\nThink about what this work teaches. A shepherd spends long hours alone, under the open sky. He must be patient with animals that wander. He must protect the weak ones, find the lost ones, and lead the flock to water and pasture without harshness. He learns to watch, to care, and to take responsibility for others.\n\nEvery prophet went through this school. Musa herded sheep in Madyan. Dawud was a shepherd. And the final Prophet, peace be upon him, walked with his flock in the hills around Makkah, years before he would lead people.\n\nWhen he was around twelve years old, his uncle Abu Talib prepared to travel north with a trade caravan to Syria. The boy did not want to be left behind. He held on to his uncle, and Abu Talib was so moved that he took him along.\n\nThere is a well-known report of what happened on this journey. It is recorded by at-Tirmidhi. Scholars accepted the core of the story, though some questioned certain details in its wording.\n\nThe caravan stopped near a town called Busra, in southern Syria. Nearby lived a Christian monk named Bahira, in his monastery. Caravans had passed by him for years, and he had never paid attention to them. But this time, he came out to meet them.\n\nHe walked among the travellers until he came to the boy, and took his hand. He said: This is the master of the worlds. This is the messenger of the Lord of the worlds. Allah will send him as a mercy to the worlds.\n\nThe leaders of Quraysh asked him how he knew. He said that when they had come over the hill, every tree and rock had bowed. And he recognised signs that he had read about in his books.\n\nThen Bahira urged Abu Talib to take the boy back, and to protect him. And so Abu Talib sent him home to Makkah.\n\nThe Prophet, peace be upon him, grew into a young man in Makkah. And he grew with a reputation that was rare in that society. Makkah in those days had many of the evils of ignorance: drinking, gambling, idol worship, and wild gatherings. But the young Muhammad kept himself away from all of it. Allah protected him, even before he became a prophet.\n\nIn his youth, a war broke out between Quraysh and another tribe, known as the War of Fijar, the sacrilegious war, because it was fought in the sacred months. The reports say he was present, gathering arrows for his uncles. He did not fight, but he saw what war and injustice did to people.\n\nAnd then came an event that he would remember with pride for the rest of his life.\n\nA merchant from Yemen came to Makkah and sold his goods to a powerful man of Quraysh named al-As ibn Wa'il. Al-As took the goods, and then refused to pay. The merchant was a stranger in Makkah, with no tribe to protect him there. Who would stand up for him?\n\nHe climbed a hill near the Kaaba, and called out to Quraysh, pleading for someone to help him get his right.\n\nSome of the leaders of Quraysh were moved. They gathered in the house of a generous man named Abdullah ibn Jud'an. There, they made a solemn pact. They swore that whenever anyone in Makkah was wronged, whether he was from Makkah or a stranger, they would stand together on his side until his right was returned to him.\n\nIt was called Hilf al-Fudul, the Pact of the Virtuous. And they went straight to al-As ibn Wa'il, and made him return the merchant's goods.\n\nThe young Muhammad, peace be upon him, was there, and he joined that pact. Many years later, as a prophet, he said: I witnessed in the house of Abdullah ibn Jud'an a pact that I would not exchange for the finest red camels. And if I were called to it now, in Islam, I would answer.\n\nThink about that. Even after Islam came, he praised an agreement made before Islam, because it stood for justice and for protecting the weak. Justice is not something Islam invented. It is something every good heart recognises, and Islam came to complete it.\n\nBefore we close, let us take one lesson from these years.\n\nThe Prophet, peace be upon him, was prepared for his mission in very ordinary places: in the hills with a flock of sheep, on a dusty trade road, in a house where honest men swore to protect a stranger. Allah was shaping his character long before the revelation came.\n\nOur ordinary days are not wasted either. The patience we learn at work, the responsibility we carry for others, the times we stand up for someone who has been wronged: these are the places where character is built. Do not look down on small, quiet work. It may be exactly what Allah is using to prepare you.\n\nLet us end with a dua: Allahumma inni as'aluka husnal khuluq. O Allah, I ask You for good character.\n\nIn the next episode: the young man of Makkah becomes known by a name that even his enemies would use: al-Amin, the trustworthy. And a wealthy businesswoman hears about him.\n\nAnd Allah knows best.",
+   "slides": [
+    {
+     "n": 1,
+     "from": "The Seerah. Season one",
+     "prompt": "Rocky hills around old Makkah at early morning, a flock of sheep grazing on sparse grass, a shepherd's staff resting against a rock. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 2,
+     "from": "Think about what this work teaches",
+     "prompt": "A flock of sheep moving towards a small water pool in a desert valley at sunset, gentle golden light, peaceful and patient. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 3,
+     "from": "When he was around twelve years old",
+     "prompt": "A trade caravan crossing the northern desert towards green Syrian hills, camels loaded with goods, a wide blue sky. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 4,
+     "from": "The caravan stopped near a town called Busra",
+     "prompt": "An ancient stone monastery on a hillside near Busra, a large shady tree beside it, warm afternoon light, no people. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 5,
+     "from": "The Prophet, peace be upon him, grew into a young man",
+     "prompt": "The streets of old Makkah at dusk, lamps being lit, the Kaaba visible at the end of the street, calm and dignified. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 6,
+     "from": "A merchant from Yemen came to Makkah",
+     "prompt": "Bales of cloth, spices and goods on a Makkah marketplace floor at midday, scales and sacks, dramatic shadows, no faces. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 7,
+     "from": "He climbed a hill near the Kaaba",
+     "prompt": "A small rocky hill overlooking the Kaaba under a wide evening sky, wind blowing dust, a sense of someone calling for help. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 8,
+     "from": "Some of the leaders of Quraysh were moved",
+     "prompt": "The interior of a large old Arab house at night, cushions in a circle, lamps glowing, a solemn gathering place, no people. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 9,
+     "from": "Before we close, let us take one lesson",
+     "prompt": "A shepherd's staff and water skin resting on a rock above a peaceful valley at sunrise. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    }
+   ]
+  },
+  {
+   "id": "08",
+   "label": "Episode 8",
+   "title": "Al-Amin",
+   "summary": "The cave of Hira high on the mountain under a full moon, a soft, powerful light beginning to glow from within the cave.",
+   "script": "The Seerah. Season one, Before the Prophethood. Episode eight: Al-Amin.\n\nIn the last episode, the young Muhammad, peace be upon him, worked as a shepherd, travelled with his uncle to Syria, and joined a pact to protect the wronged. Now he is a grown man in his twenties, and the people of Makkah have given him a name.\n\nThey called him al-Amin. The Trustworthy.\n\nIt was not a title given lightly. In a society of traders and tribes, where people often cheated in business and broke their word, everyone knew one man who did not. If you had something precious and needed to leave it with someone, you went to Muhammad. If you needed a fair judgement between two people, you went to Muhammad. He was also called as-Sadiq, the Truthful. He never lied, not in jest, and not in trade.\n\nEven those who would later become his fiercest enemies never accused him of lying. Years later, when he first called the people of Makkah to Islam, he stood on the hill of Safa and asked them: If I told you that an army was behind this hill, about to attack you, would you believe me? They said: Yes. We have never known you to tell a lie. That story is for Season Two, but it shows what his name meant to them.\n\nNow, in Makkah at that time, there lived a remarkable woman named Khadijah, the daughter of Khuwaylid.\n\nKhadijah came from a noble family of Quraysh. She was known for her intelligence, her dignity and her purity. People called her at-Tahirah, the pure one. She was a widow, and she was also one of the most successful merchants in Makkah. She did not travel with the caravans herself. Instead, she hired men to take her goods to Syria and trade on her behalf, and she shared the profits with them.\n\nFor a businesswoman like Khadijah, the most important thing was trust. The men she hired would be far away, handling her money, with no one watching them. So she listened carefully when people spoke about who was honest.\n\nAnd everyone she asked spoke of the same young man. Muhammad, the nephew of Abu Talib. Al-Amin.\n\nSo Khadijah sent a message to him. She offered him the chance to take her goods to Syria. And because of what she had heard about his honesty, she offered him more than she usually gave to others.\n\nHe agreed. And Khadijah sent with him her servant, a young man named Maysarah, to help him and to travel with him.\n\nThe caravan went north to Syria. There, Muhammad, peace be upon him, sold Khadijah's goods and bought other goods to bring back. He traded the way he lived: honestly. He did not hide faults in what he sold. He did not swear false oaths to push a sale. He did not cheat on the scales.\n\nThe Prophet, peace be upon him, would later teach this to his followers. In a hadith in at-Tirmidhi, he said: The truthful, trustworthy merchant will be with the prophets, the truthful and the martyrs. And in Sahih al-Bukhari he said: The buyer and the seller have the choice until they separate. If they both are truthful and make everything clear, their deal will be blessed. But if they hide things and lie, the blessing of their deal will be wiped away.\n\nThe journey was a great success. When the caravan returned to Makkah, Khadijah found that her profit was larger than ever before, about double what she usually made.\n\nBut it was not the profit that impressed her most. It was what Maysarah told her.\n\nMaysarah had travelled with him every day. He had watched how he spoke to people, how he traded, how he treated those around him. And he came back full of admiration. He told Khadijah about his honesty, his gentle character, and the way he carried himself. Ibn Ishaq also mentions some unusual things that Maysarah reported from the journey, though the historians differ about some of those details.\n\nKhadijah listened. She had been married before and had seen many men. She had been approached by many of the leaders of Quraysh, and she had turned them all down. But this young man was different from anyone she had known.\n\nSomething was beginning to take shape in her heart. And in the next episode, we will see what she did about it.\n\nBefore we close, let us take one lesson from al-Amin.\n\nThe Prophet, peace be upon him, built his reputation long before he received revelation, not through speeches, but through small, daily honesty. Returning what was left with him. Telling the truth when a lie would be easier. Trading fairly when no one was watching.\n\nTrust is built slowly, one honest act at a time. And it opens doors that nothing else can. Khadijah chose him because of his honesty, and that choice changed both of their lives.\n\nLet us ask ourselves: if the people around us were to give us one name, what would it be? Let us try to earn the name al-Amin in our own small way, in our work, our promises and our words.\n\nLet us end with a dua: Allahumma j'alni minas-sadiqin. O Allah, make me among the truthful.\n\nIn the next episode: a proposal, a marriage, and a home in Makkah that would become the first home of Islam. The story of Khadijah.\n\nAnd Allah knows best.",
+   "slides": [
+    {
+     "n": 1,
+     "from": "The Seerah. Season one",
+     "prompt": "A busy old Makkah marketplace at morning, colourful cloth awnings, sacks of spices and dates, warm light, no faces in detail. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 2,
+     "from": "Now, in Makkah at that time",
+     "prompt": "A dignified, wealthy merchant's house in old Makkah, fine carpets, chests of goods and scales, soft window light, no people. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 3,
+     "from": "So Khadijah sent a message to him",
+     "prompt": "A folded letter and a ring of keys resting on a carved wooden chest, lamplight, quiet and important. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 4,
+     "from": "The caravan went north to Syria",
+     "prompt": "A long trade caravan winding through green Syrian hills and olive trees, loaded camels, a bright sky. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 5,
+     "from": "He traded the way he lived",
+     "prompt": "A balanced brass trading scale with goods on both sides, in a Syrian market at golden hour, honest and still. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 6,
+     "from": "The journey was a great success",
+     "prompt": "A caravan returning to Makkah at sunset, heavily loaded camels entering the valley, the Kaaba in the distance. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 7,
+     "from": "Khadijah listened",
+     "prompt": "A calm, elegant room in old Makkah at evening, a single lamp, an open window to the stars, a reflective mood, no people. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 8,
+     "from": "Before we close, let us take one lesson",
+     "prompt": "A simple wooden chest with an open lid and a key placed carefully on top, warm light, a sense of trust. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    }
+   ]
+  },
+  {
+   "id": "09",
+   "label": "Episode 9",
+   "title": "Khadijah",
+   "summary": "A calm desert night sky with a crescent moon over silent mountains, peaceful and full of meaning.",
+   "script": "The Seerah. Season one, Before the Prophethood. Episode nine: Khadijah.\n\nIn the last episode, Muhammad, peace be upon him, led Khadijah's trade caravan to Syria and returned with great profit. Her servant Maysarah came back full of praise for his honesty and character. Khadijah had listened, and something had begun to grow in her heart.\n\nKhadijah was not a woman to wait. Ibn Ishaq tells us that she sent a trusted friend, a woman named Nafisah, to speak to him quietly.\n\nNafisah asked him: What keeps you from getting married? He said: I do not have the means to marry. She said: And if the means were provided, and you were invited to a woman of beauty, wealth, honour and good standing, would you accept? He asked: Who is she? She said: Khadijah.\n\nHe was willing. And so the families came together. His uncles, Abu Talib and Hamzah, went with him to Khadijah's family to ask for her hand. Abu Talib spoke at the gathering, praising his nephew's character, and the marriage was agreed.\n\nAt that time, the Prophet, peace be upon him, was twenty-five years old. The most widely reported age for Khadijah is forty, though some reports mention a younger age. Either way, she was older than him, a widow, and the more established of the two in wealth and standing. And none of that mattered to either of them.\n\nWhat began then was one of the most beautiful marriages in history.\n\nFor twenty-five years, until her death, the Prophet, peace be upon him, did not marry any other woman. Their home in Makkah was a home of peace. Khadijah was not only his wife. She was his friend, his support, and the one he trusted most.\n\nAllah blessed them with children. Their sons were al-Qasim and Abdullah, and both died in childhood. It was because of his son al-Qasim that the Prophet, peace be upon him, was known as Abul-Qasim, the father of Qasim. They also had four daughters: Zaynab, Ruqayyah, Umm Kulthum, and Fatimah. Fatimah, the youngest, would become one of the greatest women in Islam.\n\nThe Prophet, peace be upon him, knew the pain of losing a child, more than once. And yet his home remained full of mercy.\n\nThere was another member of that household, and his story is remarkable. A young boy named Zayd ibn Harithah had been kidnapped from his family as a child and sold as a slave in the market of Ukaz. Khadijah's nephew bought him and gave him to her, and Khadijah gave him to her husband.\n\nZayd grew up in the Prophet's home. Years later, his father and uncle finally found him in Makkah, and came to buy him back. The Prophet, peace be upon him, said: Let him choose. If he chooses you, he is yours, without payment. And if he chooses me, then I am not one to turn away someone who has chosen me.\n\nZayd was asked. And he chose to stay with Muhammad, over his own father. His father was astonished: You would choose slavery over freedom, and over your own family? Zayd said: I have seen something in this man, and I will never choose anyone over him.\n\nThe Prophet, peace be upon him, then took Zayd to the Kaaba, freed him, and announced before Quraysh that Zayd was now like his own son. That was the kind of home Khadijah and Muhammad had built: a home where even a slave boy would rather stay than go free.\n\nKhadijah's place in his heart never faded. Long after she had passed away, he would still speak of her. In Sahih al-Bukhari, his wife Aisha said: I was never as jealous of any wife of the Prophet as I was of Khadijah, though I never saw her, because he would mention her so often. Sometimes he would slaughter a sheep, cut it into pieces, and send it to Khadijah's friends. When I said it was as if there was no other woman in the world but Khadijah, he would say: She was such and such, and she was such and such, and from her I had children.\n\nAnd Allah Himself honoured her. In Sahih al-Bukhari, Abu Hurayrah narrated that the angel Jibreel came to the Prophet, peace be upon him, and said: O Messenger of Allah, here is Khadijah coming to you with a dish of food. When she reaches you, convey to her greetings of peace from her Lord, and from me. And give her the good news of a house in Paradise, made of hollow pearl, where there will be no noise and no tiredness.\n\nThink about that. A greeting of salam from Allah, delivered by Jibreel. And a home in Paradise with no noise and no exhaustion, for a woman who had given her home, her wealth and her heart to support the truth.\n\nWe have not yet reached the moment when Khadijah's support would matter most. That will come at the cave of Hira, at the very start of the revelation. When the Prophet, peace be upon him, came home trembling, it was Khadijah who would comfort him and believe in him first. But that is for the end of this season, and the start of the next.\n\nBefore we close, let us take one lesson from Khadijah.\n\nShe chose her husband for his character, not his wealth. She used what Allah had given her, her money, her wisdom and her standing, to support what was right. And she gave her husband peace at home, so that he could carry a burden that would change the world.\n\nBehind great work, there is often someone quietly holding things together. A spouse, a parent, a friend. Let us honour the people who support us. And let us be that support for others.\n\nLet us end with the dua of the servants of the Most Merciful, from Surah Al-Furqan: Rabbana hab lana min azwajina wa dhurriyyatina qurrata a'yun, waj'alna lil-muttaqina imama. Our Lord, grant us from our spouses and our children comfort to our eyes, and make us an example for the righteous.\n\nIn the next episode: a flood damages the Kaaba, Quraysh rebuild it, and a quarrel over the Black Stone almost turns into war, until the one they called al-Amin walks through the gate.\n\nAnd Allah knows best.",
+   "slides": [
+    {
+     "n": 1,
+     "from": "The Seerah. Season one",
+     "prompt": "A graceful old Makkah house at golden hour, a carved wooden door and a courtyard with a single palm tree, warm and welcoming. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 2,
+     "from": "Khadijah was not a woman to wait",
+     "prompt": "A quiet inner courtyard with a small fountain, two cushions and a brass tray of dates, afternoon light, no people. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 3,
+     "from": "What began then",
+     "prompt": "The same house at night, warm light glowing from every window under a deep blue starry sky, peaceful and full of love. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 4,
+     "from": "Allah blessed them with children",
+     "prompt": "Small sandals and a child's wooden toy resting on a doorstep in soft morning light, tender and gentle. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 5,
+     "from": "There was another member of that household",
+     "prompt": "A busy ancient market at Ukaz with tents and banners in the desert, dusty light, seen from a distance, no faces. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 6,
+     "from": "Zayd grew up in the Prophet's home",
+     "prompt": "An open doorway of the house looking out to the Kaaba at sunrise, a sense of belonging and home. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 7,
+     "from": "And Allah Himself honoured her",
+     "prompt": "A luminous house made of a single hollow pearl floating in a serene garden of light, peaceful, otherworldly and silent. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 8,
+     "from": "Before we close, let us take one lesson",
+     "prompt": "Two oil lamps glowing side by side on a windowsill at night, with Makkah's hills beyond, quiet partnership. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    }
+   ]
+  },
+  {
+   "id": "10",
+   "label": "Episode 10",
+   "title": "The Black Stone",
+   "summary": "A large herd of one hundred camels gathered in the valley of Makkah at golden hour, dust in the air, the Kaaba in the distance, solemn and vast.",
+   "script": "The Seerah. Season one, Before the Prophethood. Episode ten: The Black Stone.\n\nIn the last episode, the Prophet, peace be upon him, married Khadijah, and they built a home of peace and mercy in Makkah. Now he is about thirty-five years old. And something is about to happen to the House that his ancestors Ibrahim and Ismail had built.\n\nThe Kaaba at that time was not as tall as it is today. Its walls were made of stones stacked without mortar, a little above a man's height, with no roof. Over the centuries, it had been weakened. Then a fire damaged its walls, and a flash flood rushed down the valley of Makkah and cracked them further. The House was in danger of collapsing.\n\nQuraysh decided to rebuild it. But they were afraid. This was the House of Allah, and no one wanted to be the first to pull down its stones. They remembered what had happened to Abrahah and his army.\n\nThey also made an important decision about the money they would use. They agreed that only pure, lawful wealth could go into the House of Allah. No money from usury, no money from injustice, nothing taken wrongfully. Even in the days of ignorance, they understood that a sacred House should be built with clean wealth.\n\nIt was a man named al-Walid ibn al-Mughirah who finally stepped forward. He took a pickaxe, and said: O Allah, we intend only good. Then he began to knock down part of the wall. The people watched and waited through the night, to see if anything would happen to him. When he woke the next morning, safe and well, they all joined in.\n\nThey dug down until they reached the old foundations laid by Ibrahim. Large green stones, locked together. They did not go further.\n\nThen they began to build. Every clan of Quraysh took a share of the work. The men carried stones from the surrounding hills, and the young Muhammad, peace be upon him, carried stones alongside his uncle al-Abbas.\n\nThere is a small, beautiful detail about this in Sahih al-Bukhari. As they carried the heavy stones on their shoulders, al-Abbas told him to lift his lower garment onto his shoulder to protect it from the stones, as the other men were doing. When he did, he fell to the ground, his eyes looking up to the sky. Then he stood and said: My garment, my garment. And he tied it back around himself. He was never seen uncovered after that. Even before prophethood, Allah protected his modesty.\n\nThe walls rose. But Quraysh ran into a problem. Their lawful money was not enough to rebuild the whole House on Ibrahim's foundations. So they left out a part on one side, and marked it with a low, curved wall. That area is called the Hijr, or Hijr Ismail. In Sahih al-Bukhari, the Prophet, peace be upon him, later told Aisha that this area was part of the House, and that Quraysh had left it out because they did not have enough funds.\n\nThat is why, to this day, pilgrims walk around the Hijr during tawaf, and not between it and the Kaaba. It is part of the House.\n\nThen the walls reached the place where the Black Stone was to be set back into the corner of the Kaaba. And here, the trouble began.\n\nThe Black Stone was the most honoured part of the House. Every clan wanted the honour of lifting it into its place. No one would give way. The argument grew louder and angrier. Some clans brought a bowl of blood and dipped their hands in it, swearing to fight to the death for this honour. For four or five days, Makkah stood on the edge of war, over who would place a stone.\n\nThen an old man of Quraysh, Abu Umayyah ibn al-Mughirah, made a suggestion. He said: Let the first man to enter through this gate of the Sacred Mosque decide between you.\n\nThey agreed. And they waited, watching the gate.\n\nThe first man to walk through was Muhammad, peace be upon him.\n\nWhen they saw him, they called out with relief: This is al-Amin! We are content with him. This is Muhammad.\n\nThey explained the dispute to him. He listened, and then he asked for a cloak. He spread it on the ground, took the Black Stone with his own hands, and placed it in the middle of the cloak. Then he said: Let the leader of each clan take hold of one edge of the cloak.\n\nTogether, every clan lifted the stone. When it reached the right height, he took it with his own hands and set it into its place in the wall.\n\nNo one was left out. No one lost honour. And no blood was spilled.\n\nWith one simple idea, the trusted man of Makkah turned a war into a moment of unity. Five years later, he would be called to bring a message that would unite far more than the clans of Quraysh.\n\nBefore we close, let us take one lesson from the Black Stone.\n\nWhen everyone was fighting to win, he found a way for everyone to share. He did not take the honour away from anyone; he gave it to all of them. That is wisdom: not just knowing who is right, but finding the way that keeps hearts together.\n\nIn our families, our workplaces and our communities, arguments come. Sometimes the best solution is not that one side wins, but that everyone holds a corner of the cloak.\n\nLet us end with a dua from Surah Al-Baqarah, the dua of Ibrahim and Ismail as they raised this same House: Rabbana taqabbal minna, innaka antas-Sami'ul-'Alim. Our Lord, accept from us. Indeed, You are the All-Hearing, the All-Knowing.\n\nIn the next and final episode of this season: the Prophet, peace be upon him, begins to seek solitude. A mountain outside Makkah, a small cave, and long nights of reflection, until one night in Ramadan, everything changes.\n\nAnd Allah knows best.",
+   "slides": [
+    {
+     "n": 1,
+     "from": "The Seerah. Season one",
+     "prompt": "The ancient Kaaba with low, weathered stone walls and no roof, standing in the valley of Makkah under a grey, stormy sky. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 2,
+     "from": "Then a fire damaged its walls",
+     "prompt": "A flash flood of muddy water rushing through the narrow valley of Makkah at dusk, rain and dark clouds. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 3,
+     "from": "It was a man named al-Walid",
+     "prompt": "A single pickaxe resting against old stone walls in the early morning, dust in the air, tense and quiet. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 4,
+     "from": "They dug down until they reached",
+     "prompt": "Large green foundation stones locked together in an excavation, light falling on them, ancient and sacred. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 5,
+     "from": "Then they began to build",
+     "prompt": "Stones being stacked high into a rising wall, wooden scaffolding and ropes, workers seen only as distant silhouettes, golden light. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 6,
+     "from": "Then the walls reached the place",
+     "prompt": "A dark, smooth black stone resting on the ground at the base of a corner wall, soft light on its surface. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 7,
+     "from": "The first man to walk through",
+     "prompt": "An ancient stone gateway into the sacred courtyard at dawn, sunlight streaming through the opening, hopeful. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 8,
+     "from": "He spread it on the ground",
+     "prompt": "A simple woven cloak spread on the ground with the Black Stone resting in its centre, four corners lifted slightly, morning light. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 9,
+     "from": "Before we close, let us take one lesson",
+     "prompt": "The completed Kaaba standing tall at sunset, the valley calm, warm gold light on the stone walls. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    }
+   ]
+  },
+  {
+   "id": "11",
+   "label": "Episode 11",
+   "title": "The Cave of Hira",
+   "summary": "A lone camel walking forward across a desert at sunrise, fresh hoofprints behind it, a thin stream of water shining in the sand, hopeful and serene.",
+   "script": "The Seerah. Season one, Before the Prophethood. Episode eleven: The Cave of Hira.\n\nIn the last episode, the Prophet, peace be upon him, settled the quarrel over the Black Stone and saved Makkah from war. He was respected, trusted, married to Khadijah, and the father of a growing family. By the standards of Makkah, he had a good life.\n\nBut as he came closer to the age of forty, something inside him was searching for more.\n\nHe looked at the valley around him. The House of Ibrahim, surrounded by idols. People bowing to statues of stone and wood that they had carved with their own hands. The strong taking from the weak. Daughters, in some tribes, buried alive. Drinking, gambling, and endless feuds between clans.\n\nHe had never bowed to an idol. He could not accept what he saw. But he did not yet know the way out.\n\nHe was not the only one searching. In Makkah there were a few individuals who had turned away from the idols, and were looking for the pure religion of Ibrahim, which the Arabs called al-Hanifiyyah. One of them was a man named Zayd ibn Amr ibn Nufayl.\n\nIn Sahih al-Bukhari, Asma bint Abi Bakr described seeing Zayd as an old man, leaning his back against the Kaaba, and saying: O people of Quraysh, by Allah, none of you is following the religion of Ibrahim except me. He refused to eat meat that had been sacrificed to idols. And when a man in Makkah wanted to bury his baby daughter alive, Zayd would go to him and say: Do not kill her. Give her to me, and I will raise her.\n\nZayd died before the revelation came. He searched all his life, and never found the full answer. The Prophet, peace be upon him, later spoke well of him.\n\nThe Prophet, peace be upon him, was searching too. And then two things began to happen.\n\nThe first was his dreams. In the very first hadith of the Book of Revelation in Sahih al-Bukhari, his wife Aisha said: The beginning of the revelation to the Messenger of Allah was in the form of true dreams in his sleep. He did not see any dream except that it came true, as clear as the light of daybreak.\n\nThe second was a love of solitude. Aisha continued: Then seclusion was made beloved to him.\n\nAbout two miles from Makkah, there is a mountain that would later be called Jabal an-Nur, the Mountain of Light. It is steep and rocky, and the climb takes time and effort. Near its top, there is a small cave, so narrow that only a few people can sit inside. Its name is Hira.\n\nFrom the opening of that cave, you can look out over the mountains. And if you look carefully, in the right direction, you can see towards the valley of Makkah, and the House.\n\nThe Prophet, peace be upon him, began to go to this cave. He would take food and water with him, and stay there for several nights at a time, alone. He would worship, reflect, and think deeply about the Creator of the heavens and the earth. Aisha called this tahannuth: devoting himself to worship for many nights, before returning to his family. Then he would come back to Khadijah, take more provisions, and return to the cave again.\n\nImagine those nights. No lamps, no noise. Just the stars above the mountains, the silence of the desert, and a man asking his heart the biggest questions. Who created all of this? What is my purpose? What is the truth about Allah?\n\nAnd Khadijah supported him. She did not complain about his absence, or call him back to the business of Makkah. Sometimes she would send food to him on the mountain, or climb to bring it herself. She trusted that whatever he was searching for was good.\n\nThis continued for some time. Especially in the month of Ramadan, he would spend his days and nights in the cave of Hira.\n\nThe dua of Ibrahim at the foundations of the Kaaba, the dua we heard in the very first episode of this season, was about to be answered. Our Lord, raise up among them a messenger from themselves, who will recite to them Your verses.\n\nOne night in Ramadan, when the Prophet, peace be upon him, was forty years old, he was alone in the cave of Hira, as he had been so many times before.\n\nAnd then, for the first time, he was not alone.\n\nAn angel came to him. And the first word of the final revelation was spoken in that small cave on the Mountain of Light.\n\nThat is where Season One ends. And that is where Season Two will begin.\n\nBefore we close this season, let us take one lesson from the cave of Hira.\n\nBefore the Prophet, peace be upon him, spoke to the world, he spent long nights alone with his Lord. Before the message went out, there was silence, reflection and worship.\n\nOur lives are full of noise: phones, work, conversations, worries. We rarely give ourselves the gift of being alone with Allah, even for a few minutes. Perhaps tonight, put everything down for a little while. Sit in silence. Think about Allah, and talk to Him. Find your own small Hira.\n\nWe have travelled together through this season: from a valley without water, to a well that was lost and found, an army turned back by birds, an orphan who was sheltered, a shepherd, a trusted man, a loving marriage, and a stone placed with wisdom. All of it was preparation, for the night in the cave.\n\nLet us end with the words that will open Season Two, the first words revealed to him: Iqra bismi rabbikal-ladhi khalaq. Read, in the name of your Lord, who created.\n\nThis was The Seerah, Season One, Before the Prophethood. Thank you for listening. In Season Two: the revelation, the first believers, and the beginning of the call.\n\nAnd Allah knows best.",
+   "slides": [
+    {
+     "n": 1,
+     "from": "The Seerah. Season one",
+     "prompt": "The valley of ancient Makkah at dusk seen from the hills, the Kaaba surrounded by many idols, smoky orange light, a troubled mood. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 2,
+     "from": "He was not the only one searching",
+     "prompt": "An old wooden staff leaning against the ancient walls of the Kaaba in late afternoon light, solitary and thoughtful. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 3,
+     "from": "The first was his dreams",
+     "prompt": "A clear dawn breaking over dark mountains, the first light spreading across the sky like a sudden revelation. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 4,
+     "from": "About two miles from Makkah",
+     "prompt": "A steep rocky mountain rising above the desert near Makkah under a vast sky, a narrow path winding up it. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 5,
+     "from": "From the opening of that cave",
+     "prompt": "The view from a small rocky cave opening high on a mountain, looking out over waves of mountains towards a distant valley at sunset. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 6,
+     "from": "Imagine those nights",
+     "prompt": "The inside of a tiny rock cave at night, a sky full of stars visible through the opening, total stillness, no people. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 7,
+     "from": "And Khadijah supported him",
+     "prompt": "A small bundle of food and a water skin resting on a rocky mountain path at dawn, a lamp glowing in a house far below. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 8,
+     "from": "One night in Ramadan",
+     "prompt": "The cave of Hira high on the mountain under a full moon, a soft, powerful light beginning to glow from within the cave. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    },
+    {
+     "n": 9,
+     "from": "Before we close this season",
+     "prompt": "A calm desert night sky with a crescent moon over silent mountains, peaceful and full of meaning. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+    }
+   ]
+  }
+ ],
+ "music": "desert-whale.mp3"
 }
