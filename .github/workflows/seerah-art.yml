@@ -1,0 +1,29 @@
+name: Seerah art
+on:
+  workflow_dispatch:
+    inputs:
+      season: { description: Season, required: true, default: '1' }
+      episode: { description: Episode id (e.g. 02), required: true }
+permissions:
+  contents: write
+  actions: write
+jobs:
+  paint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests pillow
+      - run: python scripts/seerah_art.py "${{ inputs.season }}" "${{ inputs.episode }}"
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      - name: Save and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "seerah-art"; git config user.email "actions@github.com"
+          git add art-upload
+          if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
+          git commit -m "Seerah art: season ${{ inputs.season }} episode ${{ inputs.episode }}"
+          git pull --rebase && git push
+          gh workflow run r2-sync.yml

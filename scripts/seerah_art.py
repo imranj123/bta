@@ -1,0 +1,31 @@
+"""Paint any missing Seerah slides with OpenAI and save them to art-upload/.
+Usage: python scripts/seerah_art.py <season> <episode-id>"""
+import base64, json, os, sys, io, requests
+from PIL import Image
+
+season, ep = int(sys.argv[1]), sys.argv[2].zfill(2)
+data = json.load(open(f'content/seerah/s{season}.json'))
+e = next(x for x in data['episodes'] if x['id'] == ep)
+key = os.environ['OPENAI_API_KEY']
+ref = f'art-upload/seerah-s{season}e{ep}-1.jpg'
+if not os.path.exists(ref): ref = 'art-upload/seerah-s1e01-1.jpg'
+STYLE = ('\nMatch the painting style, palette and brushwork of the reference image exactly, as one series. '
+         'Portrait. No text or lettering, no faces in detail, no depiction of any prophet or angel.')
+MODELS = ['gpt-image-2.5-sunburst', 'gpt-image-2.5-flare', 'gpt-image-2', 'gpt-image-1.5', 'chatgpt-image-latest']
+made = []
+for s in e['slides']:
+    out = f"art-upload/seerah-s{season}e{ep}-{s['n']}.jpg"
+    if os.path.exists(out): continue
+    err = ''
+    for m in MODELS:
+        with open(ref, 'rb') as f:
+            r = requests.post('https://api.openai.com/v1/images/edits', headers={'Authorization': f'Bearer {key}'},
+                              files={'image[]': ('ref.jpg', f, 'image/jpeg')},
+                              data={'model': m, 'prompt': s['prompt'] + STYLE, 'size': '1024x1536', 'quality': 'high', 'n': 1}, timeout=300)
+        if r.ok: break
+        err = f'{m}: {r.status_code} {r.text[:300]}'
+        if not any(w in r.text for w in ('model', 'does not exist', 'not supported', 'invalid_value')): break
+    if not r.ok: print('FAILED slide', s['n'], err); continue
+    im = Image.open(io.BytesIO(base64.b64decode(r.json()['data'][0]['b64_json']))).convert('RGB')
+    im.thumbnail((1400, 1400)); im.save(out, quality=86); made.append(out); print('painted', out)
+print(f'{len(made)} new slides')
