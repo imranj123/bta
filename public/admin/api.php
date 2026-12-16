@@ -178,6 +178,14 @@ case 'seerah': {
   out(['seasons' => $out]);
 }
 
+case 'seerah_cover': {
+  $bytes = base64_decode($in['b64'] ?? ''); if (!$bytes) fail('Nothing to save.');
+  $name = 'seerah-cover.jpg'; $old = null;
+  [$code, $res] = http('GET', 'https://api.github.com/repos/' . cfg('REPO') . '/contents/art-upload/' . $name . '?ref=main', ['Authorization: Bearer ' . cfg('GH_ADMIN_TOKEN'), 'Accept: application/vnd.github+json']);
+  if ($code === 200) $old = json_decode($res, true)['sha'];
+  gh_put('art-upload/' . $name, $bytes, 'Seerah cover', $old);
+  out(['ok' => true, 'name' => $name]);
+}
 case 'seerah_slide': {
   $season = (int)$in['season']; $ep = preg_replace('/\D/', '', $in['ep'] ?? ''); $n = (int)$in['n'];
   $bytes = base64_decode($in['b64'] ?? ''); if (!$bytes || !$season || !$ep || !$n) fail('Nothing to save.');

@@ -1,24 +1,29 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { ScrollView, View, Text, Pressable, StyleSheet, Image } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { C, F } from '../theme';
 import { T, IconButton, PlayIcon, PauseIcon } from '../ui';
-import { seerahSeasons, seerahTrack, playableEpisodes, slideUri } from '../catalog';
+import { seerahSeasons, seerahTrack, playableEpisodes, slideUri, ART_BASE } from '../catalog';
 import { usePlayer } from '../player';
 import { FadeIn, PressScale } from '../motion';
 
 export default function Seerah({ nav }) {
   const p = usePlayer();
+  const [cover, setCover] = useState({ uri: `${ART_BASE}/seerah-cover.jpg` });
   return (
     <ScrollView contentContainerStyle={{ paddingBottom: 32 }}>
+      <View pointerEvents="none" style={{ position: 'absolute', left: 0, right: 0, top: 0, height: 440 }}>
+        <Image source={cover} onError={() => setCover(slideUri(1, '01', 1))} style={StyleSheet.absoluteFill} resizeMode="cover" />
+        <LinearGradient colors={['rgba(0,0,0,0.1)', 'rgba(0,0,0,0.5)', C.bg]} locations={[0, 0.7, 1]} style={StyleSheet.absoluteFill} />
+      </View>
       <View style={st.top}>
         {nav.canBack ? <IconButton name="back" label="Back" onPress={nav.back} style={st.ring} size={20} /> : <View style={{ height: 44 }} />}
         <View style={{ width: 44 }} />
       </View>
-      <FadeIn style={{ paddingHorizontal: 20, paddingTop: 8 }}>
-        <Text style={{ fontFamily: F.arabic, fontSize: 30, color: C.gold }}>السيرة النبوية</Text>
-        <Text style={[T.h1, { marginTop: 2 }]}>The Seerah</Text>
-        <Text style={[T.muted, { marginTop: 6, lineHeight: 21 }]}>The life of the Prophet Muhammad, peace be upon him, told as a story, episode by episode.</Text>
+      <FadeIn style={{ paddingHorizontal: 20, paddingTop: 200 }}>
+        <Text style={{ fontFamily: F.arabic, fontSize: 30, color: '#FFFFFF' }}>السيرة النبوية</Text>
+        <Text style={[T.h1, { marginTop: 2, color: '#FFFFFF' }]}>The Seerah</Text>
+        <Text style={[T.muted, { marginTop: 6, lineHeight: 21, color: 'rgba(255,255,255,0.9)' }]}>The life of the Prophet Muhammad, peace be upon him, told as a story, episode by episode.</Text>
       </FadeIn>
       {seerahSeasons.map((season) => {
         const tracks = playableEpisodes(season);
