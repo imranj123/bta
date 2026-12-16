@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { ScrollView, View, Text, Pressable, Image, StyleSheet } from 'react-native';
+import { Platform } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { C, F } from '../theme';
 import { T, Icon, IconButton, PlayIcon, PauseIcon } from '../ui';
@@ -124,7 +125,7 @@ const st = StyleSheet.create({
   top: { paddingHorizontal: 20, paddingTop: 12, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   logo: { width: 32, height: 32, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
   seerah: { marginHorizontal: 20, marginTop: 24, height: 190, borderRadius: 24, overflow: 'hidden', padding: 18, backgroundColor: '#2a2016' },
-  ring: { borderWidth: 1, borderColor: C.line, backgroundColor: C.surface },
+  ring: { borderWidth: 1, borderColor: C.cardLine, backgroundColor: C.status === 'light' ? 'rgba(255,255,255,0.1)' : 'rgba(255,255,255,0.92)', ...(Platform.OS === 'web' ? { backdropFilter: 'blur(22px)' } : null) },
   badge: { position: 'absolute', top: -3, right: -3, minWidth: 18, height: 18, borderRadius: 9, paddingHorizontal: 4, backgroundColor: '#E2574C', alignItems: 'center', justifyContent: 'center' },
   badgeText: { color: '#fff', fontSize: 10, fontFamily: F.semi },
   hero: { marginHorizontal: 20, marginTop: 18, borderRadius: 24, padding: 18, borderWidth: 1, borderColor: C.line },

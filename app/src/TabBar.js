@@ -5,7 +5,7 @@ import { Icon } from './ui';
 
 const native = Platform.OS !== 'web';
 
-// Floating tab bar: every tab shows its icon and name; a soft gold glow slides behind the active one,
+// Floating glass tab bar: icons only; a filled pill slides behind the active one,
 // and the icon bounces when tapped.
 function Tab({ icon, label, on, onPress }) {
   const pop = useRef(new Animated.Value(1)).current;
@@ -14,11 +14,10 @@ function Tab({ icon, label, on, onPress }) {
     Animated.spring(pop, { toValue: 1, friction: 3.2, tension: 220, useNativeDriver: native }).start();
     onPress();
   };
-  const color = on ? C.gold : C.faint;
+  const color = on ? C.pillIcon : (C.status === 'light' ? 'rgba(255,255,255,0.62)' : '#3A3A44');
   return (
     <Pressable onPress={press} style={st.tab} accessibilityRole="tab" accessibilityState={{ selected: on }} accessibilityLabel={label}>
       <Animated.View style={{ transform: [{ scale: pop }] }}><Icon name={icon} size={22} color={color} /></Animated.View>
-      <Text numberOfLines={1} style={{ fontFamily: on ? F.semi : F.medium, fontSize: 10.5, color, marginTop: 3 }}>{label}</Text>
     </Pressable>
   );
 }
@@ -42,8 +41,9 @@ export default function TabBar({ tabs, active, onPress }) {
 }
 const st = StyleSheet.create({
   wrap: { paddingHorizontal: 16, paddingTop: 4, paddingBottom: 14 },
-  bar: { height: 66, borderRadius: 33, backgroundColor: C.tab, borderWidth: 1, borderColor: C.tabLine, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 6,
-    shadowColor: '#000', shadowOpacity: 0.45, shadowRadius: 18, shadowOffset: { width: 0, height: 10 }, elevation: 12 },
-  glow: { position: 'absolute', left: 8, top: 6, bottom: 6, borderRadius: 27, backgroundColor: 'rgba(230,193,122,0.16)' },
-  tab: { flex: 1, height: 54, alignItems: 'center', justifyContent: 'center' },
+  bar: { height: 64, borderRadius: 32, backgroundColor: C.tab, borderWidth: 1, borderColor: C.tabLine, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 6,
+    shadowColor: '#000', shadowOpacity: C.status === 'light' ? 0.45 : 0.15, shadowRadius: 18, shadowOffset: { width: 0, height: 10 }, elevation: 12,
+    ...(Platform.OS === 'web' ? { backdropFilter: 'blur(22px)', WebkitBackdropFilter: 'blur(22px)' } : null) },
+  glow: { position: 'absolute', left: 8, top: 6, bottom: 6, borderRadius: 26, backgroundColor: C.pill, borderWidth: 1, borderColor: 'rgba(255,255,255,0.12)' },
+  tab: { flex: 1, height: 52, alignItems: 'center', justifyContent: 'center' },
 });

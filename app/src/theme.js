@@ -2,20 +2,22 @@ import { Appearance, Platform } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const DARK = {
-  bg: '#0B0C10', surface: '#15161C', surface2: '#1D1E26', line: '#2A2C34', lineSoft: '#1C1D24',
-  text: '#F2EFE8', muted: '#A3A0A8', faint: '#8E8B94', gold: '#E6C17A', goldSoft: '#F3D9A4',
-  onGold: '#14110B', plum: '#3B2F52', plumDeep: '#1B1B26', ok: '#6FBFA0',
-  card: '#1D1C27', cardLine: '#2E2C3C', tab: '#0F1015', tabLine: '#1F2027', mini: '#1D1E26', miniLine: '#2E3039',
-  fadeTo: '#100E16', clear: 'rgba(11,12,16,0)', playerMid: '#17161F', track: '#2E2C3C', beadOff: '#2A2838', beadMark: '#4A4560',
-  core: ['#3A2F4F', '#1C1826', '#14121B'], numInk: '#F3D9A4', status: 'light',
+  bg: '#0A0A0F', surface: '#15151C', surface2: '#1D1D26', line: 'rgba(255,255,255,0.14)', lineSoft: 'rgba(255,255,255,0.08)',
+  text: '#FFFFFF', muted: 'rgba(255,255,255,0.8)', faint: 'rgba(255,255,255,0.62)', gold: '#F6E7B0', goldSoft: '#FFFFFF',
+  onGold: '#14110B', plum: '#1E2A55', plumDeep: '#12121A', ok: '#6FBFA0', accent: '#3B6BF0', accentSoft: '#BED4FF',
+  card: 'rgba(255,255,255,0.07)', cardLine: 'rgba(255,255,255,0.14)', tab: 'rgba(22,22,30,0.62)', tabLine: 'rgba(255,255,255,0.14)', mini: 'rgba(26,26,34,0.88)', miniLine: 'rgba(255,255,255,0.14)',
+  fadeTo: '#0A0A0F', clear: 'rgba(10,10,15,0)', playerMid: '#11111A', track: 'rgba(255,255,255,0.2)', beadOff: 'rgba(255,255,255,0.16)', beadMark: 'rgba(255,255,255,0.4)',
+  core: ['#1E2A55', '#141428', '#0E0E18'], numInk: '#FFFFFF', pill: 'rgba(0,0,0,0.55)', pillIcon: '#FFFFFF',
+  glow: ['#2E60EB', '#BED4FF', '#1432AA'], ray: '#E1EBFF', status: 'light',
 };
 const LIGHT = {
-  bg: '#FBF6EC', surface: '#FFFFFF', surface2: '#F4ECDD', line: '#E6DBC8', lineSoft: '#EFE6D6',
-  text: '#2B2118', muted: '#6E6152', faint: '#8A7D6D', gold: '#A8721F', goldSoft: '#8B5A14',
-  onGold: '#FFFFFF', plum: '#EADFF0', plumDeep: '#F6EFE6', ok: '#2F8A68',
-  card: '#FFFFFF', cardLine: '#E6DBC8', tab: '#FFFDF8', tabLine: '#E9E0CF', mini: '#FFFFFF', miniLine: '#E6DBC8',
-  fadeTo: '#F6EEDF', clear: 'rgba(251,246,236,0)', playerMid: '#F6EFE6', track: '#E6DBC8', beadOff: '#E3D7C2', beadMark: '#C9B89B',
-  core: ['#FFFFFF', '#F8F0E2', '#F1E6D2'], numInk: '#8B5A14', status: 'dark',
+  bg: '#EFF6F2', surface: '#FFFFFF', surface2: '#E3EFE8', line: 'rgba(0,0,0,0.08)', lineSoft: 'rgba(0,0,0,0.05)',
+  text: '#13201A', muted: '#45564D', faint: '#65766D', gold: '#0B6E4A', goldSoft: '#0B6E4A',
+  onGold: '#FFFFFF', plum: '#D8EBE1', plumDeep: '#E8F2EC', ok: '#0B6E4A', accent: '#0E8A5C', accentSoft: '#0A3F2B',
+  card: 'rgba(255,255,255,0.78)', cardLine: 'rgba(0,0,0,0.07)', tab: 'rgba(255,255,255,0.9)', tabLine: 'rgba(0,0,0,0.08)', mini: '#FFFFFF', miniLine: 'rgba(0,0,0,0.08)',
+  fadeTo: '#EFF6F2', clear: 'rgba(239,246,242,0)', playerMid: '#E3EFE8', track: '#CFE0D6', beadOff: '#D5E4DB', beadMark: '#9DBFAE',
+  core: ['#FFFFFF', '#EEF6F1', '#E2EEE7'], numInk: '#0B6E4A', pill: '#0B6E4A', pillIcon: '#FFFFFF',
+  glow: ['#0E8A5C', '#0A3F2B', '#0B6E4A'], ray: '#FFFFFF', status: 'dark',
 };
 
 const KEY = 'bta.theme';

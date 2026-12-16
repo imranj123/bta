@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { View, Text, Pressable, Animated, Easing, StyleSheet, Share, Platform, useWindowDimensions } from 'react-native';
-import Svg, { Defs, RadialGradient, Stop, Circle } from 'react-native-svg';
+import Svg, { Defs, RadialGradient, LinearGradient, Stop, Circle, Rect } from 'react-native-svg';
 import { C, F } from './theme';
 import { T, Icon, PlayIcon } from './ui';
 import { usePlayer } from './player';
@@ -32,6 +32,40 @@ function Blob({ color, size, x, y, dx, dy, dur, opacity }) {
     </Animated.View>
   );
 }
+
+// Soft beams of light that slowly brighten and fade.
+function Ray({ x, w, rot, dur }) {
+  const t = useRef(new Animated.Value(0)).current;
+  useEffect(() => {
+    Animated.loop(Animated.sequence([
+      Animated.timing(t, { toValue: 1, duration: dur, easing: Easing.inOut(Easing.sin), useNativeDriver: native }),
+      Animated.timing(t, { toValue: 0, duration: dur, easing: Easing.inOut(Easing.sin), useNativeDriver: native }),
+    ])).start();
+  }, []);
+  const id = 'ray' + x;
+  return (
+    <Animated.View pointerEvents="none" style={{ position: 'absolute', left: x - w / 2, top: -40, width: w, height: 520, opacity: t.interpolate({ inputRange: [0, 1], outputRange: [0.35, 1] }),
+      transform: [{ translateY: -260 }, { rotate: `${rot}deg` }, { translateY: 260 }] }}>
+      <Svg width={w} height={520}>
+        <Defs><LinearGradient id={id} x1="0" y1="0" x2="0" y2="1"><Stop offset="0" stopColor={C.ray} stopOpacity="0.28" /><Stop offset="0.8" stopColor={C.ray} stopOpacity="0" /></LinearGradient></Defs>
+        <Rect x={w * 0.15} width={w * 0.7} height={520} rx={w * 0.35} fill={`url(#${id})`} />
+      </Svg>
+    </Animated.View>
+  );
+}
+// Tiny sparks of light floating upward.
+function Mote({ x, size, dur, delay }) {
+  const t = useRef(new Animated.Value(0)).current;
+  useEffect(() => {
+    const run = () => { t.setValue(0); Animated.timing(t, { toValue: 1, duration: dur, easing: Easing.linear, useNativeDriver: native }).start(({ finished }) => finished && run()); };
+    const id = setTimeout(run, delay); return () => clearTimeout(id);
+  }, []);
+  return <Animated.View pointerEvents="none" style={{ position: 'absolute', left: x, top: 520, width: size, height: size, borderRadius: size, backgroundColor: C.ray,
+    shadowColor: C.glow[0], shadowOpacity: 1, shadowRadius: 6,
+    opacity: t.interpolate({ inputRange: [0, 0.15, 0.7, 1], outputRange: [0, 1, 0.8, 0] }),
+    transform: [{ translateY: t.interpolate({ inputRange: [0, 1], outputRange: [0, -500] }) }, { translateX: t.interpolate({ inputRange: [0, 1], outputRange: [0, 20] }) }] }} />;
+}
+const MOTES = Array.from({ length: 18 }, (_, i) => ({ x: (i * 97) % 100 / 100, size: 2 + (i % 3), dur: 8000 + (i * 1300) % 6000, delay: (i * 700) % 9000 }));
 
 const hash = (s) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
 const dayKey = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
@@ -65,24 +99,30 @@ export default function DailyHero({ top }) {
   return (
     <View>
       <View pointerEvents="none" style={{ position: 'absolute', left: 0, right: 0, top: 0, height: 560, overflow: 'hidden' }}>
-        <Blob color={dark ? '#78AA8C' : '#8CC8A5'} opacity={dark ? 0.7 : 0.55} size={w * 0.95} x={-w * 0.12} y={60} dx={36} dy={26} dur={7000} />
-        <Blob color={dark ? '#6E73BE' : '#969BE1'} opacity={dark ? 0.65 : 0.5} size={w * 0.95} x={w * 0.22} y={150} dx={-44} dy={-18} dur={8500} />
-        <Blob color="#E6C17A" opacity={dark ? 0.3 : 0.35} size={w * 0.7} x={w * 0.12} y={40} dx={18} dy={-34} dur={5500} />
+        <Blob color={C.glow[0]} opacity={0.95} size={w * 1.05} x={-w * 0.2} y={0} dx={36} dy={26} dur={7000} />
+        <Blob color={C.glow[1]} opacity={dark ? 0.75 : 0.8} size={w * 0.95} x={w * 0.3} y={110} dx={-44} dy={-18} dur={8500} />
+        <Blob color={C.glow[2]} opacity={0.85} size={w * 0.75} x={w * 0.05} y={220} dx={24} dy={-24} dur={6000} />
+        {[[0.44, 40, -18, 3500], [0.5, 24, -4, 4500], [0.56, 50, 10, 4000], [0.63, 20, 24, 5000]].map(([x, rw, r, du]) => <Ray key={x} x={w * x} w={rw} rot={r} dur={du} />)}
+        {MOTES.map((m, i) => <Mote key={i} x={m.x * w} size={m.size} dur={m.dur} delay={m.delay} />)}
+        <Svg width="100%" height={200} style={{ position: 'absolute', left: 0, bottom: 0 }} preserveAspectRatio="none" viewBox="0 0 10 10">
+          <Defs><LinearGradient id="herofade" x1="0" y1="0" x2="0" y2="1"><Stop offset="0" stopColor={C.bg} stopOpacity="0" /><Stop offset="1" stopColor={C.bg} stopOpacity="1" /></LinearGradient></Defs>
+          <Rect width="10" height="10" fill="url(#herofade)" />
+        </Svg>
       </View>
       {top}
       <View style={{ height: 190 }} />
       <Animated.View style={[{ alignItems: 'center', paddingHorizontal: 24 }, fade(0)]}>
-        <Text style={[T.eyebrow, { color: C.muted }]}>{date}</Text>
-        <Text style={{ fontFamily: F.display, fontSize: 34, color: C.text, marginTop: 10, textAlign: 'center' }}>Assalamu Alaikum{name ? `, ${name}` : ''}</Text>
-        <Text style={[T.muted, { marginTop: 8, textAlign: 'center', fontSize: 15 }]}>{lineFor(now.getHours())}</Text>
+        <Text style={[T.eyebrow, { color: 'rgba(255,255,255,0.85)' }]}>{date}</Text>
+        <Text style={{ fontFamily: F.display, fontSize: 34, color: '#FFFFFF', marginTop: 10, textAlign: 'center' }}>Assalamu Alaikum{name ? `, ${name}` : ''}</Text>
+        <Text style={[T.muted, { marginTop: 8, textAlign: 'center', fontSize: 15, color: 'rgba(255,255,255,0.88)' }]}>{lineFor(now.getHours())}</Text>
       </Animated.View>
       {ayah && (
-        <Animated.View style={[st.card, { backgroundColor: dark ? 'rgba(23,22,31,0.78)' : 'rgba(255,255,255,0.82)' }, fade(10)]}>
+        <Animated.View style={[st.card, { backgroundColor: C.card }, fade(10)]}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
             <Text style={[T.eyebrow, { color: C.gold }]}>Ayah for today</Text>
             <Text style={[T.small, { color: C.muted }]}>{ayah.ref}</Text>
           </View>
-          <Text style={{ fontFamily: F.arabic, fontSize: 26, lineHeight: 50, color: C.gold, textAlign: 'center', marginTop: 14, writingDirection: 'rtl' }}>{ayah.arabic}</Text>
+          <Text style={{ fontFamily: F.arabic, fontSize: 26, lineHeight: 50, color: C.text, textAlign: 'center', marginTop: 14, writingDirection: 'rtl' }}>{ayah.arabic}</Text>
           <Text style={{ fontFamily: F.display, fontSize: 17, lineHeight: 26, color: C.text, textAlign: 'center', marginTop: 10 }}>“{ayah.english}”</Text>
           <View style={{ flexDirection: 'row', justifyContent: 'center', gap: 10, marginTop: 18 }}>
             <Pressable onPress={listen} style={st.primary} accessibilityRole="button"><PlayIcon size={13} color={C.onGold} /><Text style={{ fontFamily: F.semi, color: C.onGold, fontSize: 14 }}>Hear it recited</Text></Pressable>
@@ -95,7 +135,8 @@ export default function DailyHero({ top }) {
   );
 }
 const st = StyleSheet.create({
-  card: { marginHorizontal: 20, marginTop: 26, borderRadius: 24, padding: 20, borderWidth: 1, borderColor: C.line },
+  card: { marginHorizontal: 20, marginTop: 26, borderRadius: 26, padding: 20, borderWidth: 1, borderColor: C.cardLine,
+    ...(Platform.OS === 'web' ? { backdropFilter: 'blur(22px)', WebkitBackdropFilter: 'blur(22px)' } : null) },
   primary: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: C.gold, borderRadius: 999, paddingVertical: 11, paddingHorizontal: 18 },
-  ghost: { borderWidth: 1, borderColor: C.line, borderRadius: 999, paddingVertical: 11, paddingHorizontal: 16 },
+  ghost: { borderWidth: 1, borderColor: C.line, backgroundColor: C.card, borderRadius: 999, paddingVertical: 11, paddingHorizontal: 16 },
 });
