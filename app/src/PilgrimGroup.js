@@ -9,9 +9,9 @@ import { usePosition, distance, bearing, KAABA } from './umrahTrack';
 import { Image } from 'react-native';
 
 // The painted map is drawn over the real OpenStreetMap plan: this is the area it covers.
-const MAP = { lat: 21.4225165, lng: 39.8262, span: 0.0062, img: require('../assets/haram-map.jpg') };
+export const MAP = { lat: 21.4225165, lng: 39.8262, span: 0.0062, img: require('../assets/haram-map.jpg') };
 const onMap = (p) => { const f = mapXY(p); return f.x > 0.02 && f.x < 0.98 && f.y > 0.02 && f.y < 0.98; };
-function mapXY(p) { return { x: 0.5 + ((p.lng - MAP.lng) * Math.cos((MAP.lat * Math.PI) / 180)) / MAP.span, y: 0.5 + (MAP.lat - p.lat) / MAP.span }; }
+export function mapXY(p) { return { x: 0.5 + ((p.lng - MAP.lng) * Math.cos((MAP.lat * Math.PI) / 180)) / MAP.span, y: 0.5 + (MAP.lat - p.lat) / MAP.span }; }
 const TEST_START = { lat: 21.42252, lng: 39.82648 }; // beside the Black Stone corner
 
 // Group finder: live, private, temporary. Uses Supabase Realtime presence, so nothing is stored in a
@@ -93,26 +93,52 @@ export function useGroup(user, step) {
   };
 }
 
-function HaramMap({ members, me, pos, meet }) {
+const PLACES = require('./haram-places.json');
+const short = (n) => { const m = n.match(/(\d+)/); return m ? `Gate ${m[1]}` : n.replace(/ Gate$/, ''); };
+function HaramMap({ members, me, pos, meet, onPick }) {
   const [w, setW] = useState(0);
+  const [z, setZ] = useState(1.6);
+  const [follow, setFollow] = useState(true);
+  const k = mapXY({ lat: 21.4225371, lng: 39.8261095 });
+  const c = follow && pos && onMap(pos) ? mapXY(pos) : k;
+  const X = (p) => { const f = mapXY(p); return { x: (f.x - c.x) * w * z + w / 2, y: (f.y - c.y) * w * z + w / 2 }; };
   const list = Object.values(members).filter((m) => m.id !== me && m.lat && onMap(m));
   const pin = (p, color, label, key, faded) => {
-    const f = mapXY(p);
+    const q = X(p);
     return (
-      <View key={key} pointerEvents="none" style={{ position: 'absolute', left: f.x * w - 40, top: f.y * w - 34, width: 80, alignItems: 'center', opacity: faded ? 0.5 : 1 }}>
+      <View key={key} pointerEvents="none" style={{ position: 'absolute', left: q.x - 40, top: q.y - 34, width: 80, alignItems: 'center', opacity: faded ? 0.5 : 1 }}>
         <Text numberOfLines={1} style={{ fontFamily: F.semi, fontSize: 11, color: '#fff', textShadowColor: '#000', textShadowRadius: 4 }}>{label}</Text>
         <View style={{ width: 18, height: 18, borderRadius: 9, backgroundColor: color, borderWidth: 2.5, borderColor: '#fff', marginTop: 3 }} />
       </View>
     );
   };
+  const place = (p, i) => {
+    const q = X(p); if (q.x < -60 || q.y < -20 || q.x > w + 60 || q.y > w + 20) return null;
+    const isWc = p.kind === 'wc', hill = p.kind === 'hill';
+    if (isWc && z < 2) return null;
+    const label = hill ? p.name : isWc ? (z >= 3 ? p.name : 'WC') : z >= 3 ? p.name : short(p.name);
+    return (
+      <Pressable key={i} onPress={() => onPick?.(p.name)} style={{ position: 'absolute', left: q.x - 60, top: q.y - 10, width: 120, alignItems: 'center' }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, paddingVertical: 2, paddingHorizontal: 6, borderRadius: 8, backgroundColor: hill ? 'rgba(246,231,176,0.92)' : isWc ? 'rgba(63,191,138,0.9)' : 'rgba(10,10,15,0.75)', borderWidth: hill || isWc ? 0 : 1, borderColor: 'rgba(246,231,176,0.6)' }}>
+          <Text numberOfLines={1} style={{ fontFamily: F.semi, fontSize: z >= 3 ? 10.5 : 9.5, color: hill ? '#14110B' : '#fff' }}>{isWc ? '🚻 ' : ''}{label}</Text>
+        </View>
+      </Pressable>
+    );
+  };
+  const btn = (t, f, lbl) => <Pressable onPress={f} accessibilityLabel={lbl} style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: 'rgba(10,10,15,0.7)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.2)', alignItems: 'center', justifyContent: 'center' }}><Text style={{ color: '#fff', fontSize: 20, fontFamily: F.semi }}>{t}</Text></Pressable>;
   return (
-    <View onLayout={(e) => setW(e.nativeEvent.layout.width)} style={{ width: '100%', aspectRatio: 1, borderRadius: 20, overflow: 'hidden', backgroundColor: '#0d1526' }}>
-      <Image source={MAP.img} style={{ width: '100%', height: '100%' }} resizeMode="cover" />
+    <View onLayout={(e) => setW(e.nativeEvent.layout.width)} style={{ width: '100%', aspectRatio: 0.9, borderRadius: 20, overflow: 'hidden', backgroundColor: '#0d1526' }}>
+      {w > 0 && <Image source={MAP.img} style={{ position: 'absolute', width: w * z, height: w * z, left: w / 2 - c.x * w * z, top: w / 2 - c.y * w * z }} />}
+      {w > 0 && PLACES.map(place)}
       {w > 0 && list.map((m) => pin(m, m.color, m.name, m.id, !fresh(m)))}
       {w > 0 && pos && onMap(pos) && pin(pos, '#7FA4FF', 'You', 'me')}
-      {meet ? <View style={{ position: 'absolute', left: 10, top: 10, paddingVertical: 5, paddingHorizontal: 10, borderRadius: 99, backgroundColor: 'rgba(0,0,0,0.6)' }}><Text style={{ fontFamily: F.medium, fontSize: 11.5, color: '#fff' }}>Meet: {meet}</Text></View> : null}
-      <View style={{ position: 'absolute', right: 10, bottom: 10, paddingVertical: 4, paddingHorizontal: 8, borderRadius: 99, backgroundColor: 'rgba(0,0,0,0.6)' }}><Text style={{ fontFamily: F.semi, fontSize: 11, color: '#fff' }}>N ↑</Text></View>
-      <Text style={{ position: 'absolute', left: 10, bottom: 8, fontSize: 9, color: 'rgba(255,255,255,0.6)' }}>Map data © OpenStreetMap contributors</Text>
+      {meet ? <View style={{ position: 'absolute', left: 10, top: 10, paddingVertical: 5, paddingHorizontal: 10, borderRadius: 99, backgroundColor: 'rgba(0,0,0,0.65)' }}><Text style={{ fontFamily: F.medium, fontSize: 11.5, color: '#fff' }}>📍 Meet: {meet}</Text></View> : null}
+      <View style={{ position: 'absolute', right: 10, top: 10, gap: 8 }}>
+        {btn('+', () => setZ((v) => Math.min(6, v * 1.5)), 'Zoom in')}
+        {btn('−', () => setZ((v) => Math.max(1, v / 1.5)), 'Zoom out')}
+        {btn(follow ? '◎' : '◉', () => setFollow((f) => !f), follow ? 'Centre on the Kaaba' : 'Centre on me')}
+      </View>
+      <Text style={{ position: 'absolute', left: 10, bottom: 8, fontSize: 9, color: 'rgba(255,255,255,0.7)' }}>Tap a gate or WC to make it the meeting point · © OpenStreetMap</Text>
     </View>
   );
 }
@@ -172,7 +198,7 @@ export default function GroupScreen({ G, header, Card, Pill, user }) {
         </Card></Pressable>
       )}
       {(() => { const inHaram = (G.pos && onMap(G.pos)) || others.some((m) => m.lat && onMap(m)); const meet = G.g.meet || Object.values(G.members).find((m) => m.meet)?.meet;
-        return inHaram ? <HaramMap members={G.members} me={G.me} pos={G.g.share ? G.pos : null} meet={meet} />
+        return inHaram ? <HaramMap members={G.members} me={G.me} pos={G.g.share ? G.pos : null} meet={meet} onPick={(n) => G.setMeet(n)} />
           : <Card style={{ padding: 8 }}><Radar members={G.members} me={G.me} pos={G.g.share ? G.pos : null} /><Text style={[T.muted, { fontSize: 12, textAlign: 'center', marginBottom: 6 }]}>The Haram map appears when you're in Makkah, or turn on Test below.</Text></Card>; })()}
       <Pressable onPress={() => G.setTest(!G.g.test)} style={[st.chip, { marginTop: 10, alignSelf: 'flex-start', flexDirection: 'row', gap: 8, alignItems: 'center' }, G.g.test && { backgroundColor: C.gold }]} accessibilityRole="switch" accessibilityState={{ checked: !!G.g.test }}>
         <Text style={[st.chipTxt, G.g.test && { color: C.onGold }]}>{G.g.test ? '✓ Test: you are placed at the Haram' : 'Test: place me at the Haram'}</Text>

@@ -6,7 +6,8 @@ import { C, F } from '../theme';
 import { T, Icon, Button } from '../ui';
 import { FadeIn } from '../motion';
 import { usePosition, useTawafSweep, distance, KAABA, SAFA, MARWA } from '../umrahTrack';
-import GroupScreen, { useGroup } from '../PilgrimGroup';
+import GroupScreen, { useGroup, MAP, mapXY } from '../PilgrimGroup';
+import { Image } from 'react-native';
 
 // Pilgrim's Guide (Umrah). Locked to early-access emails until release.
 export const EARLY_ACCESS = ['imranjiffry96@gmail.com', 'hello.saraanam@gmail.com'];
@@ -67,6 +68,40 @@ function Locked({ nav, user }) {
   );
 }
 
+/* ---------- Tawaf map (zoomed painted map + progress ring) ---------- */
+const KAABA_MAP = { lat: 21.4225371, lng: 39.8261095 };
+function TawafMap({ round, phase, frac, pos, centre }) {
+  const S = 300, Z = 4.2, k = mapXY(KAABA_MAP);
+  const r = 112, len = 2 * Math.PI * r;
+  const part = frac != null ? Math.min(1, frac) : phase === 'dua' ? 0.4 : phase === 'rabbana' ? 0.74 : 1;
+  // In practice mode your walk around the chosen centre is shown around the Kaaba.
+  const me = pos ? (centre && centre !== KAABA ? { lat: KAABA_MAP.lat + (pos.lat - centre.lat), lng: KAABA_MAP.lng + (pos.lng - centre.lng) } : pos) : null;
+  const m = me ? mapXY(me) : null;
+  const mx = m ? S / 2 + (m.x - k.x) * S * Z : 0, my = m ? S / 2 + (m.y - k.y) * S * Z : 0;
+  const inside = m && mx > 8 && mx < S - 8 && my > 8 && my < S - 8;
+  return (
+    <View style={{ alignItems: 'center', marginTop: 4 }}>
+      <View style={{ width: S, height: S, borderRadius: S / 2, overflow: 'hidden', backgroundColor: '#0d1526' }}>
+        <Image source={MAP.img} style={{ position: 'absolute', width: S * Z, height: S * Z, left: S / 2 - k.x * S * Z, top: S / 2 - k.y * S * Z }} />
+        <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(10,10,15,0.25)' }]} />
+        <Svg width={S} height={S} viewBox={`0 0 ${S} ${S}`} style={StyleSheet.absoluteFill}>
+          <Circle cx={S / 2} cy={S / 2} r={r} stroke="rgba(10,10,15,0.55)" strokeWidth={12} fill="none" />
+          <Circle cx={S / 2} cy={S / 2} r={r} stroke={C.gold} strokeWidth={10} fill="none" strokeLinecap="round" strokeDasharray={`${len * part} ${len}`} transform={`translate(0,${S}) scale(1,-1)`} />
+          <Circle cx={S / 2 + r} cy={S / 2} r={8} fill="#3FBF8A" stroke="#fff" strokeWidth={2} />
+          <Circle cx={S / 2} cy={S / 2 + r} r={7} fill="#7FA4FF" stroke="#fff" strokeWidth={2} />
+          {inside && <><Circle cx={mx} cy={my} r={14} fill="rgba(127,164,255,0.3)" /><Circle cx={mx} cy={my} r={7} fill="#fff" stroke="#7FA4FF" strokeWidth={3} /></>}
+        </Svg>
+      </View>
+      <View style={{ flexDirection: 'row', gap: 14, marginTop: 8 }}>
+        <Text style={st.legend}><Text style={{ color: '#3FBF8A' }}>●</Text> Black Stone</Text>
+        <Text style={st.legend}><Text style={{ color: '#7FA4FF' }}>●</Text> Yemeni Corner</Text>
+        {inside && <Text style={st.legend}><Text style={{ color: '#fff' }}>●</Text> You</Text>}
+      </View>
+      <Text style={st.big}>{round}<Text style={{ fontSize: 20, color: C.muted }}> / 7</Text></Text>
+    </View>
+  );
+}
+
 /* ---------- Tawaf ring ---------- */
 function Ring({ round, phase, frac }) {
   const r = 96, len = 2 * Math.PI * r;
@@ -104,8 +139,8 @@ function AutoPanel({ s, set, pos, err, centre, kind, onReset, toTarget, toward }
       </View>
       {s.auto && (
         <View style={{ marginTop: 10 }}>
-          {kind === 'tawaf' && pos && <Text style={[T.muted, { fontSize: 12.5 }]}>{practice?.centre ? 'Practice mode' : 'Haram mode'} · {Math.round(distance(centre, pos))} m from the {practice?.centre ? 'centre you set' : 'Kaaba'}</Text>}
-          {kind === 'sai' && toTarget != null && <Text style={[T.muted, { fontSize: 12.5 }]}>{practice?.safa ? 'Practice mode' : 'Haram mode'} · {Math.round(toTarget)} m to {toward}</Text>}
+          {kind === 'tawaf' && pos && <Text style={[T.muted, { fontSize: 12.5 }]}>{practice?.centre ? 'Practice mode' : 'Haram mode'} · {(() => { const d = distance(centre, pos); return d >= 1000 ? `${(d / 1000).toFixed(0)} km` : `${Math.round(d)} m`; })()} from the {practice?.centre ? 'centre you set' : 'Kaaba'}</Text>}
+          {kind === 'sai' && toTarget != null && <Text style={[T.muted, { fontSize: 12.5 }]}>{practice?.safa ? 'Practice mode' : 'Haram mode'} · {toTarget >= 1000 ? `${(toTarget / 1000).toFixed(0)} km` : `${Math.round(toTarget)} m`} to {toward}</Text>}
           {kind === 'tawaf' && <Text style={[T.muted, { fontSize: 12, marginTop: 4 }]}>Turn Auto on while you stand on the Black Stone line, then walk with the Kaaba on your left.</Text>}
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 8 }}>
             {kind === 'tawaf' && <Pressable onPress={onReset} style={st.chip}><Text style={st.chipTxt}>I'm on the Black Stone line</Text></Pressable>}
@@ -233,7 +268,7 @@ function Guide({ user }) {
     return (
       <ScrollView contentContainerStyle={st.page}>
         {header('Tawaf', `Round ${s.round} of 7 · Kaaba on your left`)}
-        <Ring round={s.round} phase={s.phase} frac={s.auto && s.phase !== 'stone' ? sweep.swept / 360 : null} />
+        <TawafMap round={s.round} phase={s.phase} frac={s.auto && s.phase !== 'stone' ? sweep.swept / 360 : null} pos={s.auto ? pos : null} centre={centre} />
         <AutoPanel s={s} set={set} pos={pos} err={gpsErr} centre={centre} kind="tawaf" onReset={() => sweep.reset(0)} />
         <Text style={st.phase}>{s.phase === 'dua' ? "Black Stone → Yemeni Corner · your du'as" : s.phase === 'rabbana' ? 'Yemeni Corner → Black Stone' : 'At the Black Stone line'}</Text>
         {s.round <= 3 && s.phase !== 'stone' && <Text style={[T.muted, { textAlign: 'center', fontSize: 12.5, marginTop: 4 }]}>Men: walk briskly with short steps (raml) in rounds 1–3</Text>}
@@ -409,6 +444,7 @@ const st = StyleSheet.create({
   smallPill: { height: 38, borderRadius: 19, paddingHorizontal: 14 },
   round: { width: 58, height: 52, borderRadius: 26, backgroundColor: C.card, borderWidth: 1, borderColor: C.cardLine, alignItems: 'center', justifyContent: 'center' },
   roundTxt: { fontFamily: F.semi, fontSize: 17, color: C.text },
+  legend: { fontFamily: F.medium, fontSize: 12, color: C.muted },
   big: { fontFamily: F.display, fontSize: 46, color: C.text, marginTop: -8 },
   phase: { fontFamily: F.medium, fontSize: 13.5, color: C.gold, textAlign: 'center', marginTop: 4 },
   duaText: { fontFamily: F.semi, fontSize: 19, lineHeight: 25, color: C.text },
