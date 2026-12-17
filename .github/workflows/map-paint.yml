@@ -1,0 +1,13 @@
+name: Paint map
+on: workflow_dispatch
+permissions: { contents: write }
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests pillow && python scripts/map_paint.py
+        env: { OPENAI_API_KEY: '${{ secrets.OPENAI_API_KEY }}' }
+      - run: |
+          git config user.name map; git config user.email actions@github.com
+          git add design-assets && git commit -m "Painted Haram map" && git pull --rebase && git push
