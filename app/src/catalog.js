@@ -117,7 +117,7 @@ export function seerahTrack(season, ep) {
   return {
     key: `seerah-s${season.season}-${ep.id}`, kind: 'seerah', season: season.season, epId: ep.id,
     title: ep.title, subtitle: `The Seerah · Season ${season.season} · ${ep.label}`,
-    url: `${AUDIO_BASE}/seerah/s${season.season}/${ep.id}.mp3`, cover: slideUri(season.season, ep.id, 1),
+    url: `${AUDIO_BASE}/seerah/s${season.season}/${ep.id}.mp3${ep.v ? `?v=${ep.v}` : ''}`, cover: slideUri(season.season, ep.id, 1),
     slides: (ep.slides || []).map((sl) => ({ at: sl.at, source: slideUri(season.season, ep.id, sl.n) })), ayahs: [],
   };
 }

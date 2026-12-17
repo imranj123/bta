@@ -16,7 +16,10 @@ for f in sorted(glob.glob("content/seerah/s*.json")):
     c = json.load(open(f))
     for e in c["episodes"]:
         script = e.pop("script", "")
-        e["hasAudio"] = os.path.exists(f"public/audio/seerah/s{c['season']}/{e['id']}.mp3")
+        mp3 = f"public/audio/seerah/s{c['season']}/{e['id']}.mp3"
+        e["hasAudio"] = os.path.exists(mp3)
+        e.pop("revoice", None)
+        if e["hasAudio"]: e["v"] = os.path.getsize(mp3)  # changes when an episode is re-voiced, so players fetch the new file
         # Each slide starts where its phrase falls in the script (as a fraction of the episode).
         e["slides"] = [{"n": sl["n"], "at": round(max(0, script.find(sl["from"])) / max(1, len(script)), 4)} for sl in e.get("slides", [])]
     seerah.append(c)
