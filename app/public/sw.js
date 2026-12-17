@@ -1,5 +1,5 @@
 // Beyond the Ayah service worker: makes the app installable and keeps it opening offline.
-const V = 'bta-v2';
+const V = 'bta-v3';
 self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(V).then((c) => c.addAll(['/app/', '/app/manifest.json']).catch(() => {}))); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== V).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', (e) => {
@@ -12,5 +12,5 @@ self.addEventListener('fetch', (e) => {
   }
   const isStatic = u.pathname.startsWith('/app/_expo/') || u.pathname.startsWith('/app/assets/') || u.pathname.startsWith('/app/icons/') || /\/art\/.*\.(jpg|png|webp)$/.test(u.pathname) || u.hostname.includes('fonts.g');
   if (!isStatic) return;
-  e.respondWith(caches.match(r).then((hit) => hit || fetch(r).then((res) => { if (res.ok || res.type === 'opaque') { const cp = res.clone(); caches.open(V).then((c) => c.put(r, cp)); } return res; })));
+  e.respondWith(caches.match(r).then((hit) => hit || fetch(r).then((res) => { if (res.ok) { const cp = res.clone(); caches.open(V).then((c) => c.put(r, cp)); } return res; })));
 });
