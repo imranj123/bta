@@ -5,6 +5,8 @@ import Svg, { Circle, Rect, G } from 'react-native-svg';
 import { C, F } from '../theme';
 import { T, Icon, Button } from '../ui';
 import { FadeIn } from '../motion';
+import { usePosition, useTawafSweep, distance, KAABA, SAFA, MARWA } from '../umrahTrack';
+import GroupScreen, { useGroup } from '../PilgrimGroup';
 
 // Pilgrim's Guide (Umrah). Locked to early-access emails until release.
 export const EARLY_ACCESS = ['imranjiffry96@gmail.com'];
@@ -66,9 +68,9 @@ function Locked({ nav, user }) {
 }
 
 /* ---------- Tawaf ring ---------- */
-function Ring({ round, phase }) {
+function Ring({ round, phase, frac }) {
   const r = 96, len = 2 * Math.PI * r;
-  const part = phase === 'dua' ? 0.4 : phase === 'rabbana' ? 0.74 : 1;
+  const part = frac != null ? Math.min(1, frac) : phase === 'dua' ? 0.4 : phase === 'rabbana' ? 0.74 : 1;
   const done = Math.min(1, part);
   return (
     <View style={{ alignItems: 'center', marginTop: 6 }}>
@@ -86,15 +88,77 @@ function Ring({ round, phase }) {
   );
 }
 
+/* ---------- Auto (GPS) panel ---------- */
+function AutoPanel({ s, set, pos, err, centre, kind, onReset, toTarget, toward }) {
+  const practice = s.practice || null;
+  const acc = pos ? Math.round(pos.acc) : null;
+  const quality = acc == null ? 'Waiting for GPS…' : acc <= 15 ? `GPS good (±${acc} m)` : acc <= 35 ? `GPS fair (±${acc} m)` : `GPS weak (±${acc} m)`;
+  const qColor = acc == null ? C.faint : acc <= 15 ? '#3FBF8A' : acc <= 35 ? '#E9B949' : '#E5484D';
+  return (
+    <View style={[st.card, { marginTop: 4, marginBottom: 10, paddingVertical: 12 }]}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+        <View style={{ flex: 1 }}><Text style={{ fontFamily: F.semi, color: C.text, fontSize: 14.5 }}>Auto (beta)</Text>
+          <Text style={{ fontFamily: F.body, color: s.auto ? qColor : C.muted, fontSize: 12.5 }}>{!s.auto ? 'Counts using GPS. Keep the app open.' : err || quality}</Text></View>
+        <Pressable onPress={() => { set({ auto: !s.auto }); onReset?.(); }} style={[st.toggle, s.auto && { backgroundColor: C.gold }]} accessibilityRole="switch" accessibilityState={{ checked: !!s.auto }}>
+          <View style={[st.knob, s.auto && { marginLeft: 20 }]} /></Pressable>
+      </View>
+      {s.auto && (
+        <View style={{ marginTop: 10 }}>
+          {kind === 'tawaf' && pos && <Text style={[T.muted, { fontSize: 12.5 }]}>{practice?.centre ? 'Practice mode' : 'Haram mode'} · {Math.round(distance(centre, pos))} m from the {practice?.centre ? 'centre you set' : 'Kaaba'}</Text>}
+          {kind === 'sai' && toTarget != null && <Text style={[T.muted, { fontSize: 12.5 }]}>{practice?.safa ? 'Practice mode' : 'Haram mode'} · {Math.round(toTarget)} m to {toward}</Text>}
+          {kind === 'tawaf' && <Text style={[T.muted, { fontSize: 12, marginTop: 4 }]}>Turn Auto on while you stand on the Black Stone line, then walk with the Kaaba on your left.</Text>}
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 8 }}>
+            {kind === 'tawaf' && <Pressable onPress={onReset} style={st.chip}><Text style={st.chipTxt}>I'm on the Black Stone line</Text></Pressable>}
+            {kind === 'tawaf' && pos && <Pressable onPress={() => { set({ practice: { ...practice, centre: { lat: pos.lat, lng: pos.lng } } }); onReset?.(); }} style={st.chip}><Text style={st.chipTxt}>Practice: centre here</Text></Pressable>}
+            {kind === 'sai' && pos && <Pressable onPress={() => set({ practice: { ...practice, safa: { lat: pos.lat, lng: pos.lng } } })} style={st.chip}><Text style={st.chipTxt}>Practice: Safa here</Text></Pressable>}
+            {kind === 'sai' && pos && <Pressable onPress={() => set({ practice: { ...practice, marwa: { lat: pos.lat, lng: pos.lng } } })} style={st.chip}><Text style={st.chipTxt}>Practice: Marwa here</Text></Pressable>}
+            {practice && <Pressable onPress={() => { set({ practice: null }); onReset?.(); }} style={st.chip}><Text style={st.chipTxt}>Use the real Haram</Text></Pressable>}
+          </View>
+        </View>
+      )}
+    </View>
+  );
+}
+
 /* ---------- The guide ---------- */
 export default function Pilgrim({ nav, user }) {
   if (!hasAccess(user)) return <Locked nav={nav} user={user} />;
-  return <Guide />;
+  return <Guide user={user} />;
 }
 
-function Guide() {
+function Guide({ user }) {
   const [s, setS] = useState(null);
   const audio = useAudio();
+  const stepLabel = !s ? '' : s.step === 'tawaf' ? `Tawaf · round ${s.round}` : s.step === 'sai' ? `Sa'i · lap ${s.lap}` : s.step === 'maqam' ? 'Praying at Maqam Ibrahim' : s.step === 'hair' ? 'Finished Umrah' : 'Getting ready';
+  const G = useGroup(user, stepLabel);
+  const tracking = !!s?.auto && (s.step === 'tawaf' || s.step === 'sai');
+  const { pos, error: gpsErr } = usePosition(tracking);
+  const centre = s?.practice?.centre || KAABA;
+  const sweep = useTawafSweep(pos, centre, !!s?.auto && s?.step === 'tawaf' && s?.phase !== 'stone');
+  const lastStone = useRef(0);
+  // Auto Tawaf: Yemeni Corner at 270 degrees, Black Stone at 360.
+  useEffect(() => {
+    if (!s?.auto || s.step !== 'tawaf') return;
+    if (s.phase === 'dua' && sweep.swept >= 265) { vib(); set({ phase: 'rabbana' }); }
+    if (s.phase === 'rabbana' && sweep.swept >= 350) { vib(400); lastStone.current = Date.now(); sweep.reset(0); set({ phase: 'stone' }); }
+  }, [sweep.swept]);
+  useEffect(() => {
+    if (!s?.auto || s.step !== 'tawaf' || s.phase !== 'stone') return;
+    const id = setTimeout(() => { if (s.round >= 7) set({ step: 'maqam', phase: 'dua' }); else set({ round: s.round + 1, phase: 'dua' }); }, 9000);
+    return () => clearTimeout(id);
+  }, [s?.phase, s?.auto, s?.step]);
+  // Auto Sa'i: arriving near the next hill counts the lap.
+  const safa = s?.practice?.safa || SAFA, marwa = s?.practice?.marwa || MARWA;
+  const target = s?.step === 'sai' ? (s.lap % 2 === 1 ? marwa : safa) : null;
+  const toTarget = pos && target ? distance(pos, target) : null;
+  const arrived = useRef(0);
+  useEffect(() => {
+    if (!s?.auto || s.step !== 'sai' || toTarget == null) return;
+    if (toTarget < 20 + Math.min(pos.acc || 0, 25) && Date.now() - arrived.current > 30000) {
+      arrived.current = Date.now(); vib(400);
+      if (s.lap >= 7) set({ step: 'hair' }); else set({ lap: s.lap + 1 });
+    }
+  }, [pos?.t]);
   useEffect(() => { AsyncStorage.getItem(KEY).then((v) => setS({ step: 'home', checks: {}, duas: [], round: 1, phase: 'dua', lap: 1, atHill: false, ...(JSON.parse(v || '{}')) })).catch(() => setS({ step: 'home', checks: {}, duas: [], round: 1, phase: 'dua', lap: 1 })); }, []);
   const set = (patch) => setS((o) => { const n = { ...o, ...patch }; AsyncStorage.setItem(KEY, JSON.stringify(n)).catch(() => {}); return n; });
   useEffect(() => { if (s?.step === 'tawaf' && s.phase === 'rabbana') audio.play(RABBANA_AUDIO, true); else audio.stop(); }, [s?.step, s?.phase]);
@@ -109,7 +173,11 @@ function Guide() {
   };
   const back = (step) => <Pressable onPress={() => set({ step })} style={st.back} accessibilityLabel="Back"><Icon name="back" size={20} /></Pressable>;
   const header = (title, sub, to = 'home') => (
-    <View style={st.header}>{back(to)}<View style={{ flex: 1 }}><Text style={st.sub}>{sub}</Text><Text style={st.title}>{title}</Text></View></View>
+    <View>
+      {G.alert && s.step !== 'group' && <Pressable onPress={() => set({ step: 'group' })} style={st.alert}><Text style={{ fontFamily: F.semi, color: '#fff' }}>{G.alert.name} is lost · tap to see where</Text></Pressable>}
+      <View style={st.header}>{back(to)}<View style={{ flex: 1 }}><Text style={st.sub}>{sub}</Text><Text style={st.title}>{title}</Text></View>
+        {G.g && s.step !== 'group' && <Pressable onPress={() => set({ step: 'group' })} style={st.back} accessibilityLabel="Group"><Icon name="user" size={19} /></Pressable>}</View>
+    </View>
   );
 
   /* Home */
@@ -142,15 +210,17 @@ function Guide() {
             <Text style={{ fontSize: 22, color: C.faint }}>›</Text>
           </Card></Pressable>
         ))}
-        <Card style={{ marginTop: 10, opacity: 0.7 }}>
-          <Eyebrow>Group finder</Eyebrow><Text style={st.cardTitle}>Find your family in the Haram</Text>
-          <Text style={[T.muted, { marginTop: 4 }]}>Coming in the next update.</Text>
-        </Card>
+        <Pressable onPress={() => set({ step: 'group' })}><Card style={{ marginTop: 10 }}>
+          <Eyebrow>Group finder</Eyebrow><Text style={st.cardTitle}>{G.g ? `Your group · code ${G.g.code}` : 'Find your family in the Haram'}</Text>
+          <Text style={[T.muted, { marginTop: 4 }]}>{G.g ? `${Object.keys(G.members).length || 1} online · meeting point: ${G.g.meet || 'not set'}` : 'Create or join a private group ›'}</Text>
+        </Card></Pressable>
         <Pill title={s.round > 1 || s.phase !== 'dua' ? `Continue Tawaf · round ${s.round}` : 'Start Tawaf'} onPress={() => set({ step: 'tawaf' })} style={{ marginTop: 18 }} />
         <Text style={[T.muted, { fontSize: 12, marginTop: 14, lineHeight: 18 }]}>A helper, not a ruling. If you're unsure how many rounds you've done, build on the lower number you are sure of. Please check any question with a scholar.</Text>
       </ScrollView>
     );
   }
+
+  if (s.step === 'group') return <GroupScreen G={G} header={header} Card={Card} Pill={Pill} user={user} />;
 
   /* Du'a list */
   if (s.step === 'duas') return <DuaList s={s} set={set} header={header} />;
@@ -163,7 +233,8 @@ function Guide() {
     return (
       <ScrollView contentContainerStyle={st.page}>
         {header('Tawaf', `Round ${s.round} of 7 · Kaaba on your left`)}
-        <Ring round={s.round} phase={s.phase} />
+        <Ring round={s.round} phase={s.phase} frac={s.auto && s.phase !== 'stone' ? sweep.swept / 360 : null} />
+        <AutoPanel s={s} set={set} pos={pos} err={gpsErr} centre={centre} kind="tawaf" onReset={() => sweep.reset(0)} />
         <Text style={st.phase}>{s.phase === 'dua' ? "Black Stone → Yemeni Corner · your du'as" : s.phase === 'rabbana' ? 'Yemeni Corner → Black Stone' : 'At the Black Stone line'}</Text>
         {s.round <= 3 && s.phase !== 'stone' && <Text style={[T.muted, { textAlign: 'center', fontSize: 12.5, marginTop: 4 }]}>Men: walk briskly with short steps (raml) in rounds 1–3</Text>}
 
@@ -243,6 +314,7 @@ function Guide() {
     return (
       <ScrollView contentContainerStyle={st.page}>
         {header("Sa'i", `Lap ${s.lap} of 7`)}
+        <AutoPanel s={s} set={set} pos={pos} err={gpsErr} kind="sai" toTarget={toTarget} toward={s.lap % 2 === 1 ? 'Marwa' : 'Safa'} />
         <Card>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}><Text style={st.cardTitle}>Safa</Text><Text style={st.cardTitle}>Marwa</Text></View>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 14 }}>
@@ -348,5 +420,8 @@ const st = StyleSheet.create({
   input: { fontFamily: F.body, fontSize: 15, color: C.text, minHeight: 60, textAlignVertical: 'top' },
   chip: { paddingVertical: 7, paddingHorizontal: 12, borderRadius: 99, backgroundColor: C.surface2 },
   chipTxt: { fontFamily: F.medium, fontSize: 12.5, color: C.text },
+  alert: { backgroundColor: '#E5484D', borderRadius: 14, padding: 12, marginBottom: 10, alignItems: 'center' },
+  toggle: { width: 46, height: 26, borderRadius: 13, backgroundColor: C.surface2, padding: 3 },
+  knob: { width: 20, height: 20, borderRadius: 10, backgroundColor: '#fff' },
   lockBadge: { width: 64, height: 64, borderRadius: 20, backgroundColor: C.gold, alignItems: 'center', justifyContent: 'center' },
 });
