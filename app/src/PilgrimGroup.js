@@ -22,6 +22,7 @@ export function useGroup(user, step) {
   const [feed, setFeed] = useState([]);
   const [alert, setAlert] = useState(null);
   const ch = useRef(null);
+  const [live, setLive] = useState(0);
   const { pos } = usePosition(!!g?.share);
   const me = user?.id || 'guest';
 
@@ -32,17 +33,24 @@ export function useGroup(user, step) {
     if (!g?.code) return;
     const c = supabase.channel(`umrah-${g.code}`, { config: { presence: { key: me } } });
     c.on('presence', { event: 'sync' }, () => {
-      const st = c.presenceState(); const m = {};
-      Object.entries(st).forEach(([k, arr]) => { m[k] = arr[arr.length - 1]; });
-      setMembers(m);
+      const st = c.presenceState();
+      // Keep people we've seen even if their phone briefly drops off (screen locked, weak signal).
+      setMembers((old) => {
+        const m = {}; Object.entries(old).forEach(([k, v]) => { m[k] = { ...v, online: false }; });
+        Object.entries(st).forEach(([k, arr]) => { m[k] = { ...arr[arr.length - 1], online: true }; });
+        return m;
+      });
     });
     c.on('broadcast', { event: 'msg' }, ({ payload }) => {
       setFeed((f) => [payload, ...f].slice(0, 30));
       if (payload.lost && payload.from !== me) { setAlert(payload); try { Vibration.vibrate([0, 400, 200, 400]); } catch {} }
       if (payload.meet) save({ ...g, meet: payload.meet });
     });
-    c.subscribe((status) => { if (status === 'SUBSCRIBED') ch.current = c; });
-    return () => { supabase.removeChannel(c); ch.current = null; setMembers({}); };
+    c.subscribe((status) => { if (status === 'SUBSCRIBED') { ch.current = c; setLive(Date.now()); } });
+    const wake = () => { if (document.visibilityState === 'visible') setLive(Date.now()); };
+    if (Platform.OS === 'web') document.addEventListener('visibilitychange', wake);
+    const beat = setInterval(() => setLive(Date.now()), 20000);
+    return () => { clearInterval(beat); if (Platform.OS === 'web') document.removeEventListener('visibilitychange', wake); supabase.removeChannel(c); ch.current = null; setMembers({}); };
   }, [g?.code]);
 
   // Publish my state whenever it changes (throttled by GPS updates).
@@ -50,7 +58,7 @@ export function useGroup(user, step) {
     if (!ch.current || !g) return;
     ch.current.track({ id: me, name: g.name, color: g.color, step, t: Date.now(), meet: g.meet || null,
       ...(g.share && pos ? { lat: pos.lat, lng: pos.lng, acc: Math.round(pos.acc) } : {}) }).catch(() => {});
-  }, [ch.current, g?.share, g?.meet, g?.name, step, pos?.t]);
+  }, [live, g?.share, g?.meet, g?.name, step, pos?.t]);
 
   const send = (text, extra = {}) => ch.current?.send({ type: 'broadcast', event: 'msg', payload: { from: me, name: g?.name, text, t: Date.now(), ...extra, ...(pos ? { lat: pos.lat, lng: pos.lng } : {}) } });
   return {
@@ -68,7 +76,8 @@ function Radar({ members, me, pos }) {
   // Map around me: Kaaba and family members placed by distance and direction (up = north).
   const list = Object.values(members).filter((m) => m.id !== me && m.lat);
   const centre = pos || KAABA;
-  const far = Math.max(60, ...list.map((m) => distance(centre, m)), pos ? distance(centre, KAABA) : 0) * 1.15;
+  const kaabaNear = !pos || distance(centre, KAABA) < 3000;
+  const far = Math.max(60, ...list.map((m) => distance(centre, m)), kaabaNear && pos ? distance(centre, KAABA) : 0) * 1.15;
   const place = (p) => { const d = distance(centre, p), b = (bearing(centre, p) * Math.PI) / 180, r = (d / far) * 140; return { x: 160 + r * Math.sin(b), y: 160 - r * Math.cos(b) }; };
   const k = place(KAABA);
   return (
@@ -76,10 +85,10 @@ function Radar({ members, me, pos }) {
       <Circle cx={160} cy={160} r={140} fill="rgba(255,255,255,0.04)" stroke={C.line} />
       <Circle cx={160} cy={160} r={70} fill="none" stroke={C.line} strokeDasharray="3 4" />
       <SvgText x={160} y={14} fill={C.faint} fontSize={11} textAnchor="middle">N</SvgText>
-      <SvgText x={300} y={164} fill={C.faint} fontSize={10} textAnchor="end">{Math.round(far)} m</SvgText>
-      <G transform={`rotate(45 ${k.x} ${k.y})`}><Rect x={k.x - 7} y={k.y - 7} width={14} height={14} fill="#111" stroke="#C9A86A" strokeWidth={1.5} /></G>
+      <SvgText x={300} y={164} fill={C.faint} fontSize={10} textAnchor="end">{far >= 1000 ? `${(far / 1000).toFixed(1)} km` : `${Math.round(far)} m`}</SvgText>
+      {kaabaNear && <G transform={`rotate(45 ${k.x} ${k.y})`}><Rect x={k.x - 7} y={k.y - 7} width={14} height={14} fill="#111" stroke="#C9A86A" strokeWidth={1.5} /></G>}
       {list.map((m) => { const p = place(m); return (
-        <G key={m.id}><Circle cx={p.x} cy={p.y} r={8} fill={m.color} stroke="#fff" strokeWidth={2} />
+        <G key={m.id}><Circle cx={p.x} cy={p.y} r={8} fill={m.color} opacity={m.online === false ? 0.45 : 1} stroke="#fff" strokeWidth={2} />
           <SvgText x={p.x} y={p.y - 13} fill={C.text} fontSize={11} textAnchor="middle">{m.name}</SvgText></G>); })}
       {pos && <G><Circle cx={160} cy={160} r={Math.min(60, (pos.acc / far) * 140)} fill="rgba(127,164,255,0.15)" /><Circle cx={160} cy={160} r={7} fill="#7FA4FF" stroke="#fff" strokeWidth={2} /></G>}
     </Svg>
@@ -110,7 +119,7 @@ export default function GroupScreen({ G, header, Card, Pill, user }) {
   const others = Object.values(G.members).filter((m) => m.id !== G.me);
   return (
     <ScrollView contentContainerStyle={st.page} keyboardShouldPersistTaps="handled">
-      {header('Your group', `Code ${G.g.code} · ${Object.keys(G.members).length || 1} online`)}
+      {header('Your group', `Code ${G.g.code} · ${Object.values(G.members).filter((m) => m.online !== false).length || 1} online`)}
       {G.alert && (
         <Pressable onPress={G.clearAlert}><Card style={{ borderColor: '#E5484D', backgroundColor: 'rgba(229,72,77,0.15)', marginBottom: 12 }}>
           <Text style={st.cardTitle}>{G.alert.name} is lost</Text>
@@ -132,7 +141,7 @@ export default function GroupScreen({ G, header, Card, Pill, user }) {
         <Card key={m.id} style={{ marginTop: 8, flexDirection: 'row', alignItems: 'center', gap: 12 }}>
           <View style={{ width: 14, height: 14, borderRadius: 7, backgroundColor: m.color }} />
           <View style={{ flex: 1 }}><Text style={st.cardTitle}>{m.name}</Text>
-            <Text style={[T.muted, { fontSize: 12.5 }]}>{m.step || 'In the Haram'} · {ago(m.t)}{m.lat && G.pos ? ` · ${Math.round(distance(G.pos, m))} m ${dir(bearing(G.pos, m))}` : m.lat ? '' : ' · location off'}</Text></View>
+            <Text style={[T.muted, { fontSize: 12.5 }]}>{m.online === false ? `Offline · last seen ${ago(m.t)}` : `${m.step || 'In the Haram'} · online`}{m.lat && G.pos ? ` · ${Math.round(distance(G.pos, m))} m ${dir(bearing(G.pos, m))}` : m.lat ? '' : ' · location off'}</Text></View>
         </Card>
       ))}
       <Text style={[T.eyebrow, { marginTop: 16 }]}>Quick messages</Text>
