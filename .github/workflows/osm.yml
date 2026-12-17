@@ -1,0 +1,12 @@
+name: Fetch OSM
+on: workflow_dispatch
+permissions: { contents: write }
+jobs:
+  f:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests && python scripts/fetch_osm.py
+      - run: |
+          git config user.name osm; git config user.email actions@github.com
+          git add design-assets && git commit -m "OSM data for Haram map" && git pull --rebase && git push
