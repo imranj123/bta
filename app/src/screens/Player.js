@@ -13,7 +13,7 @@ import { ease, FadeIn } from '../motion';
 
 export default function Player({ nav }) {
   const p = usePlayer();
-  const { width } = useWindowDimensions();
+  const { width, height } = useWindowDimensions();
   const art_v = useRef(new Animated.Value(p.status.playing ? 1 : 0)).current;
   useEffect(() => {
     Animated.timing(art_v, { toValue: p.status.playing ? 1 : 0, duration: 700, easing: ease, useNativeDriver: false }).start();
@@ -25,6 +25,47 @@ export default function Player({ nav }) {
   const ayahs = (t.ayahs || []).map((n) => s.ayahs.find((x) => x.n === n)).filter(Boolean);
   const dur = p.status.duration || 0, pos = p.status.currentTime || 0;
   const art = Math.min(width - 48, 360);
+  const controls = (
+    <>
+      <Seeker position={pos} duration={dur} onSeek={p.seekTo} />
+      <View style={st.controls}>
+        <IconButton name="rewind" size={22} label="Back 15 seconds" onPress={() => p.seekBy(-15)} />
+        <IconButton name="prev" size={26} label="Previous" onPress={p.prev} />
+        <Pressable onPress={p.toggle} style={st.big} accessibilityRole="button" accessibilityLabel={p.status.playing ? 'Pause' : 'Play'}>
+          {p.status.playing ? <PauseIcon size={28} /> : <PlayIcon size={28} />}
+        </Pressable>
+        <IconButton name="next" size={26} label="Next" onPress={p.next} />
+        <IconButton name="forward" size={22} label="Forward 15 seconds" onPress={() => p.seekBy(15)} />
+      </View>
+    </>
+  );
+  if (seerah) {
+    // Seerah: the painting fills the screen, the player sits on top of it.
+    return (
+      <View style={{ flex: 1, backgroundColor: '#000' }}>
+        <View style={StyleSheet.absoluteFill}>
+          <Slideshow slides={t.slides || []} position={pos} duration={dur} width={width} height={height} title={t.title} radius={0} />
+        </View>
+        <LinearGradient pointerEvents="none" colors={['rgba(0,0,0,0.55)', 'rgba(0,0,0,0)']} style={{ position: 'absolute', left: 0, right: 0, top: 0, height: 140 }} />
+        <View style={[st.top, { paddingHorizontal: 20 }]}>
+          <View style={st.glassBtn}><IconButton name="down" label="Close player" onPress={nav.back} /></View>
+          <View style={{ alignItems: 'center' }}>
+            <Text style={[T.small, { letterSpacing: 1.2, textTransform: 'uppercase', color: 'rgba(255,255,255,0.8)' }]}>Playing from</Text>
+            <Text style={{ fontFamily: F.semi, fontSize: 13, color: '#fff' }}>The Seerah</Text>
+          </View>
+          <View style={{ width: 44 }} />
+        </View>
+        <LinearGradient colors={[C.clear, C.fadeTo, C.fadeTo]} locations={[0, 0.38, 1]} style={{ position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: 24, paddingTop: 90, paddingBottom: 28 }}>
+          <FadeIn key={t.key} delay={150}>
+            <Text style={T.eyebrow}>{t.subtitle.split(' · ').slice(1).join(' · ')}</Text>
+            <Text style={{ fontFamily: F.display, fontSize: 24, color: C.text, marginTop: 4, lineHeight: 30 }}>{t.title}</Text>
+          </FadeIn>
+          {controls}
+          {p.queue[p.index + 1] && <Text style={[st.next, { alignSelf: 'center' }]}>Next: {p.queue[p.index + 1].title}</Text>}
+        </LinearGradient>
+      </View>
+    );
+  }
   return (
     <LinearGradient colors={[C.plum, C.playerMid, C.bg]} locations={[0, 0.5, 1]} style={{ flex: 1 }}>
       <ScrollView contentContainerStyle={{ paddingHorizontal: 24, paddingBottom: 40, alignItems: 'center' }}>
@@ -85,5 +126,6 @@ const st = StyleSheet.create({
   controls: { alignSelf: 'stretch', flexDirection: 'row', justifyContent: 'space-evenly', alignItems: 'center', marginTop: 8 },
   big: { width: 72, height: 72, borderRadius: 36, backgroundColor: C.text, alignItems: 'center', justifyContent: 'center' },
   ayah: { alignSelf: 'stretch', marginTop: 8, borderRadius: 16, backgroundColor: C.card, borderWidth: 1, borderColor: C.cardLine, padding: 14 },
+  glassBtn: { borderRadius: 22, backgroundColor: 'rgba(0,0,0,0.35)' },
   next: { marginTop: 14, fontFamily: F.body, fontSize: 12, color: C.muted, backgroundColor: C.card, borderRadius: 14, paddingHorizontal: 12, paddingVertical: 6, overflow: 'hidden' },
 });

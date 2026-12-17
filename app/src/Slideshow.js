@@ -7,7 +7,7 @@ const native = Platform.OS !== 'web';
 
 // Paintings that change with the story. The next painting is loaded first, then slowly
 // cross-fades over the current one, so it never jumps in.
-export default function Slideshow({ slides, position, duration, width, height, title }) {
+export default function Slideshow({ slides, position, duration, width, height, title, radius = 24 }) {
   const [failed, setFailed] = useState({});
   const raw = Math.max(0, slides.reduce((acc, s, i) => (duration && position / duration >= s.at ? i : acc), 0));
   // If a painting hasn't been uploaded yet, keep showing the last one that exists.
@@ -49,7 +49,7 @@ export default function Slideshow({ slides, position, duration, width, height, t
   const missing = !slides[shown] || failed[shown];
 
   return (
-    <View style={{ width, height, borderRadius: 24, overflow: 'hidden', backgroundColor: '#1b1712' }}>
+    <View style={{ width, height, borderRadius: radius, overflow: 'hidden', backgroundColor: '#1b1712' }}>
       <LinearGradient colors={['#3a2a1a', '#15110c']} style={StyleSheet.absoluteFill} />
       {missing && next === null && (
         <View style={[StyleSheet.absoluteFill, { alignItems: 'center', justifyContent: 'center', padding: 24 }]}>
