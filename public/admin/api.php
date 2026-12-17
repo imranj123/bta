@@ -83,7 +83,7 @@ case 'lessons': {
   }
   $seerah = [];
   foreach ($cat['seerah'] ?? [] as $se) foreach ($se['episodes'] as $e)
-    if (empty($e['hasAudio'])) $seerah[] = ['season' => $se['season'], 'id' => $e['id'], 'title' => $e['title'], 'label' => $e['label'],
+    if (empty($e['hasAudio']) || !empty($e['revoicing'])) $seerah[] = ['season' => $se['season'], 'id' => $e['id'], 'title' => $e['title'] . (!empty($e['revoicing']) ? ' (re-voicing)' : ''), 'label' => $e['label'],
       'progress' => $items["seerah/s{$se['season']}/{$e['id']}.mp3"] ?? null];
   out(['surahs' => $surahs, 'seerah' => $seerah, 'progressUpdated' => $prog['updated'] ?? null, 'quota' => !empty($prog['quota'])]);
 }
@@ -167,12 +167,13 @@ case 'art_generate': {
 
 case 'seerah': {
   [$cat] = gh_file('app/src/catalog.json'); $cat = json_decode($cat, true); $live = [];
-  foreach ($cat['seerah'] ?? [] as $se) foreach ($se['episodes'] as $e) $live[$se['season'] . '/' . $e['id']] = !empty($e['hasAudio']);
+  $redo = [];
+  foreach ($cat['seerah'] ?? [] as $se) foreach ($se['episodes'] as $e) { $live[$se['season'] . '/' . $e['id']] = !empty($e['hasAudio']); $redo[$se['season'] . '/' . $e['id']] = !empty($e['revoicing']); }
   $out = [];
   foreach (gh('GET', '/contents/content/seerah?ref=main') as $f) {
     if (!preg_match('/^s\d+\.json$/', $f['name'])) continue;
     [$raw] = gh_file($f['path']); $c = json_decode($raw, true);
-    foreach ($c['episodes'] as &$e) { $e['words'] = str_word_count($e['script'] ?? ''); unset($e['script']); $e['live'] = $live[$c['season'] . '/' . $e['id']] ?? false; }
+    foreach ($c['episodes'] as &$e) { $e['words'] = str_word_count($e['script'] ?? ''); unset($e['script']); $e['live'] = $live[$c['season'] . '/' . $e['id']] ?? false; $e['revoicing'] = $redo[$c['season'] . '/' . $e['id']] ?? false; }
     $out[] = $c;
   }
   out(['seasons' => $out]);

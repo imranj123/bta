@@ -363,7 +363,7 @@ function vSeerah() {
       <img src="${slideSrc(se.season, e.id, 1)}?t=${S.slideBust || 0}" alt="" style="width:56px;height:70px;object-fit:cover;border-radius:10px;background:linear-gradient(160deg,#3a2a1a,#15110c)" onerror="this.style.opacity=.2">
       <div style="flex:1;min-width:180px"><div class="eyebrow">SEASON ${se.season} · ${esc(e.label).toUpperCase()}</div><h2 style="margin-top:4px">${esc(e.title)}</h2>
       <div class="muted">${e.words.toLocaleString()} words · ~${Math.round(e.words / 140)} min · ${e.slides.length} slides</div></div>
-      <span class="pill ${e.live ? 'live' : 'queued'}">${e.live ? 'Live' : e.paused ? 'Paused' : 'Waiting for voice'}</span>
+      <span class="pill ${e.revoicing ? 'voicing' : e.live ? 'live' : 'queued'}">${e.revoicing ? 'Live · re-voicing' : e.live ? 'Live' : e.paused ? 'Paused' : 'Waiting for voice'}</span>
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="transform:rotate(${open ? 180 : 0}deg);transition:transform .2s" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
     </button>
     ${open ? `<div style="display:flex;flex-direction:column">${e.slides.map(sl => `<div style="display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid #EEE9DE">
