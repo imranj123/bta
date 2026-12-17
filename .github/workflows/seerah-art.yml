@@ -28,5 +28,5 @@ jobs:
           git add art-upload
           if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
           git commit -m "Seerah art: season ${{ inputs.season }} episode ${{ inputs.episode }}"
-          git pull --rebase && git push
+          for i in 1 2 3 4 5; do git pull --rebase && git push && break; sleep $((i*7)); done
           gh workflow run r2-sync.yml
