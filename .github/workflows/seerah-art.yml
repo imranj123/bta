@@ -6,7 +6,6 @@ on:
       episode: { description: Episode id (e.g. 02), required: true }
       only: { description: Paint only these slides (e.g. 1), required: false, default: '' }
       redo: { description: Slide numbers to repaint (e.g. 7,8), required: false, default: '' }
-concurrency: { group: seerah-art, cancel-in-progress: false }
 permissions:
   contents: write
   actions: write
