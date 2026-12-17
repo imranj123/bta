@@ -1,0 +1,19 @@
+name: Paint
+on:
+  workflow_dispatch:
+    inputs:
+      out: { description: Output path, required: true }
+      size: { description: Size, required: true, default: '1024x1536' }
+      prompt: { description: Prompt, required: true }
+permissions: { contents: write }
+jobs:
+  paint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests pillow
+      - run: python scripts/paint.py "$OUT" "$SIZE" "$PROMPT"
+        env: { OPENAI_API_KEY: '${{ secrets.OPENAI_API_KEY }}', OUT: '${{ inputs.out }}', SIZE: '${{ inputs.size }}', PROMPT: '${{ inputs.prompt }}' }
+      - run: |
+          git config user.name paint; git config user.email actions@github.com
+          git add -A design-assets art-upload 2>/dev/null; git commit -m "Paint ${{ inputs.out }}" && git pull --rebase && git push || true
