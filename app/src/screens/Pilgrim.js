@@ -68,7 +68,7 @@ function Locked({ nav, user }) {
 /* ---------- Tawaf ring ---------- */
 function Ring({ round, phase }) {
   const r = 96, len = 2 * Math.PI * r;
-  const part = phase === 'dua' ? 0.4 : phase === 'rabbana' ? 0.87 : 1;
+  const part = phase === 'dua' ? 0.4 : phase === 'rabbana' ? 0.74 : 1;
   const done = Math.min(1, part);
   return (
     <View style={{ alignItems: 'center', marginTop: 6 }}>
