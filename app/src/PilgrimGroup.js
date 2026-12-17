@@ -25,6 +25,8 @@ export function useGroup(user, step) {
   const [alert, setAlert] = useState(null);
   const ch = useRef(null);
   const [live, setLive] = useState(0);
+  const [conn, setConn] = useState('connecting');
+  const [retry, setRetry] = useState(0);
   const { pos } = usePosition(!!g?.share);
   const me = g?.me || user?.id || 'guest';
 
@@ -48,12 +50,16 @@ export function useGroup(user, step) {
       if (payload.lost && payload.from !== me) { setAlert(payload); try { Vibration.vibrate([0, 400, 200, 400]); } catch {} }
       if (payload.meet) save({ ...g, meet: payload.meet });
     });
-    c.subscribe((status) => { if (status === 'SUBSCRIBED') { ch.current = c; setLive(Date.now()); } });
+    c.subscribe((status) => {
+      setConn(status);
+      if (status === 'SUBSCRIBED') { ch.current = c; setLive(Date.now()); }
+      if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED') { ch.current = null; setTimeout(() => setRetry((r) => r + 1), 4000); }
+    });
     const wake = () => { if (document.visibilityState === 'visible') setLive(Date.now()); };
     if (Platform.OS === 'web') document.addEventListener('visibilitychange', wake);
     const beat = setInterval(() => setLive(Date.now()), 20000);
     return () => { clearInterval(beat); if (Platform.OS === 'web') document.removeEventListener('visibilitychange', wake); supabase.removeChannel(c); ch.current = null; setMembers({}); };
-  }, [g?.code]);
+  }, [g?.code, retry]);
 
   // Publish my state whenever it changes (throttled by GPS updates).
   useEffect(() => {
@@ -64,7 +70,7 @@ export function useGroup(user, step) {
 
   const send = (text, extra = {}) => ch.current?.send({ type: 'broadcast', event: 'msg', payload: { from: me, name: g?.name, text, t: Date.now(), ...extra, ...(pos ? { lat: pos.lat, lng: pos.lng } : {}) } });
   return {
-    g, members, feed, alert, pos, me, clearAlert: () => setAlert(null),
+    g, members, feed, alert, pos, me, conn, clearAlert: () => setAlert(null),
     create: (name) => save({ code: code6(), name: name || user?.user_metadata?.full_name || 'Me', color: COLORS[0], share: true, joinedAt: Date.now(), leader: true, me: Math.random().toString(36).slice(2, 10) }),
     join: (code, name) => save({ code: code.trim().toUpperCase(), name: name || user?.user_metadata?.full_name || 'Me', color: COLORS[Math.floor(Math.random() * COLORS.length)], share: true, joinedAt: Date.now(), me: Math.random().toString(36).slice(2, 10) }),
     leave: () => save(null),
@@ -138,7 +144,8 @@ export default function GroupScreen({ G, header, Card, Pill, user }) {
         </View>
       </Card>
       <Text style={[T.eyebrow, { marginTop: 16 }]}>Family</Text>
-      {others.length === 0 && <Text style={[T.muted, { marginTop: 6 }]}>No one else is online yet. Share the code {G.g.code}.</Text>}
+      <Text style={[T.muted, { fontSize: 12, marginTop: 4, color: G.conn === 'SUBSCRIBED' ? '#3FBF8A' : '#E9B949' }]}>{G.conn === 'SUBSCRIBED' ? '● Connected to the group' : G.conn === 'connecting' ? '● Connecting…' : '● Connection lost, retrying…'} · {Object.keys(G.members).length} phone{Object.keys(G.members).length === 1 ? '' : 's'} seen</Text>
+      {others.length === 0 && <Text style={[T.muted, { marginTop: 6 }]}>No one else has joined code {G.g.code} yet. Check the other phone shows the same code.</Text>}
       {others.map((m) => (
         <Card key={m.id} style={{ marginTop: 8, flexDirection: 'row', alignItems: 'center', gap: 12 }}>
           <View style={{ width: 14, height: 14, borderRadius: 7, backgroundColor: m.color }} />
