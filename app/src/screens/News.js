@@ -11,7 +11,7 @@ export default function News({ nav }) {
   const [, force] = useState(0);
   useEffect(() => { const un = subscribe(() => force((x) => x + 1)); const t = setTimeout(markAllRead, 600); return () => { un(); clearTimeout(t); }; }, []);
   const items = getItems();
-  const open = (i) => (i.url ? Linking.openURL(i.url).catch(() => {}) : i.target?.surah ? nav.push('Surah', { n: i.target.surah }) : null);
+  const open = (i) => (i.url ? Linking.openURL(i.url).catch(() => {}) : i.target?.surah ? nav.push('Surah', { n: i.target.surah }) : i.target?.tab ? nav.tab(i.target.tab) : null);
   return (
     <ScrollView contentContainerStyle={{ paddingBottom: 32 }}>
       <View style={st.top}>

@@ -112,7 +112,7 @@ function Shell({ catalogVersion, splashDone }) {
       {showChrome && !immersive && (
         <TabBar tabs={TABS} locked={hasAccess(user) ? [] : ['Pilgrim']} active={activeTab} onPress={(key) => (key === 'Account' ? nav.push('Account') : nav.tab(key))} />
       )}
-      {popup && <Announcement item={popup} onClose={closePopup} onOpen={(i) => i.target?.surah && nav.push('Surah', { n: i.target.surah })} />}
+      {popup && <Announcement item={popup} onClose={closePopup} onOpen={(i) => (i.target?.surah ? nav.push('Surah', { n: i.target.surah }) : i.target?.tab ? nav.tab(i.target.tab) : null)} />}
     </SafeAreaView>
   );
 }
