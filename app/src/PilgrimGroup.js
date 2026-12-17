@@ -24,7 +24,7 @@ export function useGroup(user, step) {
   const ch = useRef(null);
   const [live, setLive] = useState(0);
   const { pos } = usePosition(!!g?.share);
-  const me = user?.id || 'guest';
+  const me = g?.me || user?.id || 'guest';
 
   useEffect(() => { AsyncStorage.getItem(KEY).then((v) => { const o = JSON.parse(v || 'null'); if (o && Date.now() - o.joinedAt < 24 * 3600e3) setG(o); else AsyncStorage.removeItem(KEY); }).catch(() => {}); }, []);
   const save = (o) => { setG(o); if (o) AsyncStorage.setItem(KEY, JSON.stringify(o)).catch(() => {}); else AsyncStorage.removeItem(KEY).catch(() => {}); };
@@ -63,8 +63,8 @@ export function useGroup(user, step) {
   const send = (text, extra = {}) => ch.current?.send({ type: 'broadcast', event: 'msg', payload: { from: me, name: g?.name, text, t: Date.now(), ...extra, ...(pos ? { lat: pos.lat, lng: pos.lng } : {}) } });
   return {
     g, members, feed, alert, pos, me, clearAlert: () => setAlert(null),
-    create: (name) => save({ code: code6(), name: name || user?.user_metadata?.full_name || 'Me', color: COLORS[0], share: true, joinedAt: Date.now(), leader: true }),
-    join: (code, name) => save({ code: code.trim().toUpperCase(), name: name || user?.user_metadata?.full_name || 'Me', color: COLORS[Math.floor(Math.random() * COLORS.length)], share: true, joinedAt: Date.now() }),
+    create: (name) => save({ code: code6(), name: name || user?.user_metadata?.full_name || 'Me', color: COLORS[0], share: true, joinedAt: Date.now(), leader: true, me: Math.random().toString(36).slice(2, 10) }),
+    join: (code, name) => save({ code: code.trim().toUpperCase(), name: name || user?.user_metadata?.full_name || 'Me', color: COLORS[Math.floor(Math.random() * COLORS.length)], share: true, joinedAt: Date.now(), me: Math.random().toString(36).slice(2, 10) }),
     leave: () => save(null),
     setShare: (v) => save({ ...g, share: v }),
     setMeet: (m) => { save({ ...g, meet: m }); send(`Meeting point: ${m}`, { meet: m }); },
