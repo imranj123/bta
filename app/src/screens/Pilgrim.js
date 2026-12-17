@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ScrollView, View, Text, Pressable, TextInput, StyleSheet, Platform, Vibration, useWindowDimensions } from 'react-native';
 import { setImmersive } from '../immersive';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import Svg, { Circle, Rect, G } from 'react-native-svg';
+import Svg, { Circle, Rect, G, Line } from 'react-native-svg';
 import { C, F } from '../theme';
 import { T, Icon, Button } from '../ui';
 import { FadeIn } from '../motion';
@@ -150,6 +150,76 @@ function TawafView({ s, set, sweep, pos, gpsErr, centre, G, cards, buttons }) {
         <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(0,0,0,0.55)', justifyContent: 'flex-end' }]}>
           <Pressable style={StyleSheet.absoluteFill} onPress={() => setSettings(false)} accessibilityLabel="Close" />
           <View style={{ padding: 16, paddingBottom: 34 }}><AutoPanel s={s} set={set} pos={pos} err={gpsErr} centre={centre} kind="tawaf" onReset={() => sweep.reset(0)} />
+            <Pill title="Done" kind="ghost" onPress={() => setSettings(false)} /></View>
+        </View>
+      )}
+    </View>
+  );
+}
+function SaiView({ s, set, pos, gpsErr, G, toTarget, toward, cards, buttons }) {
+  const { width: W, height: H } = useWindowDimensions();
+  const [open, setOpen] = useState(false);
+  const [settings, setSettings] = useState(false);
+  useEffect(() => { setImmersive(true); return () => setImmersive(false); }, []);
+  const topH = H * 0.5;
+  const A = mapXY(SAFA), B = mapXY(MARWA);
+  const mid = { x: (A.x + B.x) / 2, y: (A.y + B.y) / 2 };
+  const cx = W * 0.68, cy = 70 + (topH - 70) / 2;
+  const scale = Math.max((topH - 150) / Math.abs(A.y - B.y), cx / mid.x, (W - cx) / (1 - mid.x)); // fill the width
+  const P = (f) => ({ x: cx + (f.x - mid.x) * scale, y: cy + (f.y - mid.y) * scale });
+  const pa = P(A), pb = P(B);
+  // Where you are along the Mas'a (practice points are mapped onto the real Safa and Marwa).
+  let t = null;
+  if (s.auto && pos) {
+    const sa = s.practice?.safa || SAFA, ma = s.practice?.marwa || MARWA;
+    const d1 = distance(pos, sa), d2 = distance(pos, ma); t = Math.max(0, Math.min(1, d1 / (d1 + d2 || 1)));
+  }
+  const me = t != null ? { x: pa.x + (pb.x - pa.x) * t, y: pa.y + (pb.y - pa.y) * t } : null;
+  const acc = pos ? Math.round(pos.acc) : null;
+  const chip = !s.auto ? 'Auto off' : gpsErr ? 'GPS…' : acc == null ? 'GPS…' : `GPS ±${acc} m`;
+  const chipColor = !s.auto ? C.muted : acc != null && acc <= 15 ? '#3FBF8A' : acc != null && acc <= 35 ? '#E9B949' : '#E5484D';
+  const sheetH = open ? H * 0.8 : H * 0.5 + 24;
+  const goingUp = toward === 'Marwa';
+  return (
+    <View style={{ position: 'absolute', left: 0, top: 0, width: W, height: H, backgroundColor: '#0A0A0F' }}>
+      <View style={{ position: 'absolute', left: 0, top: 0, width: W, height: topH + 30, overflow: 'hidden' }}>
+        <Image source={MAP.img} style={{ position: 'absolute', width: scale, height: scale, left: cx - mid.x * scale, top: cy - mid.y * scale }} />
+        <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(10,10,15,0.3)' }]} />
+        <Svg width={W} height={topH + 30} style={StyleSheet.absoluteFill}>
+          <Line x1={pa.x} y1={pa.y} x2={pb.x} y2={pb.y} stroke="rgba(10,10,15,0.6)" strokeWidth={14} strokeLinecap="round" />
+          <Line x1={pa.x} y1={pa.y} x2={pb.x} y2={pb.y} stroke={C.gold} strokeWidth={6} strokeLinecap="round" strokeDasharray="2 10" />
+          <Circle cx={pa.x} cy={pa.y} r={9} fill={C.gold} stroke="#fff" strokeWidth={2} />
+          <Circle cx={pb.x} cy={pb.y} r={9} fill={C.gold} stroke="#fff" strokeWidth={2} />
+          {me && <><Circle cx={me.x} cy={me.y} r={15} fill="rgba(255,255,255,0.28)" /><Circle cx={me.x} cy={me.y} r={7} fill="#fff" stroke="#7FA4FF" strokeWidth={3} /></>}
+        </Svg>
+        <Text style={[st.hillTag, { left: pb.x + 16, top: pb.y - 10 }]}>Marwa</Text>
+        <Text style={[st.hillTag, { left: pa.x + 16, top: pa.y - 10 }]}>Safa</Text>
+        <View style={{ position: 'absolute', left: 20, top: cy - 50, alignItems: 'center', backgroundColor: 'rgba(10,10,15,0.6)', borderRadius: 16, paddingVertical: 8, paddingHorizontal: 12 }}>
+          <Text style={{ fontSize: 28, color: '#fff' }}>{goingUp ? '↑' : '↓'}</Text>
+          <Text style={{ fontFamily: F.semi, fontSize: 12, color: '#fff' }}>to {toward}</Text>
+          {s.auto && toTarget != null && <Text style={{ fontFamily: F.body, fontSize: 11, color: 'rgba(255,255,255,0.8)' }}>{toTarget >= 1000 ? `${Math.round(toTarget / 1000)} km` : `${Math.round(toTarget)} m`}</Text>}
+        </View>
+      </View>
+      <View style={st.tTop}>
+        <Pressable onPress={() => set({ step: 'home' })} style={st.tBtn} accessibilityLabel="Back"><Icon name="back" size={20} /></Pressable>
+        <View style={{ flex: 1 }}><Text style={st.sub}>Lap {s.lap} of 7</Text><Text style={st.title}>Sa'i</Text></View>
+        {G.g && <Pressable onPress={() => set({ step: 'group' })} style={st.tBtn} accessibilityLabel="Group"><Icon name="user" size={18} /></Pressable>}
+        <Pressable onPress={() => setSettings(true)} style={st.tChip} accessibilityLabel="Auto settings"><Text style={{ fontFamily: F.semi, fontSize: 12, color: chipColor }}>● {s.auto ? 'Auto' : 'Manual'} · {chip}</Text></Pressable>
+      </View>
+      <View style={[st.sheet, { height: sheetH }]}>
+        <Pressable onPress={() => setOpen((o) => !o)} style={{ alignItems: 'center', paddingBottom: 8 }} accessibilityLabel={open ? 'Show the map' : 'Show more'}><View style={st.handle} /></Pressable>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+          <Text style={{ fontFamily: F.display, fontSize: 22, color: C.text }}>Walk to {toward}</Text>
+          <View style={{ flexDirection: 'row', gap: 5 }}>{[1, 2, 3, 4, 5, 6, 7].map((n) => <View key={n} style={{ width: n === s.lap ? 18 : 8, height: 8, borderRadius: 4, backgroundColor: n <= s.lap ? C.gold : C.surface2 }} />)}</View>
+        </View>
+        <Text style={[T.muted, { fontSize: 12.5, marginTop: 2 }]}>Between the green lights, men jog lightly; women walk.</Text>
+        <ScrollView style={{ flex: 1, marginTop: 10 }} contentContainerStyle={{ paddingBottom: 12 }} showsVerticalScrollIndicator={false}>{cards}</ScrollView>
+        <View style={{ paddingTop: 8 }}>{buttons}</View>
+      </View>
+      {settings && (
+        <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(0,0,0,0.55)', justifyContent: 'flex-end' }]}>
+          <Pressable style={StyleSheet.absoluteFill} onPress={() => setSettings(false)} accessibilityLabel="Close" />
+          <View style={{ padding: 16, paddingBottom: 34 }}><AutoPanel s={s} set={set} pos={pos} err={gpsErr} kind="sai" toTarget={toTarget} toward={toward} />
             <Pill title="Done" kind="ghost" onPress={() => setSettings(false)} /></View>
         </View>
       )}
@@ -398,39 +468,34 @@ function Guide({ user }) {
   /* Sa'i */
   if (s.step === 'sai') {
     const toward = s.lap % 2 === 1 ? 'Marwa' : 'Safa';
-    const hill = s.atHill ? (s.lap % 2 === 1 ? 'Marwa' : 'Safa') : (s.lap === 1 ? 'Safa' : (s.lap % 2 === 1 ? 'Safa' : 'Marwa'));
-    const first = s.lap === 1 && !s.atHill;
-    const arrive = () => { vib(250); if (s.lap >= 7) set({ step: 'hair' }); else set({ lap: s.lap + 1, atHill: false }); };
-    return (
-      <ScrollView contentContainerStyle={st.page}>
-        {header("Sa'i", `Lap ${s.lap} of 7`)}
-        <AutoPanel s={s} set={set} pos={pos} err={gpsErr} kind="sai" toTarget={toTarget} toward={s.lap % 2 === 1 ? 'Marwa' : 'Safa'} />
-        <Card>
-          <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}><Text style={st.cardTitle}>Safa</Text><Text style={st.cardTitle}>Marwa</Text></View>
-          <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 14 }}>
-            {[1, 2, 3, 4, 5, 6, 7].map((n) => <View key={n} style={[st.dot, n < s.lap && { backgroundColor: C.gold }, n === s.lap && { borderColor: C.gold, borderWidth: 2 }]}><Text style={{ fontFamily: F.semi, fontSize: 12, color: n < s.lap ? C.onGold : C.text }}>{n}</Text></View>)}
-          </View>
-          <Text style={[T.muted, { fontSize: 12.5, marginTop: 12, textAlign: 'center' }]}>Between the green lights, men jog lightly; women walk.</Text>
-        </Card>
-        {first && (
-          <Card style={{ marginTop: 12 }}><Eyebrow>Approaching Safa</Eyebrow>
+    const first = s.lap === 1;
+    const hill = first ? 'Safa' : s.lap % 2 === 1 ? 'Safa' : 'Marwa';  // the hill you are standing on now
+    const arrive = () => { vib(250); if (s.lap >= 7) set({ step: 'hair' }); else set({ lap: s.lap + 1 }); };
+    const left = s.duas.filter((d) => !d.done).length;
+    return <SaiView s={s} set={set} pos={pos} gpsErr={gpsErr} G={G} toTarget={toTarget} toward={toward}
+      cards={(
+        <View>
+          {first && (<View style={{ marginBottom: 12 }}><Eyebrow>Approaching Safa</Eyebrow>
             <Ar size={21}>إِنَّ الصَّفَا وَالْمَرْوَةَ مِنْ شَعَائِرِ اللَّهِ</Ar>
-            <Text style={[T.muted, { fontSize: 13 }]}>Innas-safa wal-marwata min sha'a'irillah (2:158), then: Abda'u bima bada'a Allahu bihi.</Text></Card>
-        )}
-        <Card style={{ marginTop: 12 }}>
-          <Eyebrow>{`On ${s.atHill || first ? hill : toward}: face the Kaaba, raise your hands, say 3 times`}</Eyebrow>
+            <Text style={[T.muted, { fontSize: 13 }]}>Innas-safa wal-marwata min sha'a'irillah (2:158), then: Abda'u bima bada'a Allahu bihi.</Text><View style={st.rule} /></View>)}
+          <Eyebrow>{`On ${hill}: face the Kaaba, raise your hands, say 3 times`}</Eyebrow>
           <Ar size={19}>لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ، أَنْجَزَ وَعْدَهُ، وَنَصَرَ عَبْدَهُ، وَهَزَمَ الْأَحْزَابَ وَحْدَهُ</Ar>
-          <Text style={[T.muted, { fontSize: 12.5 }]}>With your own du'a between each time.</Text>
-        </Card>
-        <Text style={st.now}>Now walk to {toward}</Text>
-        {s.duas.some((d) => !d.done) && <Text style={[T.muted, { textAlign: 'center' }]}>While walking: {s.duas.filter((d) => !d.done).length} du'as left on your list</Text>}
-        <View style={{ flexDirection: 'row', gap: 10, marginTop: 16 }}>
+          <Text style={[T.muted, { fontSize: 12.5 }]}>La ilaha illallahu wahdahu la sharika lah… with your own du'a between each time.</Text>
+          {left > 0 && <><View style={st.rule} /><Eyebrow>While walking</Eyebrow><Text style={st.duaText}>{s.duas.find((d) => !d.done)?.text}</Text>
+            <Text style={[T.muted, { fontSize: 12.5, marginTop: 4 }]}>{left} du'a{left > 1 ? 's' : ''} left on your list</Text>
+            <View style={{ flexDirection: 'row', gap: 8, marginTop: 10 }}>
+              <Pill kind="ghost" title="✓ Done" style={st.smallPill} onPress={() => { const c = s.duas.find((d) => !d.done); set({ duas: s.duas.map((d) => (d.id === c.id ? { ...d, done: true } : d)) }); }} />
+              {left > 1 && <Pill kind="ghost" title="Next ›" style={st.smallPill} onPress={() => { const c = s.duas.find((d) => !d.done); set({ duas: [...s.duas.filter((d) => d.id !== c.id), c] }); }} />}
+            </View></>}
+        </View>
+      )}
+      buttons={(
+        <View style={{ flexDirection: 'row', gap: 10, alignItems: 'center' }}>
           <Pressable style={st.round} onPress={() => set({ lap: Math.max(1, s.lap - 1) })} accessibilityLabel="One lap back"><Text style={st.roundTxt}>−1</Text></Pressable>
           <View style={{ flex: 1 }}><Pill title={`I've reached ${toward}`} onPress={arrive} /></View>
           <Pressable style={st.round} onPress={() => set({ lap: Math.min(7, s.lap + 1) })} accessibilityLabel="One lap forward"><Text style={st.roundTxt}>+1</Text></Pressable>
         </View>
-      </ScrollView>
-    );
+      )} />;
   }
 
   /* Hair & finish */
@@ -505,6 +570,7 @@ const st = StyleSheet.create({
   tRound: { position: 'absolute', alignSelf: 'center', paddingVertical: 8, paddingHorizontal: 18, borderRadius: 99, backgroundColor: 'rgba(20,20,28,0.72)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.14)', ...glass },
   sheet: { position: 'absolute', left: 0, right: 0, bottom: 0, borderTopLeftRadius: 30, borderTopRightRadius: 30, paddingHorizontal: 18, paddingTop: 10, paddingBottom: 22, backgroundColor: 'rgba(20,20,28,0.9)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.14)', ...glass },
   handle: { width: 44, height: 5, borderRadius: 3, backgroundColor: 'rgba(255,255,255,0.35)' },
+  hillTag: { position: 'absolute', fontFamily: F.semi, fontSize: 12, color: '#14110B', backgroundColor: 'rgba(246,231,176,0.92)', paddingHorizontal: 8, paddingVertical: 2, borderRadius: 8, overflow: 'hidden' },
   legend: { fontFamily: F.medium, fontSize: 12, color: C.muted },
   big: { fontFamily: F.display, fontSize: 46, color: C.text, marginTop: -8 },
   phase: { fontFamily: F.medium, fontSize: 13.5, color: C.gold, textAlign: 'center', marginTop: 4 },

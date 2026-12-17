@@ -3,8 +3,8 @@ import { Platform } from 'react-native';
 
 // Real places (approximate, from public maps). Practice mode replaces them with points the user sets.
 export const KAABA = { lat: 21.422487, lng: 39.826206 };
-export const SAFA = { lat: 21.42194, lng: 39.82728 };
-export const MARWA = { lat: 21.42536, lng: 39.82747 };
+export const SAFA = { lat: 21.4217996, lng: 39.8274307 }; // OpenStreetMap
+export const MARWA = { lat: 21.4251754, lng: 39.8271276 };
 
 const R = 6371000, rad = (d) => (d * Math.PI) / 180;
 export function distance(a, b) {
