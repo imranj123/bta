@@ -13,7 +13,7 @@ q = """[out:json][timeout:90];
 out geom tags;"""
 for url in ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter']:
     try:
-        r = requests.post(url, data={'data': q}, timeout=120); r.raise_for_status(); break
+        r = requests.post(url, data={'data': q}, timeout=120, headers={'User-Agent': 'BeyondTheAyah-map/1.0 (bta.thedifferencedigital.com)', 'Accept': 'application/json'}); r.raise_for_status(); break
     except Exception as e: print(url, e)
 os.makedirs('design-assets', exist_ok=True)
 json.dump(r.json(), open('design-assets/haram-osm.json', 'w'))
