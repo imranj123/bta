@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ScrollView, View, Text, Pressable, TextInput, StyleSheet, Platform, Vibration } from 'react-native';
+import { ScrollView, View, Text, Pressable, TextInput, StyleSheet, Platform, Vibration, useWindowDimensions } from 'react-native';
+import { setImmersive } from '../immersive';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Svg, { Circle, Rect, G } from 'react-native-svg';
 import { C, F } from '../theme';
@@ -100,6 +101,63 @@ function TawafMap({ round, phase, frac, pos, centre }) {
       <Text style={st.big}>{round}<Text style={{ fontSize: 20, color: C.muted }}> / 7</Text></Text>
     </View>
   );
+}
+
+/* ---------- Tawaf: full-screen map with a du'a sheet ---------- */
+function TawafView({ s, set, sweep, pos, gpsErr, centre, G, cards, buttons }) {
+  const { width: W, height: H } = useWindowDimensions();
+  const [open, setOpen] = useState(false);       // du'a sheet pulled up
+  const [settings, setSettings] = useState(false);
+  useEffect(() => { setImmersive(true); return () => setImmersive(false); }, []);
+  const mapH = H * 0.58, Z = 5.2, box = Math.max(W, mapH), k = mapXY(KAABA_MAP);
+  const cx = W / 2, cy = 150 + Math.min(W, mapH) * 0.31, r = Math.min(W, mapH) * 0.31, len = 2 * Math.PI * r;
+  const frac = s.auto && s.phase !== 'stone' ? sweep.swept / 360 : null;
+  const part = frac != null ? Math.min(1, frac) : s.phase === 'dua' ? 0.4 : s.phase === 'rabbana' ? 0.74 : 1;
+  const me = s.auto && pos ? (centre && centre !== KAABA ? { lat: KAABA_MAP.lat + (pos.lat - centre.lat), lng: KAABA_MAP.lng + (pos.lng - centre.lng) } : pos) : null;
+  const m = me ? mapXY(me) : null;
+  const scale = r / 0.07; // puts the ring on the painted Mataf
+  const mx = m ? cx + (m.x - k.x) * scale : 0, my = m ? cy + (m.y - k.y) * scale : 0;
+  const acc = pos ? Math.round(pos.acc) : null;
+  const chip = !s.auto ? 'Auto off' : gpsErr ? 'GPS…' : acc == null ? 'GPS…' : `GPS ±${acc} m`;
+  const chipColor = !s.auto ? C.muted : acc != null && acc <= 15 ? '#3FBF8A' : acc != null && acc <= 35 ? '#E9B949' : '#E5484D';
+  const sheetH = open ? H * 0.78 : H * 0.42;
+  return (
+    <View style={{ position: 'absolute', left: 0, top: 0, width: W, height: H, backgroundColor: '#0A0A0F' }}>
+      <View style={{ position: 'absolute', left: 0, top: 0, width: W, height: H * 0.66, overflow: 'hidden' }}>
+        <Image source={MAP.img} style={{ position: 'absolute', width: scale, height: scale, left: cx - k.x * scale, top: cy - k.y * scale }} />
+        <Svg width={W} height={H * 0.66} style={StyleSheet.absoluteFill}>
+          <Circle cx={cx} cy={cy} r={r} stroke="rgba(10,10,15,0.55)" strokeWidth={12} fill="none" />
+          <Circle cx={cx} cy={cy} r={r} stroke={C.gold} strokeWidth={9} fill="none" strokeLinecap="round" strokeDasharray={`${len * part} ${len}`} transform={`translate(0,${2 * cy}) scale(1,-1)`} />
+          <Circle cx={cx + r} cy={cy} r={8} fill="#3FBF8A" stroke="#fff" strokeWidth={2} />
+          <Circle cx={cx} cy={cy + r} r={7} fill="#7FA4FF" stroke="#fff" strokeWidth={2} />
+          {m && <><Circle cx={mx} cy={my} r={15} fill="rgba(255,255,255,0.28)" /><Circle cx={mx} cy={my} r={7} fill="#fff" stroke="#7FA4FF" strokeWidth={3} /></>}
+        </Svg>
+      </View>
+      <View style={st.tTop}>
+        <Pressable onPress={() => set({ step: 'home' })} style={st.tBtn} accessibilityLabel="Back"><Icon name="back" size={20} /></Pressable>
+        <View style={{ flex: 1 }}><Text style={st.sub}>Kaaba on your left</Text><Text style={st.title}>Tawaf</Text></View>
+        {G.g && <Pressable onPress={() => set({ step: 'group' })} style={st.tBtn} accessibilityLabel="Group"><Icon name="user" size={18} /></Pressable>}
+        <Pressable onPress={() => setSettings(true)} style={st.tChip} accessibilityLabel="Auto settings"><Text style={{ fontFamily: F.semi, fontSize: 12, color: chipColor }}>● {s.auto ? 'Auto' : 'Manual'} · {chip}</Text></Pressable>
+      </View>
+      <View style={[st.tRound, { top: 92 }]}><Text style={{ fontFamily: F.display, fontSize: 22, color: '#fff' }}>Round {s.round}<Text style={{ fontSize: 13, color: 'rgba(255,255,255,0.75)' }}> of 7</Text></Text></View>
+      <View style={[st.sheet, { height: sheetH }]}>
+        <Pressable onPress={() => setOpen((o) => !o)} style={{ alignItems: 'center', paddingBottom: 8 }} accessibilityLabel={open ? 'Show the map' : 'Show more'}><View style={st.handle} /></Pressable>
+        <Text style={[st.phase, { textAlign: 'left', marginTop: 0 }]}>{s.phase === 'dua' ? "Black Stone → Yemeni Corner · your du'as" : s.phase === 'rabbana' ? 'Yemeni Corner → Black Stone' : 'At the Black Stone line'}{s.round <= 3 && s.phase !== 'stone' ? ' · men: raml' : ''}</Text>
+        <ScrollView style={{ flex: 1, marginTop: 8 }} contentContainerStyle={{ paddingBottom: 12 }} showsVerticalScrollIndicator={false}>{cards}</ScrollView>
+        <View style={{ paddingTop: 8 }}>{buttons}</View>
+      </View>
+      {settings && (
+        <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(0,0,0,0.55)', justifyContent: 'flex-end' }]}>
+          <Pressable style={StyleSheet.absoluteFill} onPress={() => setSettings(false)} accessibilityLabel="Close" />
+          <View style={{ padding: 16, paddingBottom: 34 }}><AutoPanel s={s} set={set} pos={pos} err={gpsErr} centre={centre} kind="tawaf" onReset={() => sweep.reset(0)} />
+            <Pill title="Done" kind="ghost" onPress={() => setSettings(false)} /></View>
+        </View>
+      )}
+    </View>
+  );
+}
+function LinearGradientShade({ h }) {
+  return <View pointerEvents="none" style={{ position: 'absolute', left: 0, right: 0, top: 0, height: 120, backgroundColor: 'rgba(10,10,15,0.45)' }} />;
 }
 
 /* ---------- Tawaf ring ---------- */
@@ -265,16 +323,11 @@ function Guide({ user }) {
     const list = duasFor(s.round);
     const cur = list[0];
     const nextRound = () => { vib(250); if (s.round >= 7) set({ step: 'maqam', phase: 'dua' }); else set({ round: s.round + 1, phase: 'dua' }); };
-    return (
-      <ScrollView contentContainerStyle={st.page}>
-        {header('Tawaf', `Round ${s.round} of 7 · Kaaba on your left`)}
-        <TawafMap round={s.round} phase={s.phase} frac={s.auto && s.phase !== 'stone' ? sweep.swept / 360 : null} pos={s.auto ? pos : null} centre={centre} />
-        <AutoPanel s={s} set={set} pos={pos} err={gpsErr} centre={centre} kind="tawaf" onReset={() => sweep.reset(0)} />
-        <Text style={st.phase}>{s.phase === 'dua' ? "Black Stone → Yemeni Corner · your du'as" : s.phase === 'rabbana' ? 'Yemeni Corner → Black Stone' : 'At the Black Stone line'}</Text>
-        {s.round <= 3 && s.phase !== 'stone' && <Text style={[T.muted, { textAlign: 'center', fontSize: 12.5, marginTop: 4 }]}>Men: walk briskly with short steps (raml) in rounds 1–3</Text>}
-
+    return <TawafView s={s} set={set} sweep={sweep} pos={pos} gpsErr={gpsErr} centre={centre} G={G}
+      cards={(
+        <View>
         {s.phase === 'dua' && (
-          <Card style={{ marginTop: 14 }}>
+          <View>
             <Eyebrow>Begin with praise</Eyebrow>
             <Ar size={21}>سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَلَا إِلَهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ</Ar>
             <Text style={[T.muted, { fontSize: 13 }]}>SubhanAllah, walhamdulillah, wa la ilaha illallah, wallahu akbar</Text>
@@ -288,26 +341,29 @@ function Guide({ user }) {
                 {list.length > 1 && <Pill kind="ghost" title="Next ›" style={st.smallPill} onPress={() => set({ duas: [...s.duas.filter((d) => d.id !== cur.id), cur] })} />}
               </View>
             ) : <Text style={[T.muted, { fontSize: 12.5, marginTop: 6 }]}>There is no set du'a for each round. Ask Allah for anything, in any language.</Text>}
-          </Card>
+          </View>
         )}
         {s.phase === 'rabbana' && (
-          <Card style={{ marginTop: 14 }}>
+          <View>
             <Eyebrow>Between the Yemeni Corner and the Black Stone</Eyebrow>
             <Ar size={24}>رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</Ar>
             <Text style={{ fontFamily: F.medium, color: C.text, fontSize: 14 }}>Rabbana atina fid-dunya hasanah, wa fil-akhirati hasanah, wa qina 'adhaban-nar.</Text>
             <Text style={[T.muted, { fontSize: 13, marginTop: 6 }]}>Our Lord, give us good in this world and good in the Hereafter, and protect us from the punishment of the Fire. (2:201)</Text>
             <Text style={[T.muted, { fontSize: 12, marginTop: 8 }]}>Playing on loop. Touch the Yemeni Corner with your right hand only if it's easy.</Text>
-          </Card>
+          </View>
         )}
         {s.phase === 'stone' && (
-          <Card style={{ marginTop: 14, alignItems: 'center' }}>
+          <View style={{ alignItems: 'center' }}>
             <Text style={{ fontFamily: F.semi, color: '#3FBF8A', fontSize: 12, letterSpacing: 1 }}>● AT THE BLACK STONE LINE</Text>
             <Text style={{ fontFamily: F.body, color: C.text, fontSize: 15, marginTop: 10, textAlign: 'center' }}>Face the Black Stone and raise your right hand</Text>
             <Text style={{ fontFamily: F.arabic, fontSize: 34, color: C.text, marginTop: 8 }}>بِسْمِ اللَّهِ، اللَّهُ أَكْبَرُ</Text>
             <Text style={[T.muted]}>Bismillah, Allahu Akbar</Text>
-          </Card>
+          </View>
         )}
 
+        </View>
+      )}
+      buttons={(
         <View style={{ flexDirection: 'row', gap: 10, marginTop: 16, alignItems: 'center' }}>
           <Pressable style={st.round} onPress={() => set({ round: Math.max(1, s.round - 1), phase: 'dua' })} accessibilityLabel="One round back"><Text style={st.roundTxt}>−1</Text></Pressable>
           <View style={{ flex: 1 }}>
@@ -317,10 +373,9 @@ function Guide({ user }) {
           </View>
           <Pressable style={st.round} onPress={() => set({ round: Math.min(7, s.round + 1), phase: 'dua' })} accessibilityLabel="One round forward"><Text style={st.roundTxt}>+1</Text></Pressable>
         </View>
-        {s.round === 1 && s.phase === 'dua' && <Text style={[T.muted, { fontSize: 12, marginTop: 12, textAlign: 'center' }]}>Start on the Black Stone line (the green light). Men: uncover the right shoulder for Tawaf.</Text>}
-      </ScrollView>
-    );
+      )} />;
   }
+
 
   /* Maqam & Zamzam */
   if (s.step === 'maqam') {
@@ -444,6 +499,12 @@ const st = StyleSheet.create({
   smallPill: { height: 38, borderRadius: 19, paddingHorizontal: 14 },
   round: { width: 58, height: 52, borderRadius: 26, backgroundColor: C.card, borderWidth: 1, borderColor: C.cardLine, alignItems: 'center', justifyContent: 'center' },
   roundTxt: { fontFamily: F.semi, fontSize: 17, color: C.text },
+  tTop: { position: 'absolute', left: 16, right: 16, top: 16, flexDirection: 'row', alignItems: 'center', gap: 10 },
+  tBtn: { width: 42, height: 42, borderRadius: 21, backgroundColor: 'rgba(20,20,28,0.72)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.14)', alignItems: 'center', justifyContent: 'center', ...glass },
+  tChip: { paddingVertical: 8, paddingHorizontal: 12, borderRadius: 99, backgroundColor: 'rgba(20,20,28,0.72)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.14)', ...glass },
+  tRound: { position: 'absolute', alignSelf: 'center', paddingVertical: 8, paddingHorizontal: 18, borderRadius: 99, backgroundColor: 'rgba(20,20,28,0.72)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.14)', ...glass },
+  sheet: { position: 'absolute', left: 0, right: 0, bottom: 0, borderTopLeftRadius: 30, borderTopRightRadius: 30, paddingHorizontal: 18, paddingTop: 10, paddingBottom: 22, backgroundColor: 'rgba(20,20,28,0.9)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.14)', ...glass },
+  handle: { width: 44, height: 5, borderRadius: 3, backgroundColor: 'rgba(255,255,255,0.35)' },
   legend: { fontFamily: F.medium, fontSize: 12, color: C.muted },
   big: { fontFamily: F.display, fontSize: 46, color: C.text, marginTop: -8 },
   phase: { fontFamily: F.medium, fontSize: 13.5, color: C.gold, textAlign: 'center', marginTop: 4 },

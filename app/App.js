@@ -32,6 +32,7 @@ import Player from './src/screens/Player';
 import Account from './src/screens/Account';
 import Adhkar from './src/screens/Adhkar';
 import Pilgrim, { hasAccess } from './src/screens/Pilgrim';
+import { useImmersive } from './src/immersive';
 import AdhkarReader from './src/screens/AdhkarReader';
 import AdhkarReminders from './src/screens/AdhkarReminders';
 import { setupNotifications, loadReminders, saveReminders } from './src/reminders';
@@ -84,6 +85,7 @@ function Shell({ catalogVersion, splashDone }) {
   const closePopup = () => { if (popup) dismissPopup(popup.id); setPopup(null); };
   const Screen = SCREENS[top.name];
   const isPlayer = top.name === 'Player';
+  const immersive = useImmersive();
   const showChrome = !isPlayer && !['Account', 'AdhkarReader', 'AdhkarReminders'].includes(top.name);
   const activeTab = stack[0].name === 'Pilgrim' ? 'Pilgrim' : stack[0].name === 'Seerah' ? 'Seerah' : stack[0].name === 'Adhkar' ? 'Adhkar' : top.name === 'Browse' ? (top.params?.tab === 'downloads' ? 'Downloads' : 'Browse') : stack[0].name === 'Browse' ? 'Browse' : top.name === 'Account' ? 'Account' : 'Home';
   return (
@@ -107,7 +109,7 @@ function Shell({ catalogVersion, splashDone }) {
           <View style={[st.miniBar, { width: `${p.status.duration ? (p.status.currentTime / p.status.duration) * 100 : 0}%` }]} />
         </Pressable>
       )}
-      {showChrome && (
+      {showChrome && !immersive && (
         <TabBar tabs={TABS} locked={hasAccess(user) ? [] : ['Pilgrim']} active={activeTab} onPress={(key) => (key === 'Account' ? nav.push('Account') : nav.tab(key))} />
       )}
       {popup && <Announcement item={popup} onClose={closePopup} onOpen={(i) => i.target?.surah && nav.push('Surah', { n: i.target.surah })} />}
