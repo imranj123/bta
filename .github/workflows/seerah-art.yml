@@ -4,6 +4,7 @@ on:
     inputs:
       season: { description: Season, required: true, default: '1' }
       episode: { description: Episode id (e.g. 02), required: true }
+      redo: { description: Slide numbers to repaint (e.g. 7,8), required: false, default: '' }
 permissions:
   contents: write
   actions: write
@@ -14,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install requests pillow
-      - run: python scripts/seerah_art.py "${{ inputs.season }}" "${{ inputs.episode }}"
+      - run: python scripts/seerah_art.py "${{ inputs.season }}" "${{ inputs.episode }}" "${{ inputs.redo }}"
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
       - name: Save and publish

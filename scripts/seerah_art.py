@@ -4,18 +4,20 @@ import base64, json, os, sys, io, requests
 from PIL import Image
 
 season, ep = int(sys.argv[1]), sys.argv[2].zfill(2)
+redo = {int(x) for x in (sys.argv[3] if len(sys.argv) > 3 else '').replace(' ', '').split(',') if x}
 data = json.load(open(f'content/seerah/s{season}.json'))
 e = next(x for x in data['episodes'] if x['id'] == ep)
 key = os.environ['OPENAI_API_KEY']
 ref = f'art-upload/seerah-s{season}e{ep}-1.jpg'
 if not os.path.exists(ref): ref = 'art-upload/seerah-s1e01-1.jpg'
-STYLE = ('\nMatch the painting style, palette and brushwork of the reference image exactly, as one series. '
+STYLE = ('\nUse the reference image ONLY for its painting style, palette and brushwork. Create a completely different composition and viewpoint: '
+         'do not reuse its sunset sky, mountain skyline, town layout or framing. Paint the scene described above. '
          'Portrait. No text or lettering, no faces in detail, no depiction of any prophet or angel.')
 MODELS = ['gpt-image-2.5-sunburst', 'gpt-image-2.5-flare', 'gpt-image-2', 'gpt-image-1.5', 'chatgpt-image-latest']
 made = []
 for s in e['slides']:
     out = f"art-upload/seerah-s{season}e{ep}-{s['n']}.jpg"
-    if os.path.exists(out): continue
+    if os.path.exists(out) and s['n'] not in redo: continue
     err = ''
     for m in MODELS:
         with open(ref, 'rb') as f:
