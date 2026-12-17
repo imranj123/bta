@@ -11,7 +11,7 @@ export default function Seerah({ nav }) {
   const p = usePlayer();
   const [cover, setCover] = useState({ uri: `${ART_BASE}/seerah-cover.jpg` });
   return (
-    <ScrollView contentContainerStyle={{ paddingBottom: 32 }}>
+    <ScrollView contentContainerStyle={{ paddingBottom: 150 }}>
       <View pointerEvents="none" style={{ position: 'absolute', left: 0, right: 0, top: 0, height: 440 }}>
         <Image source={cover} onError={() => setCover(slideUri(1, '01', 1))} style={StyleSheet.absoluteFill} resizeMode="cover" />
         <LinearGradient colors={['rgba(0,0,0,0.1)', 'rgba(0,0,0,0.5)', C.bg]} locations={[0, 0.7, 1]} style={StyleSheet.absoluteFill} />
