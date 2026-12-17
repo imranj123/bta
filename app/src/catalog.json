@@ -1,5 +1,5 @@
 {
- "version": 1797444915,
+ "version": 1797514255,
  "audioBase": "https://pub-b733805ea310402eaacba76cf02e66da.r2.dev/audio",
  "surahs": [
   {
@@ -574,7 +574,7 @@
        "at": 0.8775
       }
      ],
-     "hasAudio": false
+     "hasAudio": true
     },
     {
      "id": "04",
@@ -658,6 +658,264 @@
       {
        "n": 9,
        "at": 0.8499
+      }
+     ],
+     "hasAudio": false
+    },
+    {
+     "id": "06",
+     "label": "Episode 6",
+     "title": "An Orphan in Makkah",
+     "summary": "The inside of a tiny rock cave at night, a sky full of stars visible through the opening, total stillness, no people.",
+     "slides": [
+      {
+       "n": 1,
+       "at": 0.0
+      },
+      {
+       "n": 2,
+       "at": 0.0633
+      },
+      {
+       "n": 3,
+       "at": 0.1399
+      },
+      {
+       "n": 4,
+       "at": 0.1893
+      },
+      {
+       "n": 5,
+       "at": 0.3234
+      },
+      {
+       "n": 6,
+       "at": 0.5203
+      },
+      {
+       "n": 7,
+       "at": 0.6388
+      },
+      {
+       "n": 8,
+       "at": 0.8316
+      }
+     ],
+     "hasAudio": false
+    },
+    {
+     "id": "07",
+     "label": "Episode 7",
+     "title": "The Young Shepherd",
+     "summary": "A small bundle of food and a water skin resting on a rocky mountain path at dawn, a lamp glowing in a house far below.",
+     "slides": [
+      {
+       "n": 1,
+       "at": 0.0
+      },
+      {
+       "n": 2,
+       "at": 0.1148
+      },
+      {
+       "n": 3,
+       "at": 0.2145
+      },
+      {
+       "n": 4,
+       "at": 0.293
+      },
+      {
+       "n": 5,
+       "at": 0.435
+      },
+      {
+       "n": 6,
+       "at": 0.5702
+      },
+      {
+       "n": 7,
+       "at": 0.6185
+      },
+      {
+       "n": 8,
+       "at": 0.639
+      },
+      {
+       "n": 9,
+       "at": 0.8261
+      }
+     ],
+     "hasAudio": false
+    },
+    {
+     "id": "08",
+     "label": "Episode 8",
+     "title": "Al-Amin",
+     "summary": "The cave of Hira high on the mountain under a full moon, a soft, powerful light beginning to glow from within the cave.",
+     "slides": [
+      {
+       "n": 1,
+       "at": 0.0
+      },
+      {
+       "n": 2,
+       "at": 0.2389
+      },
+      {
+       "n": 3,
+       "at": 0.4028
+      },
+      {
+       "n": 4,
+       "at": 0.4656
+      },
+      {
+       "n": 5,
+       "at": 0.4914
+      },
+      {
+       "n": 6,
+       "at": 0.6144
+      },
+      {
+       "n": 7,
+       "at": 0.7447
+      },
+      {
+       "n": 8,
+       "at": 0.8121
+      }
+     ],
+     "hasAudio": false
+    },
+    {
+     "id": "09",
+     "label": "Episode 9",
+     "title": "Khadijah",
+     "summary": "A calm desert night sky with a crescent moon over silent mountains, peaceful and full of meaning.",
+     "slides": [
+      {
+       "n": 1,
+       "at": 0.0
+      },
+      {
+       "n": 2,
+       "at": 0.0592
+      },
+      {
+       "n": 3,
+       "at": 0.2281
+      },
+      {
+       "n": 4,
+       "at": 0.282
+      },
+      {
+       "n": 5,
+       "at": 0.3671
+      },
+      {
+       "n": 6,
+       "at": 0.4171
+      },
+      {
+       "n": 7,
+       "at": 0.655
+      },
+      {
+       "n": 8,
+       "at": 0.8255
+      }
+     ],
+     "hasAudio": false
+    },
+    {
+     "id": "10",
+     "label": "Episode 10",
+     "title": "The Black Stone",
+     "summary": "A large herd of one hundred camels gathered in the valley of Makkah at golden hour, dust in the air, the Kaaba in the distance, solemn and vast.",
+     "slides": [
+      {
+       "n": 1,
+       "at": 0.0
+      },
+      {
+       "n": 2,
+       "at": 0.0973
+      },
+      {
+       "n": 3,
+       "at": 0.2194
+      },
+      {
+       "n": 4,
+       "at": 0.2803
+      },
+      {
+       "n": 5,
+       "at": 0.3046
+      },
+      {
+       "n": 6,
+       "at": 0.5368
+      },
+      {
+       "n": 7,
+       "at": 0.6706
+      },
+      {
+       "n": 8,
+       "at": 0.7166
+      },
+      {
+       "n": 9,
+       "at": 0.8253
+      }
+     ],
+     "hasAudio": false
+    },
+    {
+     "id": "11",
+     "label": "Episode 11",
+     "title": "The Cave of Hira",
+     "summary": "A lone camel walking forward across a desert at sunrise, fresh hoofprints behind it, a thin stream of water shining in the sand, hopeful and serene.",
+     "slides": [
+      {
+       "n": 1,
+       "at": 0.0
+      },
+      {
+       "n": 2,
+       "at": 0.1501
+      },
+      {
+       "n": 3,
+       "at": 0.3186
+      },
+      {
+       "n": 4,
+       "at": 0.3921
+      },
+      {
+       "n": 5,
+       "at": 0.4429
+      },
+      {
+       "n": 6,
+       "at": 0.5551
+      },
+      {
+       "n": 7,
+       "at": 0.5975
+      },
+      {
+       "n": 8,
+       "at": 0.7092
+      },
+      {
+       "n": 9,
+       "at": 0.7816
       }
      ],
      "hasAudio": false
