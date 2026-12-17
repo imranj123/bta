@@ -50,7 +50,9 @@ export function useGroup(user, step) {
       if (payload.lost && payload.from !== me) { setAlert(payload); try { Vibration.vibrate([0, 400, 200, 400]); } catch {} }
       if (payload.meet) save({ ...g, meet: payload.meet });
     });
+    let dead = false;
     c.subscribe((status) => {
+      if (dead) return;
       setConn(status);
       if (status === 'SUBSCRIBED') { ch.current = c; setLive(Date.now()); }
       if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED') { ch.current = null; setTimeout(() => setRetry((r) => r + 1), 4000); }
@@ -58,7 +60,7 @@ export function useGroup(user, step) {
     const wake = () => { if (document.visibilityState === 'visible') setLive(Date.now()); };
     if (Platform.OS === 'web') document.addEventListener('visibilitychange', wake);
     const beat = setInterval(() => setLive(Date.now()), 20000);
-    return () => { clearInterval(beat); if (Platform.OS === 'web') document.removeEventListener('visibilitychange', wake); supabase.removeChannel(c); ch.current = null; setMembers({}); };
+    return () => { dead = true; clearInterval(beat); if (Platform.OS === 'web') document.removeEventListener('visibilitychange', wake); supabase.removeChannel(c); ch.current = null; setMembers({}); };
   }, [g?.code, retry]);
 
   // Publish my state whenever it changes (throttled by GPS updates).
