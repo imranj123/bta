@@ -4,6 +4,7 @@ import base64, json, os, sys, io, requests
 from PIL import Image
 
 season, ep = int(sys.argv[1]), sys.argv[2].zfill(2)
+only = {int(x) for x in os.environ.get('ONLY', '').replace(' ', '').split(',') if x}
 redo = {int(x) for x in (sys.argv[3] if len(sys.argv) > 3 else '').replace(' ', '').split(',') if x}
 data = json.load(open(f'content/seerah/s{season}.json'))
 e = next(x for x in data['episodes'] if x['id'] == ep)
@@ -17,6 +18,7 @@ MODELS = ['gpt-image-2.5-sunburst', 'gpt-image-2.5-flare', 'gpt-image-2', 'gpt-i
 made = []
 for s in e['slides']:
     out = f"art-upload/seerah-s{season}e{ep}-{s['n']}.jpg"
+    if only and s['n'] not in only: continue
     if os.path.exists(out) and s['n'] not in redo: continue
     err = ''
     for m in MODELS:

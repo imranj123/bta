@@ -8,6 +8,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  actions: write
 concurrency: { group: daily-voice, cancel-in-progress: false }
 jobs:
   check:
@@ -83,6 +84,15 @@ jobs:
           git config user.name "bta-bot"; git config user.email "bta-bot@users.noreply.github.com"
           git add public app/src/catalog.json && git commit -m "New lesson audio (daily run)"
           git pull --rebase && git push
+      - name: Paint artwork for newly released Seerah episodes
+        if: steps.new.outputs.audio != '0'
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          for f in $(git diff --name-only --diff-filter=A HEAD~1 HEAD -- 'public/audio/seerah/*/*.mp3'); do
+            season=$(echo "$f" | sed -E 's#.*/s([0-9]+)/.*#\1#'); ep=$(basename "$f" .mp3)
+            echo "Episode s$season e$ep is out: painting its slides"
+            gh workflow run seerah-art.yml -f season="$season" -f episode="$ep" || true
+          done
       - name: Copy new audio to Cloudflare R2
         if: steps.new.outputs.audio != '0'
         env:

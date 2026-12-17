@@ -4,7 +4,9 @@ on:
     inputs:
       season: { description: Season, required: true, default: '1' }
       episode: { description: Episode id (e.g. 02), required: true }
+      only: { description: Paint only these slides (e.g. 1), required: false, default: '' }
       redo: { description: Slide numbers to repaint (e.g. 7,8), required: false, default: '' }
+concurrency: { group: seerah-art, cancel-in-progress: false }
 permissions:
   contents: write
   actions: write
@@ -18,6 +20,7 @@ jobs:
       - run: python scripts/seerah_art.py "${{ inputs.season }}" "${{ inputs.episode }}" "${{ inputs.redo }}"
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ONLY: ${{ inputs.only }}
       - name: Save and publish
         env:
           GH_TOKEN: ${{ github.token }}
