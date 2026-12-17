@@ -36,10 +36,17 @@ def chunks(script):
     return out
 
 
-def tts(text, voice, key, style):
+# Sent with every chunk (not part of the cache key, so finished chunks stay valid).
+# Gemini once read whole English paragraphs in Arabic; this keeps it in English.
+LANGUAGE = ("IMPORTANT: The script is in ENGLISH. Read every sentence in English, word for word, exactly as written. "
+            "Never translate anything into Arabic or any other language. Only individual Arabic words, names and "
+            "quoted du'as written in Arabic script or transliteration are pronounced in Arabic.")
+
+
+def tts(text, voice, key, style, force=False):
     h = hashlib.sha1(f"{MODELS[0]}|{voice}|{style}|{text}".encode()).hexdigest()
     cached = os.path.join(CACHE, h + ".pcm")
-    if os.path.exists(cached):
+    if os.path.exists(cached) and not force:
         print("    cached")
         return open(cached, "rb").read()
     pcm = _tts(text, voice, key, style)
@@ -49,7 +56,7 @@ def tts(text, voice, key, style):
 
 
 def _tts(text, voice, key, style):
-    body = {"contents": [{"parts": [{"text": f"{style}\n\n{text}"}]}],
+    body = {"contents": [{"parts": [{"text": f"{style}\n\n{LANGUAGE}\n\n{text}"}]}],
             "generationConfig": {"responseModalities": ["AUDIO"], "temperature": 0.6,
                                  "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}
     last = None
@@ -134,7 +141,9 @@ def make_lesson(s, l, voice, key, style, silence, out=None):
     try:
         for i, t in enumerate(parts):
             print(f"  chunk {i+1}/{len(parts)}")
-            pcm += tts(t, voice, key, style) + (silence if i < len(parts) - 1 else b"")
+            force = any(snip in t for snip in l.get("revoice", []))  # parts a listener reported as misread
+            if force: print("    re-voicing this part")
+            pcm += tts(t, voice, key, style, force) + (silence if i < len(parts) - 1 else b"")
     except QuotaExhausted:
         done = sum(os.path.exists(os.path.join(CACHE, hashlib.sha1(f"{MODELS[0]}|{voice}|{style}|{t}".encode()).hexdigest() + ".pcm")) for t in parts)
         global QUOTA_HIT; QUOTA_HIT = True
