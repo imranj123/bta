@@ -154,6 +154,7 @@ def make_lesson(s, l, voice, key, style, silence, out=None):
     write_mp3(pcm, out)
     if "/seerah/" in out:
         add_music_bed(out, l.get("music"))
+        if l.get("revoice"): open(out.replace(".mp3", ".revoiced"), "w").write("done\n")
     print(f"  saved {out}")
     return True
 
@@ -179,7 +180,9 @@ def main():
             c = json.load(open(f))
             for e in c["episodes"]:
                 out = f"public/audio/seerah/s{c['season']}/{e['id']}.mp3"
-                if e.get("script") and not e.get("paused") and not os.path.exists(out):
+                # An episode marked for re-voicing keeps its old audio until the new one is ready.
+                redo = e.get("revoice") and not os.path.exists(out.replace(".mp3", ".revoiced"))
+                if e.get("script") and not e.get("paused") and (not os.path.exists(out) or redo):
                     e.setdefault("music", c.get("music"))
                     seerah.append((f"Seerah S{c['season']}", e, out))
         todo += seerah  # tafsir lessons first, then Seerah episodes
