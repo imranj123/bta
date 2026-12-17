@@ -9,7 +9,7 @@ import { usePosition, useTawafSweep, distance, KAABA, SAFA, MARWA } from '../umr
 import GroupScreen, { useGroup } from '../PilgrimGroup';
 
 // Pilgrim's Guide (Umrah). Locked to early-access emails until release.
-export const EARLY_ACCESS = ['imranjiffry96@gmail.com'];
+export const EARLY_ACCESS = ['imranjiffry96@gmail.com', 'hello.saraanam@gmail.com'];
 export const hasAccess = (user) => !!user?.email && EARLY_ACCESS.includes(user.email.trim().toLowerCase());
 
 const KEY = 'bta.umrah';
