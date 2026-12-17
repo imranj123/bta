@@ -43,6 +43,23 @@ LANGUAGE = ("IMPORTANT: The script is in ENGLISH. Read every sentence in English
             "quoted du'as written in Arabic script or transliteration are pronounced in Arabic.")
 
 
+def spoken_language(pcm, key):
+    """Ask Gemini which language a voiced chunk is spoken in (used to catch English read out as Arabic)."""
+    import io, wave
+    buf = io.BytesIO(); w = wave.open(buf, "wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(RATE); w.writeframes(pcm[: RATE * 2 * 40]); w.close()
+    body = {"contents": [{"parts": [{"inline_data": {"mime_type": "audio/wav", "data": base64.b64encode(buf.getvalue()).decode()}},
+                                    {"text": "In which language are most of the sentences in this recording spoken? Answer with one word: English or Arabic."}]}]}
+    for model in ["gemini-2.5-flash", "gemini-2.0-flash"]:
+        try:
+            req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                                         data=json.dumps(body).encode(), headers={"Content-Type": "application/json", "x-goog-api-key": key})
+            with urllib.request.urlopen(req, timeout=120) as r:
+                return json.load(r)["candidates"][0]["content"]["parts"][0]["text"].strip().lower()
+        except Exception as e:
+            print(f"    language check via {model} failed: {e}")
+    return "unknown"
+
+
 def tts(text, voice, key, style, force=False):
     h = hashlib.sha1(f"{MODELS[0]}|{voice}|{style}|{text}".encode()).hexdigest()
     cached = os.path.join(CACHE, h + ".pcm")
@@ -50,6 +67,11 @@ def tts(text, voice, key, style, force=False):
         print("    cached")
         return open(cached, "rb").read()
     pcm = _tts(text, voice, key, style)
+    if force:  # a part that was misread before: make sure it is really English this time
+        for attempt in range(4):
+            lang = spoken_language(pcm, key); print(f"    spoken language: {lang}")
+            if "arabic" not in lang: break
+            print("    read in Arabic again, voicing once more"); pcm = _tts(text, voice, key, style)
     os.makedirs(CACHE, exist_ok=True)
     open(cached, "wb").write(pcm)
     return pcm
