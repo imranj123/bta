@@ -16,6 +16,8 @@ const code6 = () => Array.from({ length: 6 }, () => 'ABCDEFGHJKMNPQRSTUVWXYZ2345
 const ago = (t) => { const s = Math.round((Date.now() - t) / 1000); return s < 60 ? 'just now' : s < 3600 ? `${Math.round(s / 60)} min ago` : `${Math.round(s / 3600)} h ago`; };
 const dir = (b) => ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'][Math.round(b / 45) % 8];
 
+const fresh = (m) => Date.now() - (m.t || 0) < 70000;
+
 export function useGroup(user, step) {
   const [g, setG] = useState(null);            // { code, name, color, share, meet, joinedAt }
   const [members, setMembers] = useState({});
@@ -36,8 +38,8 @@ export function useGroup(user, step) {
       const st = c.presenceState();
       // Keep people we've seen even if their phone briefly drops off (screen locked, weak signal).
       setMembers((old) => {
-        const m = {}; Object.entries(old).forEach(([k, v]) => { m[k] = { ...v, online: false }; });
-        Object.entries(st).forEach(([k, arr]) => { m[k] = { ...arr[arr.length - 1], online: true }; });
+        const m = { ...old };
+        Object.entries(st).forEach(([k, arr]) => { const v = arr[arr.length - 1]; m[v.id || k] = v; });
         return m;
       });
     });
@@ -88,7 +90,7 @@ function Radar({ members, me, pos }) {
       <SvgText x={300} y={164} fill={C.faint} fontSize={10} textAnchor="end">{far >= 1000 ? `${(far / 1000).toFixed(1)} km` : `${Math.round(far)} m`}</SvgText>
       {kaabaNear && <G transform={`rotate(45 ${k.x} ${k.y})`}><Rect x={k.x - 7} y={k.y - 7} width={14} height={14} fill="#111" stroke="#C9A86A" strokeWidth={1.5} /></G>}
       {list.map((m) => { const p = place(m); return (
-        <G key={m.id}><Circle cx={p.x} cy={p.y} r={8} fill={m.color} opacity={m.online === false ? 0.45 : 1} stroke="#fff" strokeWidth={2} />
+        <G key={m.id}><Circle cx={p.x} cy={p.y} r={8} fill={m.color} opacity={fresh(m) ? 1 : 0.45} stroke="#fff" strokeWidth={2} />
           <SvgText x={p.x} y={p.y - 13} fill={C.text} fontSize={11} textAnchor="middle">{m.name}</SvgText></G>); })}
       {pos && <G><Circle cx={160} cy={160} r={Math.min(60, (pos.acc / far) * 140)} fill="rgba(127,164,255,0.15)" /><Circle cx={160} cy={160} r={7} fill="#7FA4FF" stroke="#fff" strokeWidth={2} /></G>}
     </Svg>
@@ -119,7 +121,7 @@ export default function GroupScreen({ G, header, Card, Pill, user }) {
   const others = Object.values(G.members).filter((m) => m.id !== G.me);
   return (
     <ScrollView contentContainerStyle={st.page} keyboardShouldPersistTaps="handled">
-      {header('Your group', `Code ${G.g.code} · ${Object.values(G.members).filter((m) => m.online !== false).length || 1} online`)}
+      {header('Your group', `Code ${G.g.code} · ${Object.values(G.members).filter(fresh).length || 1} online`)}
       {G.alert && (
         <Pressable onPress={G.clearAlert}><Card style={{ borderColor: '#E5484D', backgroundColor: 'rgba(229,72,77,0.15)', marginBottom: 12 }}>
           <Text style={st.cardTitle}>{G.alert.name} is lost</Text>
@@ -141,7 +143,7 @@ export default function GroupScreen({ G, header, Card, Pill, user }) {
         <Card key={m.id} style={{ marginTop: 8, flexDirection: 'row', alignItems: 'center', gap: 12 }}>
           <View style={{ width: 14, height: 14, borderRadius: 7, backgroundColor: m.color }} />
           <View style={{ flex: 1 }}><Text style={st.cardTitle}>{m.name}</Text>
-            <Text style={[T.muted, { fontSize: 12.5 }]}>{m.online === false ? `Offline · last seen ${ago(m.t)}` : `${m.step || 'In the Haram'} · online`}{m.lat && G.pos ? ` · ${Math.round(distance(G.pos, m))} m ${dir(bearing(G.pos, m))}` : m.lat ? '' : ' · location off'}</Text></View>
+            <Text style={[T.muted, { fontSize: 12.5 }]}>{!fresh(m) ? `Offline · last seen ${ago(m.t)}` : `${m.step || 'In the Haram'} · online`}{m.lat && G.pos ? ` · ${Math.round(distance(G.pos, m))} m ${dir(bearing(G.pos, m))}` : m.lat ? '' : ' · location off'}</Text></View>
         </Card>
       ))}
       <Text style={[T.eyebrow, { marginTop: 16 }]}>Quick messages</Text>
