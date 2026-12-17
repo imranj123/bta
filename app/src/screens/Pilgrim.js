@@ -68,16 +68,17 @@ function Locked({ nav, user }) {
 /* ---------- Tawaf ring ---------- */
 function Ring({ round, phase }) {
   const r = 96, len = 2 * Math.PI * r;
-  const part = phase === 'dua' ? 0.35 : phase === 'rabbana' ? 0.8 : 1;
+  const part = phase === 'dua' ? 0.4 : phase === 'rabbana' ? 0.87 : 1;
   const done = Math.min(1, part);
   return (
     <View style={{ alignItems: 'center', marginTop: 6 }}>
       <Svg width={230} height={230} viewBox="0 0 230 230">
         <Circle cx={115} cy={115} r={r} stroke={C.track} strokeWidth={12} fill="none" />
         <Circle cx={115} cy={115} r={r} stroke={C.gold} strokeWidth={12} fill="none" strokeLinecap="round"
-          strokeDasharray={`${len * done} ${len}`} transform="translate(230,0) scale(-1,1) rotate(0 115 115)" />
+          strokeDasharray={`${len * done} ${len}`} transform="translate(0,230) scale(1,-1)" />
         <G transform="rotate(45 115 115)"><Rect x={87} y={87} width={56} height={56} fill="#15130F" stroke="#C9A86A" strokeWidth={2} /></G>
         <Circle cx={211} cy={115} r={7} fill="#3FBF8A" />
+        <Circle cx={115} cy={211} r={6} fill="#7FA4FF" />
       </Svg>
       <View style={{ position: 'absolute', top: 86, alignItems: 'center' }} pointerEvents="none" />
       <Text style={st.big}>{round}<Text style={{ fontSize: 20, color: C.muted }}> / 7</Text></Text>
