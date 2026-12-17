@@ -6,6 +6,13 @@ import { supabase } from './supabase';
 import { C, F } from './theme';
 import { T, Icon } from './ui';
 import { usePosition, distance, bearing, KAABA } from './umrahTrack';
+import { Image } from 'react-native';
+
+// The painted map is drawn over the real OpenStreetMap plan: this is the area it covers.
+const MAP = { lat: 21.4225165, lng: 39.8262, span: 0.0062, img: require('../assets/haram-map.jpg') };
+const onMap = (p) => { const f = mapXY(p); return f.x > 0.02 && f.x < 0.98 && f.y > 0.02 && f.y < 0.98; };
+function mapXY(p) { return { x: 0.5 + ((p.lng - MAP.lng) * Math.cos((MAP.lat * Math.PI) / 180)) / MAP.span, y: 0.5 + (MAP.lat - p.lat) / MAP.span }; }
+const TEST_START = { lat: 21.42252, lng: 39.82648 }; // beside the Black Stone corner
 
 // Group finder: live, private, temporary. Uses Supabase Realtime presence, so nothing is stored in a
 // database: a member's position exists only while they are connected, and disappears when they leave.
@@ -27,7 +34,10 @@ export function useGroup(user, step) {
   const [live, setLive] = useState(0);
   const [conn, setConn] = useState('connecting');
   const [retry, setRetry] = useState(0);
-  const { pos } = usePosition(!!g?.share);
+  const { pos: real } = usePosition(!!g?.share);
+  // Test mode: move my real walking onto the Haram, so the map can be tried anywhere.
+  useEffect(() => { if (g?.test && real && !g.anchor) save({ ...g, anchor: { lat: real.lat, lng: real.lng } }); }, [g?.test, !!real]);
+  const pos = g?.test && real && g.anchor ? { ...real, lat: TEST_START.lat + (real.lat - g.anchor.lat), lng: TEST_START.lng + (real.lng - g.anchor.lng) } : real;
   const me = g?.me || user?.id || 'guest';
 
   useEffect(() => { AsyncStorage.getItem(KEY).then((v) => { const o = JSON.parse(v || 'null'); if (o && Date.now() - o.joinedAt < 24 * 3600e3) setG(o); else AsyncStorage.removeItem(KEY); }).catch(() => {}); }, []);
@@ -77,9 +87,34 @@ export function useGroup(user, step) {
     join: (code, name) => save({ code: code.trim().toUpperCase(), name: name || user?.user_metadata?.full_name || 'Me', color: COLORS[Math.floor(Math.random() * COLORS.length)], share: true, joinedAt: Date.now(), me: Math.random().toString(36).slice(2, 10) }),
     leave: () => save(null),
     setShare: (v) => save({ ...g, share: v }),
+    setTest: (v) => save({ ...g, test: v, anchor: null }),
     setMeet: (m) => { save({ ...g, meet: m }); send(`Meeting point: ${m}`, { meet: m }); },
     send, lost: () => send("I'm lost, please help", { lost: true }),
   };
+}
+
+function HaramMap({ members, me, pos, meet }) {
+  const [w, setW] = useState(0);
+  const list = Object.values(members).filter((m) => m.id !== me && m.lat && onMap(m));
+  const pin = (p, color, label, key, faded) => {
+    const f = mapXY(p);
+    return (
+      <View key={key} pointerEvents="none" style={{ position: 'absolute', left: f.x * w - 40, top: f.y * w - 34, width: 80, alignItems: 'center', opacity: faded ? 0.5 : 1 }}>
+        <Text numberOfLines={1} style={{ fontFamily: F.semi, fontSize: 11, color: '#fff', textShadowColor: '#000', textShadowRadius: 4 }}>{label}</Text>
+        <View style={{ width: 18, height: 18, borderRadius: 9, backgroundColor: color, borderWidth: 2.5, borderColor: '#fff', marginTop: 3 }} />
+      </View>
+    );
+  };
+  return (
+    <View onLayout={(e) => setW(e.nativeEvent.layout.width)} style={{ width: '100%', aspectRatio: 1, borderRadius: 20, overflow: 'hidden', backgroundColor: '#0d1526' }}>
+      <Image source={MAP.img} style={{ width: '100%', height: '100%' }} resizeMode="cover" />
+      {w > 0 && list.map((m) => pin(m, m.color, m.name, m.id, !fresh(m)))}
+      {w > 0 && pos && onMap(pos) && pin(pos, '#7FA4FF', 'You', 'me')}
+      {meet ? <View style={{ position: 'absolute', left: 10, top: 10, paddingVertical: 5, paddingHorizontal: 10, borderRadius: 99, backgroundColor: 'rgba(0,0,0,0.6)' }}><Text style={{ fontFamily: F.medium, fontSize: 11.5, color: '#fff' }}>Meet: {meet}</Text></View> : null}
+      <View style={{ position: 'absolute', right: 10, bottom: 10, paddingVertical: 4, paddingHorizontal: 8, borderRadius: 99, backgroundColor: 'rgba(0,0,0,0.6)' }}><Text style={{ fontFamily: F.semi, fontSize: 11, color: '#fff' }}>N ↑</Text></View>
+      <Text style={{ position: 'absolute', left: 10, bottom: 8, fontSize: 9, color: 'rgba(255,255,255,0.6)' }}>Map data © OpenStreetMap contributors</Text>
+    </View>
+  );
 }
 
 function Radar({ members, me, pos }) {
@@ -136,7 +171,12 @@ export default function GroupScreen({ G, header, Card, Pill, user }) {
           <Text style={[T.muted, { marginTop: 4 }]}>{G.alert.lat && G.pos ? `About ${Math.round(distance(G.pos, G.alert))} m to the ${dir(bearing(G.pos, G.alert))} of you.` : 'Their position is on the map.'} Tap to dismiss.</Text>
         </Card></Pressable>
       )}
-      <Card style={{ padding: 8 }}><Radar members={G.members} me={G.me} pos={G.g.share ? G.pos : null} /></Card>
+      {(() => { const inHaram = (G.pos && onMap(G.pos)) || others.some((m) => m.lat && onMap(m)); const meet = G.g.meet || Object.values(G.members).find((m) => m.meet)?.meet;
+        return inHaram ? <HaramMap members={G.members} me={G.me} pos={G.g.share ? G.pos : null} meet={meet} />
+          : <Card style={{ padding: 8 }}><Radar members={G.members} me={G.me} pos={G.g.share ? G.pos : null} /><Text style={[T.muted, { fontSize: 12, textAlign: 'center', marginBottom: 6 }]}>The Haram map appears when you're in Makkah, or turn on Test below.</Text></Card>; })()}
+      <Pressable onPress={() => G.setTest(!G.g.test)} style={[st.chip, { marginTop: 10, alignSelf: 'flex-start', flexDirection: 'row', gap: 8, alignItems: 'center' }, G.g.test && { backgroundColor: C.gold }]} accessibilityRole="switch" accessibilityState={{ checked: !!G.g.test }}>
+        <Text style={[st.chipTxt, G.g.test && { color: C.onGold }]}>{G.g.test ? '✓ Test: you are placed at the Haram' : 'Test: place me at the Haram'}</Text>
+      </Pressable>
       <Card style={{ marginTop: 12 }}>
         <Text style={st.label}>Meeting point</Text>
         <Text style={st.cardTitle}>{G.g.meet || Object.values(G.members).find((m) => m.meet)?.meet || 'Not set yet'}</Text>
