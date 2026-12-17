@@ -24,6 +24,9 @@ const paths = {
   book: <><Path d="M4 19V6a2 2 0 0 1 2-2h5v15H6a2 2 0 0 0-2 2" /><Path d="M20 19V6a2 2 0 0 0-2-2h-5v15h5a2 2 0 0 1 2 2" /></>,
   rewind: <><Path d="M3 12a9 9 0 1 0 3-6.7" /><Path d="M3 4v5h5" /></>,
   share: <><Path d="M12 3v12" /><Path d="M7 8l5-5 5 5" /><Path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" /></>,
+  lock: <><Path d="M6 11h12v9H6z" /><Path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3" /></>,
+  close: <><Path d="M6 6l12 12M18 6L6 18" /></>,
+  kaaba: <><Path d="M4 8l8-4 8 4v9l-8 4-8-4z" /><Path d="M4 8l8 4 8-4M12 12v9" /><Path d="M4 11.5l8 4 8-4" /></>,
   forward: <><Path d="M21 12a9 9 0 1 1-3-6.7" /><Path d="M21 4v5h-5" /></>,
 };
 export function Icon({ name, size = 22, color = C.text, width = 1.8 }) {

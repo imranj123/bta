@@ -31,12 +31,13 @@ import Surah from './src/screens/Surah';
 import Player from './src/screens/Player';
 import Account from './src/screens/Account';
 import Adhkar from './src/screens/Adhkar';
+import Pilgrim, { hasAccess } from './src/screens/Pilgrim';
 import AdhkarReader from './src/screens/AdhkarReader';
 import AdhkarReminders from './src/screens/AdhkarReminders';
 import { setupNotifications, loadReminders, saveReminders } from './src/reminders';
 
-const SCREENS = { Reciter, Seerah, News, Home, Browse, Surah, Player, Account, Adhkar, AdhkarReader, AdhkarReminders };
-const TABS = [['Home', 'home', 'Home'], ['Browse', 'list', 'Surahs'], ['Seerah', 'moon', 'Seerah'], ['Adhkar', 'beads', 'Adhkar']];
+const SCREENS = { Reciter, Seerah, News, Home, Browse, Surah, Player, Account, Adhkar, AdhkarReader, AdhkarReminders, Pilgrim };
+const TABS = [['Home', 'home', 'Home'], ['Browse', 'list', 'Surahs'], ['Seerah', 'moon', 'Seerah'], ['Adhkar', 'beads', 'Adhkar'], ['Pilgrim', 'kaaba', "Pilgrim's Guide"]];
 
 function Shell({ catalogVersion, splashDone }) {
   const p = usePlayer();
@@ -84,7 +85,7 @@ function Shell({ catalogVersion, splashDone }) {
   const Screen = SCREENS[top.name];
   const isPlayer = top.name === 'Player';
   const showChrome = !isPlayer && !['Account', 'AdhkarReader', 'AdhkarReminders'].includes(top.name);
-  const activeTab = stack[0].name === 'Seerah' ? 'Seerah' : stack[0].name === 'Adhkar' ? 'Adhkar' : top.name === 'Browse' ? (top.params?.tab === 'downloads' ? 'Downloads' : 'Browse') : stack[0].name === 'Browse' ? 'Browse' : top.name === 'Account' ? 'Account' : 'Home';
+  const activeTab = stack[0].name === 'Pilgrim' ? 'Pilgrim' : stack[0].name === 'Seerah' ? 'Seerah' : stack[0].name === 'Adhkar' ? 'Adhkar' : top.name === 'Browse' ? (top.params?.tab === 'downloads' ? 'Downloads' : 'Browse') : stack[0].name === 'Browse' ? 'Browse' : top.name === 'Account' ? 'Account' : 'Home';
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: C.bg }} edges={['top', 'bottom']}>
       <StatusBar style={C.status} />
@@ -107,7 +108,7 @@ function Shell({ catalogVersion, splashDone }) {
         </Pressable>
       )}
       {showChrome && (
-        <TabBar tabs={TABS} active={activeTab} onPress={(key) => (key === 'Account' ? nav.push('Account') : nav.tab(key))} />
+        <TabBar tabs={TABS} locked={hasAccess(user) ? [] : ['Pilgrim']} active={activeTab} onPress={(key) => (key === 'Account' ? nav.push('Account') : nav.tab(key))} />
       )}
       {popup && <Announcement item={popup} onClose={closePopup} onOpen={(i) => i.target?.surah && nav.push('Surah', { n: i.target.surah })} />}
     </SafeAreaView>

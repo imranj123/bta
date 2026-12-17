@@ -1,0 +1,351 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { ScrollView, View, Text, Pressable, TextInput, StyleSheet, Platform, Vibration } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import Svg, { Circle, Rect, G } from 'react-native-svg';
+import { C, F } from '../theme';
+import { T, Icon, Button } from '../ui';
+import { FadeIn } from '../motion';
+
+// Pilgrim's Guide (Umrah). Locked to early-access emails until release.
+export const EARLY_ACCESS = ['imranjiffry96@gmail.com'];
+export const hasAccess = (user) => !!user?.email && EARLY_ACCESS.includes(user.email.trim().toLowerCase());
+
+const KEY = 'bta.umrah';
+const AUDIO = (g) => `https://cdn.islamic.network/quran/audio/128/ar.alafasy/${g}.mp3`;
+const RABBANA_AUDIO = AUDIO(208); // 2:201
+const IDEAS = ['Parents', 'Spouse & children', 'People who asked me to pray', 'Forgiveness', 'Health', 'Rizq & work', 'Those who passed away', 'The ummah'];
+const FOCUS = ['Praise and thanks for reaching His House', 'Forgiveness for yourself', 'Parents, living or passed away', 'Spouse, children and family', 'People who asked you to pray for them', 'Health, rizq and work', 'The ummah, the sick, and a good ending'];
+const CHECKS = ['Ihram worn (men: two white sheets)', 'Intention made before the miqat', 'Talbiyah: Labbayk Allahumma labbayk', 'Wudu done', 'My du\'a list ready'];
+const vib = (ms = 120) => { try { Vibration.vibrate(ms); } catch {} };
+
+function useAudio() {
+  const a = useRef(null);
+  useEffect(() => () => a.current?.pause?.(), []);
+  return {
+    play: (url, loop) => { if (Platform.OS !== 'web') return; a.current?.pause?.(); a.current = new window.Audio(url); a.current.loop = !!loop; a.current.play().catch(() => {}); },
+    stop: () => a.current?.pause?.(),
+  };
+}
+
+function Card({ children, style }) { return <View style={[st.card, style]}>{children}</View>; }
+function Pill({ title, onPress, kind = 'primary', style }) {
+  return (
+    <Pressable onPress={onPress} style={[st.pill, kind === 'ghost' && st.pillGhost, style]} accessibilityRole="button">
+      <Text style={[st.pillText, kind === 'ghost' && { color: C.text }]}>{title}</Text>
+    </Pressable>
+  );
+}
+const Ar = ({ children, size = 24 }) => <Text style={{ fontFamily: F.arabic, fontSize: size, lineHeight: size * 1.75, color: C.text, textAlign: 'right', writingDirection: 'rtl' }}>{children}</Text>;
+const Eyebrow = ({ children }) => <Text style={st.eyebrow}>{children}</Text>;
+
+/* ---------- Locked page ---------- */
+function Locked({ nav, user }) {
+  return (
+    <ScrollView contentContainerStyle={{ padding: 20, paddingTop: 16, paddingBottom: 120 }}>
+      <FadeIn>
+        <View style={st.lockBadge}><Icon name="lock" size={26} color={C.onGold} /></View>
+        <Text style={[T.eyebrow, { marginTop: 18 }]}>Coming soon</Text>
+        <Text style={[T.h1, { marginTop: 4 }]}>Pilgrim's Guide</Text>
+        <Text style={[T.muted, { marginTop: 8, lineHeight: 22 }]}>Your Umrah, step by step. It counts your rounds, tells you what to say at each point, keeps your own du'as ready for every round, and helps your family find each other in the Haram.</Text>
+        {[['Tawaf, round by round', 'A round counter, reminders at the Black Stone and the Yemeni Corner, and Rabbana atina played on loop.'],
+          ["My du'a list", 'Write your du\'as before you go. The app shows them in each round so you don\'t forget anyone.'],
+          ["Prayer, Zamzam and Sa'i", 'What to recite at Maqam Ibrahim, Safa and Marwa, with a lap counter.'],
+          ['Group finder', 'See your family in the Haram, agree a meeting point, and send an "I\'m lost" alert.']].map(([t, d]) => (
+          <Card key={t} style={{ marginTop: 12 }}><Text style={st.cardTitle}>{t}</Text><Text style={[T.muted, { marginTop: 4, lineHeight: 20 }]}>{d}</Text></Card>
+        ))}
+        <Card style={{ marginTop: 18, borderColor: C.gold }}>
+          <Text style={st.cardTitle}>Early access by email only</Text>
+          <Text style={[T.muted, { marginTop: 6, lineHeight: 20 }]}>
+            {user?.email ? `${user.email} isn't on the early-access list yet. It will open for everyone when it's released, in sha Allah.` : 'If your email has early access, sign in to open the guide.'}
+          </Text>
+          {!user?.email && <Button title="Sign in" onPress={() => nav.push('Account', { reason: 'pilgrim' })} style={{ marginTop: 14 }} />}
+        </Card>
+      </FadeIn>
+    </ScrollView>
+  );
+}
+
+/* ---------- Tawaf ring ---------- */
+function Ring({ round, phase }) {
+  const r = 96, len = 2 * Math.PI * r;
+  const part = phase === 'dua' ? 0.35 : phase === 'rabbana' ? 0.8 : 1;
+  const done = Math.min(1, part);
+  return (
+    <View style={{ alignItems: 'center', marginTop: 6 }}>
+      <Svg width={230} height={230} viewBox="0 0 230 230">
+        <Circle cx={115} cy={115} r={r} stroke={C.track} strokeWidth={12} fill="none" />
+        <Circle cx={115} cy={115} r={r} stroke={C.gold} strokeWidth={12} fill="none" strokeLinecap="round"
+          strokeDasharray={`${len * done} ${len}`} transform="translate(230,0) scale(-1,1) rotate(0 115 115)" />
+        <G transform="rotate(45 115 115)"><Rect x={87} y={87} width={56} height={56} fill="#15130F" stroke="#C9A86A" strokeWidth={2} /></G>
+        <Circle cx={211} cy={115} r={7} fill="#3FBF8A" />
+      </Svg>
+      <View style={{ position: 'absolute', top: 86, alignItems: 'center' }} pointerEvents="none" />
+      <Text style={st.big}>{round}<Text style={{ fontSize: 20, color: C.muted }}> / 7</Text></Text>
+    </View>
+  );
+}
+
+/* ---------- The guide ---------- */
+export default function Pilgrim({ nav, user }) {
+  if (!hasAccess(user)) return <Locked nav={nav} user={user} />;
+  return <Guide />;
+}
+
+function Guide() {
+  const [s, setS] = useState(null);
+  const audio = useAudio();
+  useEffect(() => { AsyncStorage.getItem(KEY).then((v) => setS({ step: 'home', checks: {}, duas: [], round: 1, phase: 'dua', lap: 1, atHill: false, ...(JSON.parse(v || '{}')) })).catch(() => setS({ step: 'home', checks: {}, duas: [], round: 1, phase: 'dua', lap: 1 })); }, []);
+  const set = (patch) => setS((o) => { const n = { ...o, ...patch }; AsyncStorage.setItem(KEY, JSON.stringify(n)).catch(() => {}); return n; });
+  useEffect(() => { if (s?.step === 'tawaf' && s.phase === 'rabbana') audio.play(RABBANA_AUDIO, true); else audio.stop(); }, [s?.step, s?.phase]);
+  if (!s) return null;
+
+  const duasFor = (round) => {
+    const left = s.duas.filter((d) => !d.done);
+    const pinned = left.filter((d) => d.round === round || d.round === 'every');
+    const free = left.filter((d) => !d.round);
+    const share = free.filter((_, i) => i % Math.max(1, 8 - round) === 0 || round === 7);
+    return [...pinned, ...share];
+  };
+  const back = (step) => <Pressable onPress={() => set({ step })} style={st.back} accessibilityLabel="Back"><Icon name="back" size={20} /></Pressable>;
+  const header = (title, sub, to = 'home') => (
+    <View style={st.header}>{back(to)}<View style={{ flex: 1 }}><Text style={st.sub}>{sub}</Text><Text style={st.title}>{title}</Text></View></View>
+  );
+
+  /* Home */
+  if (s.step === 'home') {
+    const checked = CHECKS.filter((_, i) => s.checks[i]).length;
+    const steps = [['tawaf', 'Tawaf', '7 rounds around the Kaaba'], ['maqam', 'Prayer & Zamzam', "2 rak'ahs behind Maqam Ibrahim"], ['sai', "Sa'i", '7 laps between Safa and Marwa'], ['hair', 'Hair', 'Shave or shorten to finish']];
+    return (
+      <ScrollView contentContainerStyle={st.page}>
+        <Text style={[T.eyebrow]}>Early access</Text>
+        <Text style={[T.h1, { marginTop: 4 }]}>Pilgrim's Guide</Text>
+        <Text style={[T.muted, { marginTop: 6 }]}>Your Umrah, step by step.</Text>
+        <Card style={{ marginTop: 16 }}>
+          <Eyebrow>Before you go</Eyebrow>
+          {CHECKS.map((c, i) => (
+            <Pressable key={c} onPress={() => set({ checks: { ...s.checks, [i]: !s.checks[i] } })} style={st.checkRow} accessibilityRole="checkbox" accessibilityState={{ checked: !!s.checks[i] }}>
+              <View style={[st.box, s.checks[i] && { backgroundColor: C.gold, borderColor: C.gold }]}>{s.checks[i] && <Icon name="check" size={14} color={C.onGold} />}</View>
+              <Text style={{ fontFamily: F.body, color: C.text, fontSize: 14.5, flex: 1 }}>{c}</Text>
+            </Pressable>
+          ))}
+          <Text style={[T.muted, { marginTop: 6, fontSize: 12.5 }]}>{checked} of {CHECKS.length} done</Text>
+        </Card>
+        <Pressable onPress={() => set({ step: 'duas' })}><Card style={{ marginTop: 12 }}>
+          <Eyebrow>My du'a list</Eyebrow><Text style={st.cardTitle}>{s.duas.length ? `${s.duas.length} du'as ready` : "Write your du'as before you go"}</Text>
+          <Text style={[T.muted, { marginTop: 4 }]}>Shown to you in every round so you don't forget anyone ›</Text>
+        </Card></Pressable>
+        {steps.map(([k, t, d], i) => (
+          <Pressable key={k} onPress={() => set({ step: k })}><Card style={{ marginTop: 10, flexDirection: 'row', alignItems: 'center', gap: 14 }}>
+            <View style={[st.num, i === 0 && { backgroundColor: C.gold }]}><Text style={{ fontFamily: F.semi, color: i === 0 ? C.onGold : C.text }}>{i + 1}</Text></View>
+            <View style={{ flex: 1 }}><Text style={st.cardTitle}>{t}</Text><Text style={[T.muted, { fontSize: 13 }]}>{d}</Text></View>
+            <Text style={{ fontSize: 22, color: C.faint }}>›</Text>
+          </Card></Pressable>
+        ))}
+        <Card style={{ marginTop: 10, opacity: 0.7 }}>
+          <Eyebrow>Group finder</Eyebrow><Text style={st.cardTitle}>Find your family in the Haram</Text>
+          <Text style={[T.muted, { marginTop: 4 }]}>Coming in the next update.</Text>
+        </Card>
+        <Pill title={s.round > 1 || s.phase !== 'dua' ? `Continue Tawaf · round ${s.round}` : 'Start Tawaf'} onPress={() => set({ step: 'tawaf' })} style={{ marginTop: 18 }} />
+        <Text style={[T.muted, { fontSize: 12, marginTop: 14, lineHeight: 18 }]}>A helper, not a ruling. If you're unsure how many rounds you've done, build on the lower number you are sure of. Please check any question with a scholar.</Text>
+      </ScrollView>
+    );
+  }
+
+  /* Du'a list */
+  if (s.step === 'duas') return <DuaList s={s} set={set} header={header} />;
+
+  /* Tawaf */
+  if (s.step === 'tawaf') {
+    const list = duasFor(s.round);
+    const cur = list[0];
+    const nextRound = () => { vib(250); if (s.round >= 7) set({ step: 'maqam', phase: 'dua' }); else set({ round: s.round + 1, phase: 'dua' }); };
+    return (
+      <ScrollView contentContainerStyle={st.page}>
+        {header('Tawaf', `Round ${s.round} of 7 · Kaaba on your left`)}
+        <Ring round={s.round} phase={s.phase} />
+        <Text style={st.phase}>{s.phase === 'dua' ? "Black Stone → Yemeni Corner · your du'as" : s.phase === 'rabbana' ? 'Yemeni Corner → Black Stone' : 'At the Black Stone line'}</Text>
+        {s.round <= 3 && s.phase !== 'stone' && <Text style={[T.muted, { textAlign: 'center', fontSize: 12.5, marginTop: 4 }]}>Men: walk briskly with short steps (raml) in rounds 1–3</Text>}
+
+        {s.phase === 'dua' && (
+          <Card style={{ marginTop: 14 }}>
+            <Eyebrow>Begin with praise</Eyebrow>
+            <Ar size={21}>سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَلَا إِلَهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ</Ar>
+            <Text style={[T.muted, { fontSize: 13 }]}>SubhanAllah, walhamdulillah, wa la ilaha illallah, wallahu akbar</Text>
+            <Text style={[T.muted, { fontSize: 13, marginTop: 4 }]}>Then send salawat on the Prophet ﷺ.</Text>
+            <View style={st.rule} />
+            <Eyebrow>{cur ? `Your du'a · ${list.length} for this round` : `Suggested focus · round ${s.round}`}</Eyebrow>
+            <Text style={st.duaText}>{cur ? cur.text : FOCUS[s.round - 1]}</Text>
+            {cur ? (
+              <View style={{ flexDirection: 'row', gap: 8, marginTop: 12 }}>
+                <Pill kind="ghost" title="✓ Done" style={st.smallPill} onPress={() => set({ duas: s.duas.map((d) => (d.id === cur.id && d.round !== 'every' ? { ...d, done: true } : d)) })} />
+                {list.length > 1 && <Pill kind="ghost" title="Next ›" style={st.smallPill} onPress={() => set({ duas: [...s.duas.filter((d) => d.id !== cur.id), cur] })} />}
+              </View>
+            ) : <Text style={[T.muted, { fontSize: 12.5, marginTop: 6 }]}>There is no set du'a for each round. Ask Allah for anything, in any language.</Text>}
+          </Card>
+        )}
+        {s.phase === 'rabbana' && (
+          <Card style={{ marginTop: 14 }}>
+            <Eyebrow>Between the Yemeni Corner and the Black Stone</Eyebrow>
+            <Ar size={24}>رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</Ar>
+            <Text style={{ fontFamily: F.medium, color: C.text, fontSize: 14 }}>Rabbana atina fid-dunya hasanah, wa fil-akhirati hasanah, wa qina 'adhaban-nar.</Text>
+            <Text style={[T.muted, { fontSize: 13, marginTop: 6 }]}>Our Lord, give us good in this world and good in the Hereafter, and protect us from the punishment of the Fire. (2:201)</Text>
+            <Text style={[T.muted, { fontSize: 12, marginTop: 8 }]}>Playing on loop. Touch the Yemeni Corner with your right hand only if it's easy.</Text>
+          </Card>
+        )}
+        {s.phase === 'stone' && (
+          <Card style={{ marginTop: 14, alignItems: 'center' }}>
+            <Text style={{ fontFamily: F.semi, color: '#3FBF8A', fontSize: 12, letterSpacing: 1 }}>● AT THE BLACK STONE LINE</Text>
+            <Text style={{ fontFamily: F.body, color: C.text, fontSize: 15, marginTop: 10, textAlign: 'center' }}>Face the Black Stone and raise your right hand</Text>
+            <Text style={{ fontFamily: F.arabic, fontSize: 34, color: C.text, marginTop: 8 }}>بِسْمِ اللَّهِ، اللَّهُ أَكْبَرُ</Text>
+            <Text style={[T.muted]}>Bismillah, Allahu Akbar</Text>
+          </Card>
+        )}
+
+        <View style={{ flexDirection: 'row', gap: 10, marginTop: 16, alignItems: 'center' }}>
+          <Pressable style={st.round} onPress={() => set({ round: Math.max(1, s.round - 1), phase: 'dua' })} accessibilityLabel="One round back"><Text style={st.roundTxt}>−1</Text></Pressable>
+          <View style={{ flex: 1 }}>
+            {s.phase === 'dua' && <Pill title="I'm at the Yemeni Corner" onPress={() => { vib(); set({ phase: 'rabbana' }); }} />}
+            {s.phase === 'rabbana' && <Pill title="I'm at the Black Stone" onPress={() => { vib(250); set({ phase: 'stone' }); }} />}
+            {s.phase === 'stone' && <Pill title={s.round >= 7 ? 'Tawaf complete' : `Start round ${s.round + 1}`} onPress={nextRound} />}
+          </View>
+          <Pressable style={st.round} onPress={() => set({ round: Math.min(7, s.round + 1), phase: 'dua' })} accessibilityLabel="One round forward"><Text style={st.roundTxt}>+1</Text></Pressable>
+        </View>
+        {s.round === 1 && s.phase === 'dua' && <Text style={[T.muted, { fontSize: 12, marginTop: 12, textAlign: 'center' }]}>Start on the Black Stone line (the green light). Men: uncover the right shoulder for Tawaf.</Text>}
+      </ScrollView>
+    );
+  }
+
+  /* Maqam & Zamzam */
+  if (s.step === 'maqam') {
+    const left = s.duas.filter((d) => !d.done).length;
+    return (
+      <ScrollView contentContainerStyle={st.page}>
+        {header('Prayer & Zamzam', s.round >= 7 ? 'Tawaf complete · 7 of 7' : 'After Tawaf')}
+        <Card><Eyebrow>Go to Maqam Ibrahim</Eyebrow><Ar size={22}>وَاتَّخِذُوا مِنْ مَقَامِ إِبْرَاهِيمَ مُصَلًّى</Ar>
+          <Text style={[T.muted, { fontSize: 13 }]}>Wattakhidhu min maqami Ibrahima musalla (2:125)</Text><View style={st.rule} />
+          <Text style={st.body}>Pray 2 rak'ahs behind the Maqam, or anywhere in the mosque if it's crowded.</Text>
+          <Text style={[st.body, { marginTop: 6 }]}>1st rak'ah: al-Kafirun · 2nd rak'ah: al-Ikhlas</Text></Card>
+        <Card style={{ marginTop: 12 }}><Eyebrow>Zamzam</Eyebrow><Text style={st.cardTitle}>Drink Zamzam and make du'a</Text>
+          <Text style={[T.muted, { marginTop: 4 }]}>Zamzam is for whatever it is drunk for.{left ? ` ${left} du'a${left > 1 ? 's' : ''} from your list still waiting.` : ''}</Text></Card>
+        <Card style={{ marginTop: 12 }}><Eyebrow>Men</Eyebrow><Text style={st.body}>Cover your right shoulder again now that Tawaf is finished.</Text></Card>
+        <Pill title="I have prayed · go to Sa'i" onPress={() => set({ step: 'sai', lap: 1, atHill: false })} style={{ marginTop: 18 }} />
+      </ScrollView>
+    );
+  }
+
+  /* Sa'i */
+  if (s.step === 'sai') {
+    const toward = s.lap % 2 === 1 ? 'Marwa' : 'Safa';
+    const hill = s.atHill ? (s.lap % 2 === 1 ? 'Marwa' : 'Safa') : (s.lap === 1 ? 'Safa' : (s.lap % 2 === 1 ? 'Safa' : 'Marwa'));
+    const first = s.lap === 1 && !s.atHill;
+    const arrive = () => { vib(250); if (s.lap >= 7) set({ step: 'hair' }); else set({ lap: s.lap + 1, atHill: false }); };
+    return (
+      <ScrollView contentContainerStyle={st.page}>
+        {header("Sa'i", `Lap ${s.lap} of 7`)}
+        <Card>
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}><Text style={st.cardTitle}>Safa</Text><Text style={st.cardTitle}>Marwa</Text></View>
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 14 }}>
+            {[1, 2, 3, 4, 5, 6, 7].map((n) => <View key={n} style={[st.dot, n < s.lap && { backgroundColor: C.gold }, n === s.lap && { borderColor: C.gold, borderWidth: 2 }]}><Text style={{ fontFamily: F.semi, fontSize: 12, color: n < s.lap ? C.onGold : C.text }}>{n}</Text></View>)}
+          </View>
+          <Text style={[T.muted, { fontSize: 12.5, marginTop: 12, textAlign: 'center' }]}>Between the green lights, men jog lightly; women walk.</Text>
+        </Card>
+        {first && (
+          <Card style={{ marginTop: 12 }}><Eyebrow>Approaching Safa</Eyebrow>
+            <Ar size={21}>إِنَّ الصَّفَا وَالْمَرْوَةَ مِنْ شَعَائِرِ اللَّهِ</Ar>
+            <Text style={[T.muted, { fontSize: 13 }]}>Innas-safa wal-marwata min sha'a'irillah (2:158), then: Abda'u bima bada'a Allahu bihi.</Text></Card>
+        )}
+        <Card style={{ marginTop: 12 }}>
+          <Eyebrow>{`On ${s.atHill || first ? hill : toward}: face the Kaaba, raise your hands, say 3 times`}</Eyebrow>
+          <Ar size={19}>لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ، أَنْجَزَ وَعْدَهُ، وَنَصَرَ عَبْدَهُ، وَهَزَمَ الْأَحْزَابَ وَحْدَهُ</Ar>
+          <Text style={[T.muted, { fontSize: 12.5 }]}>With your own du'a between each time.</Text>
+        </Card>
+        <Text style={st.now}>Now walk to {toward}</Text>
+        {s.duas.some((d) => !d.done) && <Text style={[T.muted, { textAlign: 'center' }]}>While walking: {s.duas.filter((d) => !d.done).length} du'as left on your list</Text>}
+        <View style={{ flexDirection: 'row', gap: 10, marginTop: 16 }}>
+          <Pressable style={st.round} onPress={() => set({ lap: Math.max(1, s.lap - 1) })} accessibilityLabel="One lap back"><Text style={st.roundTxt}>−1</Text></Pressable>
+          <View style={{ flex: 1 }}><Pill title={`I've reached ${toward}`} onPress={arrive} /></View>
+          <Pressable style={st.round} onPress={() => set({ lap: Math.min(7, s.lap + 1) })} accessibilityLabel="One lap forward"><Text style={st.roundTxt}>+1</Text></Pressable>
+        </View>
+      </ScrollView>
+    );
+  }
+
+  /* Hair & finish */
+  return (
+    <ScrollView contentContainerStyle={st.page}>
+      {header('Finish your Umrah', "Sa'i complete · 7 of 7")}
+      <Card><Eyebrow>Last step</Eyebrow><Text style={st.cardTitle}>Shave or shorten your hair</Text>
+        <Text style={[T.muted, { marginTop: 6, lineHeight: 20 }]}>Men: shaving is better, or shorten from all over the head. Women: cut a fingertip's length from the end of the hair.</Text></Card>
+      <Card style={{ marginTop: 12, alignItems: 'center' }}>
+        <Text style={{ fontFamily: F.arabic, fontSize: 28, color: C.text }}>تَقَبَّلَ اللَّهُ مِنَّا وَمِنْكُمْ</Text>
+        <Text style={[T.muted]}>May Allah accept it from us and from you.</Text>
+      </Card>
+      <Pill title="Start a new Umrah" kind="ghost" style={{ marginTop: 18 }} onPress={() => set({ step: 'home', round: 1, phase: 'dua', lap: 1, atHill: false, checks: {}, duas: s.duas.map((d) => ({ ...d, done: false })) })} />
+    </ScrollView>
+  );
+}
+
+function DuaList({ s, set, header }) {
+  const [text, setText] = useState('');
+  const [round, setRound] = useState(null);
+  const add = (t) => { const v = (t ?? text).trim(); if (!v) return; set({ duas: [...s.duas, { id: Date.now() + Math.random(), text: v, round, done: false }] }); setText(''); };
+  const label = (r) => (r === 'every' ? 'Every round' : r ? `Round ${r}` : 'Any round');
+  return (
+    <ScrollView contentContainerStyle={st.page} keyboardShouldPersistTaps="handled">
+      {header("My du'a list", 'Only on this phone · never shared')}
+      <Card>
+        <TextInput value={text} onChangeText={setText} placeholder="e.g. Ammi and Abba: health and Jannah" placeholderTextColor={C.faint} style={st.input} multiline onSubmitEditing={() => add()} />
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
+          {[null, 'every', 1, 2, 3, 4, 5, 6, 7].map((r) => (
+            <Pressable key={String(r)} onPress={() => setRound(r)} style={[st.chip, round === r && { backgroundColor: C.gold }]}><Text style={[st.chipTxt, round === r && { color: C.onGold }]}>{r === null ? 'Any' : r === 'every' ? 'Every round' : `R${r}`}</Text></Pressable>
+          ))}
+        </View>
+        <Pill title="+ Add du'a" onPress={() => add()} style={{ marginTop: 12 }} />
+      </Card>
+      <Text style={[T.eyebrow, { marginTop: 18 }]}>Ideas</Text>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 8 }}>
+        {IDEAS.map((w) => <Pressable key={w} onPress={() => setText((t) => (t ? t + ' ' : '') + w + ': ')} style={st.chip}><Text style={st.chipTxt}>{w}</Text></Pressable>)}
+      </View>
+      <Text style={[T.eyebrow, { marginTop: 18 }]}>{s.duas.length} du'as</Text>
+      {s.duas.map((d) => (
+        <Card key={d.id} style={{ marginTop: 8, flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+          <View style={{ flex: 1 }}><Text style={{ fontFamily: F.medium, color: C.text, fontSize: 14.5, textDecorationLine: d.done ? 'line-through' : 'none' }}>{d.text}</Text><Text style={[T.muted, { fontSize: 12 }]}>{label(d.round)}{d.done ? ' · done' : ''}</Text></View>
+          <Pressable onPress={() => set({ duas: s.duas.filter((x) => x.id !== d.id) })} accessibilityLabel="Remove"><Icon name="close" size={18} color={C.faint} /></Pressable>
+        </Card>
+      ))}
+      {!s.duas.length && <Text style={[T.muted, { marginTop: 8 }]}>Add the people and the needs you want to remember. In Tawaf, the app shows them to you round by round.</Text>}
+    </ScrollView>
+  );
+}
+
+const glass = Platform.OS === 'web' ? { backdropFilter: 'blur(22px)', WebkitBackdropFilter: 'blur(22px)' } : null;
+const st = StyleSheet.create({
+  page: { padding: 20, paddingTop: 12, paddingBottom: 140 },
+  header: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 14 },
+  back: { width: 42, height: 42, borderRadius: 21, backgroundColor: C.card, borderWidth: 1, borderColor: C.cardLine, alignItems: 'center', justifyContent: 'center' },
+  sub: { fontFamily: F.body, fontSize: 12.5, color: C.muted },
+  title: { fontFamily: F.semi, fontSize: 21, color: C.text },
+  card: { borderRadius: 24, padding: 16, backgroundColor: C.card, borderWidth: 1, borderColor: C.cardLine, ...glass },
+  cardTitle: { fontFamily: F.semi, fontSize: 16, color: C.text },
+  eyebrow: { fontFamily: F.semi, fontSize: 11.5, letterSpacing: 0.8, color: C.muted, textTransform: 'uppercase', marginBottom: 6 },
+  body: { fontFamily: F.body, fontSize: 14.5, color: C.text, lineHeight: 21 },
+  rule: { height: 1, backgroundColor: C.line, marginVertical: 12 },
+  pill: { height: 52, borderRadius: 26, backgroundColor: C.gold, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 18 },
+  pillGhost: { backgroundColor: C.card, borderWidth: 1, borderColor: C.cardLine },
+  pillText: { fontFamily: F.semi, fontSize: 15, color: C.onGold },
+  smallPill: { height: 38, borderRadius: 19, paddingHorizontal: 14 },
+  round: { width: 58, height: 52, borderRadius: 26, backgroundColor: C.card, borderWidth: 1, borderColor: C.cardLine, alignItems: 'center', justifyContent: 'center' },
+  roundTxt: { fontFamily: F.semi, fontSize: 17, color: C.text },
+  big: { fontFamily: F.display, fontSize: 46, color: C.text, marginTop: -8 },
+  phase: { fontFamily: F.medium, fontSize: 13.5, color: C.gold, textAlign: 'center', marginTop: 4 },
+  duaText: { fontFamily: F.semi, fontSize: 19, lineHeight: 25, color: C.text },
+  checkRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 8 },
+  box: { width: 22, height: 22, borderRadius: 7, borderWidth: 1.5, borderColor: C.faint, alignItems: 'center', justifyContent: 'center' },
+  num: { width: 40, height: 40, borderRadius: 20, backgroundColor: C.surface2, alignItems: 'center', justifyContent: 'center' },
+  dot: { width: 32, height: 32, borderRadius: 16, backgroundColor: C.surface2, alignItems: 'center', justifyContent: 'center' },
+  now: { fontFamily: F.display, fontSize: 28, color: C.text, textAlign: 'center', marginTop: 18 },
+  input: { fontFamily: F.body, fontSize: 15, color: C.text, minHeight: 60, textAlignVertical: 'top' },
+  chip: { paddingVertical: 7, paddingHorizontal: 12, borderRadius: 99, backgroundColor: C.surface2 },
+  chipTxt: { fontFamily: F.medium, fontSize: 12.5, color: C.text },
+  lockBadge: { width: 64, height: 64, borderRadius: 20, backgroundColor: C.gold, alignItems: 'center', justifyContent: 'center' },
+});
