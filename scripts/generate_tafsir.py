@@ -49,7 +49,17 @@ def spoken_language(pcm, key):
     buf = io.BytesIO(); w = wave.open(buf, "wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(RATE); w.writeframes(pcm[: RATE * 2 * 40]); w.close()
     body = {"contents": [{"parts": [{"inline_data": {"mime_type": "audio/wav", "data": base64.b64encode(buf.getvalue()).decode()}},
                                     {"text": "In which language are most of the sentences in this recording spoken? Answer with one word: English or Arabic."}]}]}
-    for model in ["gemini-2.5-flash", "gemini-2.0-flash"]:
+    models = []
+    try:  # pick whatever text "flash" models this key can use today
+        req = urllib.request.Request("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200", headers={"x-goog-api-key": key})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            for m in json.load(r).get("models", []):
+                n = m["name"].split("/")[-1]
+                if "generateContent" in m.get("supportedGenerationMethods", []) and "flash" in n and not any(x in n for x in ("tts", "image", "live", "audio")):
+                    models.append(n)
+    except Exception as e:
+        print(f"    could not list models: {e}")
+    for model in sorted(models, key=lambda n: ("lite" in n, "preview" in n, n), reverse=False)[:3] or ["gemini-flash-latest"]:
         try:
             req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
                                          data=json.dumps(body).encode(), headers={"Content-Type": "application/json", "x-goog-api-key": key})
