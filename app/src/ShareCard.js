@@ -2,13 +2,14 @@ import React, { useState } from 'react';
 import { View, Text, Pressable, Modal, StyleSheet, Platform, Share, ScrollView, useWindowDimensions } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { C, F } from './theme';
+import Svg, { Defs, RadialGradient, Stop, Rect } from 'react-native-svg';
 import { Icon } from './ui';
 
 // Card looks people can pick before sharing.
 export const LOOKS = [
-  { id: 'night', name: 'Night', bg: ['#1B1830', '#0B0C10'], glow: ['rgba(120,170,140,0.55)', 'rgba(110,115,190,0.5)'], ar: '#E6C17A', en: '#F2EFE8', mute: '#A9A6B8' },
-  { id: 'dawn', name: 'Dawn', bg: ['#FBF3E2', '#F1E2C4'], glow: ['rgba(140,200,165,0.45)', 'rgba(230,180,120,0.45)'], ar: '#8A5A1E', en: '#2A2017', mute: '#7A6A55' },
-  { id: 'garden', name: 'Garden', bg: ['#0F3F31', '#082A20'], glow: ['rgba(230,193,122,0.35)', 'rgba(120,200,160,0.4)'], ar: '#F0D196', en: '#F3F1EA', mute: '#A9CBBC' },
+  { id: 'night', name: 'Night', bg: ['#0E1A3D', '#0A0A0F'], glow: ['rgba(46,96,235,0.75)', 'rgba(190,212,255,0.35)'], ar: '#FFFFFF', en: '#FFFFFF', mute: 'rgba(255,255,255,0.75)' },
+  { id: 'light', name: 'Light', bg: ['#E3F1E9', '#F6FAF7'], glow: ['rgba(14,138,92,0.30)', 'rgba(127,224,181,0.35)'], ar: '#0B6E4A', en: '#13201A', mute: '#45564D' },
+  { id: 'emerald', name: 'Emerald', bg: ['#0B3D2A', '#07130E'], glow: ['rgba(18,168,112,0.65)', 'rgba(127,224,181,0.25)'], ar: '#FFFFFF', en: '#FFFFFF', mute: 'rgba(255,255,255,0.75)' },
 ];
 
 // Draw the card as a 1080×1350 picture (web) so it shares like a post, not plain text.
@@ -54,7 +55,7 @@ async function renderPng(ayah, look, withArabic) {
 
 export default function ShareCard({ ayah, visible, onClose }) {
   const { width } = useWindowDimensions();
-  const [look, setLook] = useState(LOOKS[0]);
+  const [look, setLook] = useState(C.status === 'dark' ? LOOKS[1] : LOOKS[0]);
   const [withArabic, setWithArabic] = useState(true);
   const [busy, setBusy] = useState('');
   if (!ayah) return null;
@@ -80,6 +81,10 @@ export default function ShareCard({ ayah, visible, onClose }) {
         <View style={st.sheet}>
           <ScrollView contentContainerStyle={{ alignItems: 'center', padding: 20 }}>
             <LinearGradient colors={look.bg} start={{ x: 0, y: 0 }} end={{ x: 0.4, y: 1 }} style={[st.card, { width: w, height: w * 1.25 }]}>
+              <Svg style={StyleSheet.absoluteFill} viewBox="0 0 1080 1350" preserveAspectRatio="none" pointerEvents="none">
+                <Defs>{look.glow.map((c, i) => <RadialGradient key={i} id={`sg${i}`} cx={i ? 760 : 300} cy={i ? 520 : 330} r={520} gradientUnits="userSpaceOnUse"><Stop offset="0" stopColor={c.replace(/rgba\((\d+),(\d+),(\d+),[^)]+\)/, 'rgb($1,$2,$3)')} stopOpacity={parseFloat(c.split(',')[3])} /><Stop offset="1" stopColor="#000" stopOpacity="0" /></RadialGradient>)}</Defs>
+                <Rect width="1080" height="1350" fill="url(#sg0)" /><Rect width="1080" height="1350" fill="url(#sg1)" />
+              </Svg>
               <Text style={{ fontFamily: F.semi, fontSize: 9, letterSpacing: 3, color: look.ar }}>AYAH FOR TODAY</Text>
               <View style={{ flex: 1, justifyContent: 'center', width: '100%' }}>
                 {withArabic && <Text style={{ fontFamily: F.arabic, color: look.ar, fontSize: ayah.arabic.length > 160 ? 15 : 20, lineHeight: ayah.arabic.length > 160 ? 30 : 38, textAlign: 'center', writingDirection: 'rtl' }}>{ayah.arabic}</Text>}
