@@ -16,7 +16,8 @@ STYLE = ('\nUse the reference image ONLY for its painting style, palette and bru
          'Portrait. No text or lettering, no faces in detail, no depiction of any prophet or angel.')
 if season == 1:  # before Islam: keep Makkah as it was
     STYLE += (' Historically accurate 6th-century Arabia: no mosques, minarets, domes, arched halls, marble floors or any modern '
-              'building; the Kaaba is a plain stone building among low mud-brick houses.')
+              'building, no enclosure walls or colonnades around the Kaaba; the Kaaba is a plain stone building among low mud-brick houses, '
+              'with a plain dark cloth covering and NO gold embroidered band or calligraphy.')
 MODELS = ['gpt-image-2.5-sunburst', 'gpt-image-2.5-flare', 'gpt-image-2', 'gpt-image-1.5', 'chatgpt-image-latest']
 made = []
 problem = None
