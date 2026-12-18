@@ -30,3 +30,12 @@ jobs:
           git commit -m "Seerah art: season ${{ inputs.season }} episode ${{ inputs.episode }}"
           for i in 1 2 3 4 5; do git pull --rebase && git push && break; sleep $((i*7)); done
           gh workflow run r2-sync.yml
+      - name: Report to the dashboard
+        if: always()
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+        run: |
+          [ -f art-status.json ] || exit 0
+          aws s3 cp art-status.json "s3://beyond-the-ayah/status/art-s${{ inputs.season }}e${{ inputs.episode }}.json" --endpoint-url https://371b04c6b02e2884dd4a81faa9c24c92.r2.cloudflarestorage.com --content-type application/json --cache-control "no-cache"

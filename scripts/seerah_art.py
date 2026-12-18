@@ -19,6 +19,7 @@ if season == 1:  # before Islam: keep Makkah as it was
               'building; the Kaaba is a plain stone building among low mud-brick houses.')
 MODELS = ['gpt-image-2.5-sunburst', 'gpt-image-2.5-flare', 'gpt-image-2', 'gpt-image-1.5', 'chatgpt-image-latest']
 made = []
+problem = None
 for s in e['slides']:
     out = f"art-upload/seerah-s{season}e{ep}-{s['n']}.jpg"
     if only and s['n'] not in only: continue
@@ -32,7 +33,14 @@ for s in e['slides']:
         if r.ok: break
         err = f'{m}: {r.status_code} {r.text[:300]}'
         if not any(w in r.text for w in ('model', 'does not exist', 'not supported', 'invalid_value')): break
-    if not r.ok: print('FAILED slide', s['n'], err); continue
+    if not r.ok:
+        print('FAILED slide', s['n'], err)
+        problem = problem or ('credits' if ('insufficient_quota' in err or 'billing' in err) else 'error'); continue
     im = Image.open(io.BytesIO(base64.b64decode(r.json()['data'][0]['b64_json']))).convert('RGB')
     im.thumbnail((1400, 1400)); im.save(out, quality=86); made.append(out); print('painted', out)
 print(f'{len(made)} new slides')
+
+missing = [x['n'] for x in e['slides'] if not os.path.exists(f"art-upload/seerah-s{season}e{ep}-{x['n']}.jpg")]
+import time
+json.dump({'updated': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'season': season, 'episode': ep, 'title': e['title'],
+           'missing': missing, 'problem': problem if missing else None}, open('art-status.json', 'w'))

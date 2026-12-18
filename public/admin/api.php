@@ -96,6 +96,24 @@ case 'runs': {
 
 case 'run_daily': dispatch('daily.yml'); out(['ok' => true]);
 
+case 'art_status': {
+  // Each painting run leaves a small report on R2; show the ones that could not finish.
+  [, $raw] = http('GET', cfg('MEDIA') . '/catalog.json?t=' . time()); $cat = json_decode($raw, true) ?: [];
+  $bad = [];
+  foreach ($cat['seerah'] ?? [] as $se) foreach ($se['episodes'] as $e) {
+    if (empty($e['hasAudio'])) continue;
+    [$c, $r] = http('GET', cfg('MEDIA') . "/status/art-s{$se['season']}e{$e['id']}.json?t=" . time());
+    $st = $c === 200 ? json_decode($r, true) : null;
+    if ($st && !empty($st['missing'])) $bad[] = $st;
+  }
+  out(['problems' => $bad]);
+}
+
+case 'art_retry': {
+  foreach (($in['eps'] ?? []) as $x) dispatch('seerah-art.yml', ['season' => (string)(int)$x['season'], 'episode' => sprintf('%02d', (int)$x['episode']), 'only' => '', 'redo' => '']);
+  out(['ok' => true]);
+}
+
 case 'draft': {
   need('GEMINI_API_KEY', 'Gemini');
   $surah = (int)($in['surah'] ?? 0); $pdf = $in['pdf'] ?? '';

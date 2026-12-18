@@ -83,6 +83,7 @@ async function loadCore() {
   render();
   const tasks = [
     api('lessons').then(r => { S.lessons = r.surahs; S.seerahQ = r.seerah || []; S.progUpd = r.progressUpdated; S.quota = r.quota; }).catch(e => S.lessonsErr = e.message),
+    api('art_status').then(r => { S.artIssues = r.problems || []; }).catch(() => {}),
     api('runs').then(r => S.runs = r.runs).catch(e => S.runsErr = e.message),
   ];
   if (S.connected.supabase) tasks.push(api('users').then(r => S.users = r.users).catch(e => S.usersErr = e.message), loadPlays());
@@ -141,6 +142,7 @@ function vOverview() {
         <div style="flex:1;min-width:0"><b>${esc(r.name)}</b><div class="muted">${r.meta}</div></div>${i === 0 ? `<span class="pill voicing">${S.quota ? 'Waiting for Gemini' : r.progress && r.progress.done ? 'Voicing now' : 'Up next'}</span>` : pill('queued')}</div>
         <div style="height:8px;border-radius:99px;background:#DCE9E1;overflow:hidden"><div style="width:${pct}%;height:100%;border-radius:99px;background:${i === 0 ? '#2F8A68' : '#B7CBBF'};transition:width .6s"></div></div>
         <div class="muted" style="font-size:12px">${pr ? `${pr.done} of ${pr.total} voice parts done · ${pct}%` : 'Not started yet'}</div></div>`; }).join('') : '<div class="muted">Nothing waiting — every lesson is live.</div>'}
+      ${(S.artIssues || []).length ? `<div class="err" style="background:#FBEAEA;color:#7A2424;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:220px"><b>Paintings are not finished.</b> ${S.artIssues.some(a => a.problem === 'credits') ? 'OpenAI has no credit left, so new Seerah paintings can\'t be made. Add credit at platform.openai.com → Billing, then press Retry.' : 'Some Seerah paintings failed. Press Retry to try again.'}<div style="font-size:12px;margin-top:4px">${S.artIssues.map(a => `Season ${a.season} · Episode ${+a.episode}: ${a.missing.length} slide${a.missing.length > 1 ? 's' : ''} missing`).join(' · ')}</div></div><button class="btn" onclick="retryArt()">Retry</button></div>` : ''}
       ${S.quota ? `<div class="err" style="background:#FBF3E2;color:#6B5420">Gemini's free daily limit was reached on the last run. Voicing continues automatically after it resets, around 1:30 pm Sri Lanka time.</div>` : ''}
       ${S.progUpd ? `<div class="muted" style="font-size:12px">Progress last updated ${ago(S.progUpd * 1000)}</div>` : ''}
       <div class="row"><button class="btn" onclick="runDaily()">Run voice job now</button><a class="btn ghost" href="https://github.com/imranj123/bta/actions" target="_blank" rel="noopener">GitHub log</a></div>
@@ -264,6 +266,7 @@ function go(v) { S.view = v; S.menu = false; if (v === 'ann' && !S.ann) loadAnn(
 // ---------- actions ----------
 const login = safe(async () => { try { await api('login', { password: $('#pw').value }); await loadCore(); } catch (e) { $('#lerr').innerHTML = `<div class="err" style="margin-top:12px">${esc(e.message)}</div>`; } });
 const logout = safe(async () => { await api('logout'); S.authed = false; render(); });
+const retryArt = safe(async () => { await api('art_retry', { eps: (S.artIssues || []).map(a => ({ season: a.season, episode: a.episode })) }); S.artIssues = []; render(); toast('Painting again — new slides appear in about 5 minutes.'); });
 const runDaily = safe(async () => { await api('run_daily'); toast('Voice job started — it takes a few minutes.'); setTimeout(() => api('runs').then(r => { S.runs = r.runs; render(); }), 6000); });
 const setDays = safe(async d => { S.days = d; S.traffic = S.plays = null; render(); await Promise.all([S.connected.cloudflare && loadTraffic(), S.connected.supabase && loadPlays()]); render(); });
 function pickPdf(el) { const f = el.files[0]; if (!f) return; if (f.size > 15e6) return toast('That PDF is over 15 MB.'); S.pdfName = f.name; const rd = new FileReader(); rd.onload = () => { S.pdf = rd.result.split(',')[1]; render(); }; rd.readAsDataURL(f); }
