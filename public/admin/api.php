@@ -18,7 +18,23 @@ $action = $in['action'] ?? ($_GET['action'] ?? '');
 if ($action === 'login') {
   if (!cfg('ADMIN_PASSWORD')) fail('ADMIN_PASSWORD secret is not set yet.');
   usleep(400000);
-  if (!hash_equals(cfg('ADMIN_PASSWORD'), (string)($in['password'] ?? ''))) fail('Wrong password.', 401);
+  // Lockout: 5 wrong tries from one address -> locked 15 min; 20 wrong tries overall in an hour -> everyone locked 15 min.
+  $lf = sys_get_temp_dir() . '/bta-admin-lock-' . md5(__DIR__) . '.json';
+  $L = @json_decode(@file_get_contents($lf), true) ?: [];
+  $now = time(); $ip = $_SERVER['REMOTE_ADDR'] ?? '?';
+  foreach ($L as $k => $v) if ($now - ($v['t'] ?? 0) > 3600) unset($L[$k]);
+  $lockedUntil = max($L[$ip]['until'] ?? 0, $L['*']['until'] ?? 0);
+  if ($lockedUntil > $now) fail('Too many wrong tries. Try again in ' . ceil(($lockedUntil - $now) / 60) . ' min.', 429);
+  if (!hash_equals(cfg('ADMIN_PASSWORD'), (string)($in['password'] ?? ''))) {
+    foreach ([$ip => 5, '*' => 20] as $k => $max) {
+      $L[$k]['n'] = ($L[$k]['n'] ?? 0) + 1; $L[$k]['t'] = $now;
+      if ($L[$k]['n'] >= $max) { $L[$k]['until'] = $now + 900; $L[$k]['n'] = 0; }
+    }
+    @file_put_contents($lf, json_encode($L), LOCK_EX);
+    $left = 5 - ($L[$ip]['n'] ?? 0);
+    fail(($L[$ip]['until'] ?? 0) > $now ? 'Too many wrong tries. Locked for 15 min.' : "Wrong password. $left tries left.", 401);
+  }
+  unset($L[$ip]); @file_put_contents($lf, json_encode($L), LOCK_EX);
   session_regenerate_id(true); $_SESSION['ok'] = 1; out(['ok' => true]);
 }
 if ($action === 'logout') { $_SESSION = []; session_destroy(); out(['ok' => true]); }
