@@ -1,5 +1,5 @@
 {
- "version": 1797587938,
+ "version": 1797590540,
  "audioBase": "https://pub-b733805ea310402eaacba76cf02e66da.r2.dev/audio",
  "surahs": [
   {
@@ -706,7 +706,8 @@
        "at": 0.8316
       }
      ],
-     "hasAudio": false
+     "hasAudio": true,
+     "v": 7866284
     },
     {
      "id": "07",
