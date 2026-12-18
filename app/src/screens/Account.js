@@ -64,6 +64,11 @@ export default function Account({ nav, params, user }) {
     );
   }
 
+  const google = async () => {
+    setBusy(true); setMsg('');
+    const { error } = await supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: 'https://bta.thedifferencedigital.com/app/' } });
+    if (error) { setMsg(error.message); setBusy(false); }
+  };
   const submit = async () => {
     setMsg(''); setBusy(true);
     try {
@@ -99,6 +104,13 @@ export default function Account({ nav, params, user }) {
               {params?.reason === 'download' ? 'Create a free account to download lessons for offline listening.' : params?.reason === 'welcome' ? 'Assalamu alaikum. Create a free account to save your progress, download lessons and hear when new ones arrive.' : 'Create a free account to download lessons and keep your place.'}
             </Text>
           </View>
+          {GOOGLE_SIGN_IN && (<>
+            <Pressable onPress={google} disabled={busy} style={st.google} accessibilityRole="button" accessibilityLabel="Continue with Google">
+              <Text style={{ fontFamily: F.semi, fontSize: 17, color: '#4285F4' }}>G</Text>
+              <Text style={{ fontFamily: F.semi, fontSize: 15, color: '#1F1F1F' }}>Continue with Google</Text>
+            </Pressable>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 16 }}><View style={{ flex: 1, height: 1, backgroundColor: C.line }} /><Text style={[T.muted, { fontSize: 12 }]}>or with email</Text><View style={{ flex: 1, height: 1, backgroundColor: C.line }} /></View>
+          </>)}
           {mode === 'signup' && (<><Text style={st.label}>Name</Text><TextInput value={name} onChangeText={setName} placeholder="Your name" placeholderTextColor={C.faint} style={st.field} autoComplete="name" /></>)}
           <Text style={st.label}>Email</Text>
           <TextInput value={email} onChangeText={setEmail} placeholder="you@example.com" placeholderTextColor={C.faint} style={st.field} autoCapitalize="none" keyboardType="email-address" autoComplete="email" />
@@ -123,7 +135,11 @@ export default function Account({ nav, params, user }) {
     </KeyboardAvoidingView>
   );
 }
+// Turn on once Google is enabled in Supabase (Authentication → Providers → Google).
+const GOOGLE_SIGN_IN = false;
+
 const st = StyleSheet.create({
+  google: { height: 52, borderRadius: 26, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#DADCE0', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10, marginTop: 18 },
   ring: { borderWidth: 1, borderColor: C.line, backgroundColor: C.surface },
   label: { fontFamily: F.body, fontSize: 13, color: C.muted, marginTop: 16, marginBottom: 6 },
   field: { height: 52, borderRadius: 16, backgroundColor: C.surface, borderWidth: 1, borderColor: C.line, paddingHorizontal: 16, color: C.text, fontFamily: F.body, fontSize: 15 },
