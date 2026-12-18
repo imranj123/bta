@@ -136,7 +136,7 @@ export default function Account({ nav, params, user }) {
   );
 }
 // Turn on once Google is enabled in Supabase (Authentication → Providers → Google).
-const GOOGLE_SIGN_IN = false;
+const GOOGLE_SIGN_IN = true;
 
 const st = StyleSheet.create({
   google: { height: 52, borderRadius: 26, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#DADCE0', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10, marginTop: 18 },
