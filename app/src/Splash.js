@@ -1,5 +1,5 @@
-import React, { useEffect, useRef } from 'react';
-import { Animated, Easing, Image, StyleSheet, useWindowDimensions, Platform, Text, View } from 'react-native';
+import React, { useEffect, useRef, useState } from 'react';
+import { Animated, Easing, Image, StyleSheet, Platform, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import Svg, { Circle, Defs, RadialGradient, Stop } from 'react-native-svg';
 import { F } from './theme';
@@ -13,7 +13,9 @@ const A = Animated.View;
 // Full-screen loading screen: the painting slowly drifts closer, the sun breathes,
 // the name rises in, then everything dissolves into the app.
 export default function Splash({ ready, onDone }) {
-  const { width: W, height: H } = useWindowDimensions();
+  // Measure the real area we cover (window sizes can be wrong for a moment while an installed app opens).
+  const [box, setBox] = useState(null);
+  const W = box?.w || 1, H = box?.h || 1;
   const s = Math.max(W / IW, H / IH);
   const ox = (W - IW * s) / 2, oy = (H - IH * s) / 2;
   const sun = 420 * s;
@@ -48,8 +50,9 @@ export default function Splash({ ready, onDone }) {
 
   const scale = drift.interpolate({ inputRange: [0, 1], outputRange: [1.0, 1.08] });
   return (
-    <A pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: '#0B1A22', opacity: exit, zIndex: 50 }]}>
-      <A style={[StyleSheet.absoluteFill, { opacity: enter, transform: [{ scale }] }]}>
+    <A pointerEvents="none" onLayout={(e) => setBox({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}
+      style={[StyleSheet.absoluteFill, { backgroundColor: '#0B1A22', opacity: exit, zIndex: 50, overflow: 'hidden' }]}>
+      {box && <A style={[StyleSheet.absoluteFill, { opacity: enter, transform: [{ scale }] }]}>
         <Image source={ART} style={{ position: 'absolute', left: ox, top: oy, width: IW * s, height: IH * s }} />
         <A style={{ position: 'absolute', left: ox + SUN.x * s - sun / 2, top: oy + SUN.y * s - sun / 2, width: sun, height: sun,
           opacity: glow.interpolate({ inputRange: [0, 1], outputRange: [0.25, 0.85] }) }}>
@@ -62,9 +65,9 @@ export default function Splash({ ready, onDone }) {
             <Circle cx={sun / 2} cy={sun / 2} r={sun / 2} fill="url(#sun)" />
           </Svg>
         </A>
-      </A>
+      </A>}
       <LinearGradient colors={['rgba(8,14,22,0.55)', 'rgba(8,14,22,0)', 'rgba(8,14,22,0)', 'rgba(8,14,22,0.94)']} locations={[0, 0.3, 0.52, 0.86]} style={StyleSheet.absoluteFill} />
-      <A style={{ position: 'absolute', left: 24, right: 24, bottom: Math.max(64, H * 0.1), alignItems: 'center', opacity: text,
+      <A style={{ position: 'absolute', left: 24, right: 24, bottom: box ? Math.max(64, H * 0.1) : 64, alignItems: 'center', opacity: text,
         transform: [{ translateY: text.interpolate({ inputRange: [0, 1], outputRange: [18, 0] }) }] }}>
         <Text style={{ fontFamily: F.arabic, fontSize: 28, color: '#F3D28A', writingDirection: 'rtl' }}>مَا وَرَاءَ الآيَة</Text>
         <Text style={{ fontFamily: F.display, fontSize: 34, color: '#FFFFFF', marginTop: 2 }}>Beyond the Ayah</Text>

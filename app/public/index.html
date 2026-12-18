@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
     <title>Beyond the Ayah</title>
     <link rel="manifest" href="/app/manifest.json" />
     <meta name="theme-color" content="#0A0A0F" />
@@ -20,14 +20,18 @@
         height: 100%;
       }
       /* These styles disable body scrolling if you are using <ScrollView> */
+      html,
       body {
         overflow: hidden;
+        width: 100%;
+        overscroll-behavior: none;
       }
       /* These styles make the root element full-height */
       #root {
         display: flex;
         height: 100%;
         flex: 1;
+        overflow: hidden;
       }
     </style>
   </head>
