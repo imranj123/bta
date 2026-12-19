@@ -1,0 +1,182 @@
+[
+ {
+  "mood": "Happy",
+  "emoji": "😊",
+  "ayahs": [
+   {
+    "ref": "An-Nahl 16:53",
+    "why": "Every good thing you're enjoying right now is from Allah. Joy is a moment to remember Him."
+   },
+   {
+    "ref": "Ar-Rahmaan 55:13",
+    "why": "Asked again and again in this surah: which of your Lord's favours will you deny?"
+   }
+  ],
+  "dua": {
+   "ar": "الْحَمْدُ لِلَّهِ الَّذِي بِنِعْمَتِهِ تَتِمُّ الصَّالِحَاتُ",
+   "tr": "Alhamdu lillahil-ladhi bi ni'matihi tatimmus-salihat",
+   "en": "All praise is for Allah, by whose favour good things are completed.",
+   "src": "Sunan Ibn Majah 3803 · said by the Prophet ﷺ when he saw something he liked"
+  }
+ },
+ {
+  "mood": "Anxious",
+  "emoji": "😟",
+  "ayahs": [
+   {
+    "ref": "Ar-Ra'd 13:28",
+    "why": "Calm doesn't come from solving everything at once. It comes from turning back to Allah."
+   },
+   {
+    "ref": "At-Talaaq 65:3",
+    "why": "You don't have to carry the whole outcome. He is enough for the one who trusts Him."
+   }
+  ],
+  "dua": {
+   "ar": "حَسْبِيَ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ ۖ عَلَيْهِ تَوَكَّلْتُ ۖ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ",
+   "tr": "Hasbiyallahu la ilaha illa huwa, 'alayhi tawakkaltu, wa huwa Rabbul-'Arshil-'Azim",
+   "en": "Allah is enough for me; there is no god but Him. I rely on Him, and He is Lord of the Mighty Throne.",
+   "src": "Qur'an 9:129"
+  }
+ },
+ {
+  "mood": "Sad",
+  "emoji": "🌧",
+  "ayahs": [
+   {
+    "ref": "Ash-Sharh 94:5-6",
+    "why": "Said twice, so you'd never doubt it: ease comes with the hardship, not only after it."
+   },
+   {
+    "ref": "Ad-Dhuhaa 93:3",
+    "why": "Your Lord has not left you, and He is not displeased with you."
+   }
+  ],
+  "dua": {
+   "ar": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ",
+   "tr": "Allahumma inni a'udhu bika minal-hammi wal-hazan",
+   "en": "O Allah, I seek refuge in You from worry and grief.",
+   "src": "Sahih al-Bukhari 6369"
+  }
+ },
+ {
+  "mood": "Grateful",
+  "emoji": "🤲",
+  "ayahs": [
+   {
+    "ref": "Ibrahim 14:7",
+    "why": "Gratitude isn't only a feeling. It's what opens the door to more."
+   },
+   {
+    "ref": "An-Nahl 16:18",
+    "why": "Try to count today's blessings. You'll run out of counting first."
+   }
+  ],
+  "dua": {
+   "ar": "رَبِّ أَوْزِعْنِي أَنْ أَشْكُرَ نِعْمَتَكَ الَّتِي أَنْعَمْتَ عَلَيَّ",
+   "tr": "Rabbi awzi'ni an ashkura ni'matakal-lati an'amta 'alayya",
+   "en": "My Lord, enable me to be grateful for Your favour which You have bestowed upon me.",
+   "src": "Qur'an 27:19"
+  }
+ },
+ {
+  "mood": "Lost",
+  "emoji": "🧭",
+  "ayahs": [
+   {
+    "ref": "Al-Ankaboot 29:69",
+    "why": "Keep striving toward Him. The paths open for those who try."
+   },
+   {
+    "ref": "Ash-Shu'araa 26:62",
+    "why": "Musa had the sea in front and an army behind, and still said: my Lord is with me."
+   }
+  ],
+  "dua": {
+   "ar": "رَبَّنَآ ءَاتِنَا مِن لَّدُنكَ رَحْمَةًۭ وَهَيِّئْ لَنَا مِنْ أَمْرِنَا رَشَدًۭا",
+   "tr": "Rabbana atina min ladunka rahmah, wa hayyi' lana min amrina rashada",
+   "en": "Our Lord, grant us mercy from Yourself and guide us rightly in our affair.",
+   "src": "Qur'an 18:10"
+  }
+ },
+ {
+  "mood": "Hopeful",
+  "emoji": "🌱",
+  "ayahs": [
+   {
+    "ref": "Az-Zumar 39:53",
+    "why": "No sin is bigger than His mercy. Never lose hope in it."
+   },
+   {
+    "ref": "Al-Baqara 2:186",
+    "why": "He is near. He answers the one who calls."
+   }
+  ],
+  "dua": {
+   "ar": "رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِن لَّدُنكَ رَحْمَةً ۚ إِنَّكَ أَنتَ ٱلْوَهَّابُ",
+   "tr": "Rabbana la tuzigh qulubana ba'da idh hadaytana, wa hab lana min ladunka rahmah, innaka antal-Wahhab",
+   "en": "Our Lord, let not our hearts deviate after You have guided us, and grant us mercy from Yourself. You are the Bestower.",
+   "src": "Qur'an 3:8"
+  }
+ },
+ {
+  "mood": "Angry",
+  "emoji": "🔥",
+  "ayahs": [
+   {
+    "ref": "Aal-i-Imraan 3:134",
+    "why": "Holding in anger and forgiving people is what Allah loves."
+   },
+   {
+    "ref": "Fussilat 41:34",
+    "why": "Answer harm with something better, and an enemy can become a close friend."
+   }
+  ],
+  "dua": {
+   "ar": "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ",
+   "tr": "A'udhu billahi minash-shaytanir-rajim",
+   "en": "I seek refuge in Allah from Shaytan, the accursed.",
+   "src": "Sahih al-Bukhari 3282"
+  }
+ },
+ {
+  "mood": "Lonely",
+  "emoji": "🌙",
+  "ayahs": [
+   {
+    "ref": "Qaaf 50:16",
+    "why": "He is closer to you than your own jugular vein."
+   },
+   {
+    "ref": "Taa-Haa 20:46",
+    "why": "Fear not. I am with you; I hear and I see."
+   }
+  ],
+  "dua": {
+   "ar": "لَّآ إِلَٰهَ إِلَّآ أَنتَ سُبْحَٰنَكَ إِنِّى كُنتُ مِنَ ٱلظَّٰلِمِينَ",
+   "tr": "La ilaha illa anta, subhanaka, inni kuntu minaz-zalimin",
+   "en": "There is no god but You; glory be to You. I have been among the wrongdoers.",
+   "src": "Qur'an 21:87 · Yunus in the whale"
+  }
+ },
+ {
+  "mood": "Tired",
+  "emoji": "🕯",
+  "ayahs": [
+   {
+    "ref": "Ash-Sharh 94:7-8",
+    "why": "When you finish one effort, turn to the next, and to your Lord direct your longing."
+   },
+   {
+    "ref": "Al-Baqara 2:45",
+    "why": "Seek help through patience and prayer. You weren't meant to do it alone."
+   }
+  ],
+  "dua": {
+   "ar": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْعَجْزِ وَالْكَسَلِ",
+   "tr": "Allahumma inni a'udhu bika minal-'ajzi wal-kasal",
+   "en": "O Allah, I seek refuge in You from helplessness and laziness.",
+   "src": "Sahih al-Bukhari 6369"
+  }
+ }
+]
