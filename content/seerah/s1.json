@@ -407,17 +407,17 @@
     {
      "n": 1,
      "from": "The Seerah. Season one",
-     "prompt": "A busy old Makkah marketplace at morning, colourful cloth awnings, sacks of spices and dates, warm light, no faces in detail. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+     "prompt": "A busy old Makkah marketplace at morning, colourful cloth awnings, sacks of spices and dates, warm light, no faces in detail. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet. Do not show the Kaaba anywhere in this scene; no black cube building."
     },
     {
      "n": 2,
      "from": "Now, in Makkah at that time",
-     "prompt": "A dignified, wealthy merchant's house in old Makkah, fine carpets, chests of goods and scales, soft window light, no people. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+     "prompt": "A dignified, wealthy merchant's house in old Makkah, fine carpets, chests of goods and scales, soft window light, no people. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet. Do not show the Kaaba anywhere in this scene; no black cube building."
     },
     {
      "n": 3,
      "from": "So Khadijah sent a message to him",
-     "prompt": "A folded letter and a ring of keys resting on a carved wooden chest, lamplight, quiet and important. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+     "prompt": "A folded letter and a ring of keys resting on a carved wooden chest, lamplight, quiet and important. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet. Do not show the Kaaba anywhere in this scene; no black cube building."
     },
     {
      "n": 4,
@@ -427,7 +427,7 @@
     {
      "n": 5,
      "from": "He traded the way he lived",
-     "prompt": "A balanced brass trading scale with goods on both sides, in a Syrian market at golden hour, honest and still. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+     "prompt": "A balanced brass trading scale with goods on both sides, in a Syrian market at golden hour, honest and still. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet. Do not show the Kaaba anywhere in this scene; no black cube building."
     },
     {
      "n": 6,
@@ -442,7 +442,7 @@
     {
      "n": 8,
      "from": "Before we close, let us take one lesson",
-     "prompt": "A simple wooden chest with an open lid and a key placed carefully on top, warm light, a sense of trust. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet."
+     "prompt": "A simple wooden chest with an open lid and a key placed carefully on top, warm light, a sense of trust. Oil painting, cinematic and realistic, rich classical brushwork, dramatic natural light, wide composition, 4:5 portrait. No text, no faces, no people shown clearly, no depiction of any prophet. Do not show the Kaaba anywhere in this scene; no black cube building."
     }
    ]
   },
