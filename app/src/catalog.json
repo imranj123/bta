@@ -1,5 +1,5 @@
 {
- "version": 1797729601,
+ "version": 1797774275,
  "audioBase": "https://pub-b733805ea310402eaacba76cf02e66da.r2.dev/audio",
  "surahs": [
   {
@@ -404,6 +404,44 @@
       25
      ],
      "hasAudio": true
+    },
+    {
+     "id": "05",
+     "label": "Lesson 5",
+     "title": "The Signs of Allah, the Reality of Our Creation and the Return to Him",
+     "ayahs": [
+      26,
+      27,
+      28,
+      29
+     ],
+     "hasAudio": false
+    },
+    {
+     "id": "06",
+     "label": "Lesson 6",
+     "title": "The Creation of Adam, the Honour of Knowledge and the Danger of Arrogance",
+     "ayahs": [
+      30,
+      31,
+      32,
+      33,
+      34
+     ],
+     "hasAudio": false
+    },
+    {
+     "id": "07",
+     "label": "Lesson 7",
+     "title": "Adam in Paradise, the Deception of Shaytan and the Path to Repentance",
+     "ayahs": [
+      35,
+      36,
+      37,
+      38,
+      39
+     ],
+     "hasAudio": false
     }
    ],
    "art": {
