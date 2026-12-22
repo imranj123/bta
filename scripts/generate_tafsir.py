@@ -239,7 +239,7 @@ def main():
                 if e.get("script") and not e.get("paused") and (not os.path.exists(out) or redo):
                     e.setdefault("music", c.get("music"))
                     seerah.append((f"Seerah S{c['season']}", e, out))
-        todo += seerah  # tafsir lessons first, then Seerah episodes
+        todo = todo[:1] + seerah + todo[1:]  # the next tafsir lesson first, then Seerah episodes, then the other lessons
         print(f"{len(todo)} lesson(s)/episode(s) waiting for audio")
         try:
             for s, l, out in todo:
