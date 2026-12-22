@@ -87,6 +87,10 @@ def tts(text, voice, key, style, force=False):
     return pcm
 
 
+class ChunkSkipped(Exception):
+    pass
+
+
 def _tts(text, voice, key, style):
     body = {"contents": [{"parts": [{"text": f"{style}\n\n{LANGUAGE}\n\n{text}"}]}],
             "generationConfig": {"responseModalities": ["AUDIO"], "temperature": 0.6,
@@ -100,6 +104,11 @@ def _tts(text, voice, key, style):
             try:
                 with urllib.request.urlopen(req, timeout=300) as r:
                     data = json.load(r)
+                if "candidates" not in data:
+                    blocked = locals().get("blocked", 0) + 1
+                    print(f"    no audio returned: {json.dumps(data.get('promptFeedback', data))[:300]}")
+                    if blocked >= 2:
+                        raise ChunkSkipped()
                 pcm = base64.b64decode(data["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
                 secs = len(pcm) / (RATE * 2)
                 words = len(text.split())
@@ -108,6 +117,8 @@ def _tts(text, voice, key, style):
                     raise ValueError(f"suspicious length {secs:.1f}s for {words} words")
                 print(f"    ok via {model} ({secs:.1f}s)")
                 return pcm
+            except ChunkSkipped:
+                raise
             except Exception as e:
                 last = e
                 code = getattr(e, "code", "")
@@ -179,7 +190,14 @@ def make_lesson(s, l, voice, key, style, silence, out=None):
             print(f"  chunk {i+1}/{len(parts)}")
             force = any(snip in t for snip in l.get("revoice", []))  # parts a listener reported as misread
             if force: print("    re-voicing this part")
-            pcm += tts(t, voice, key, style, force) + (silence if i < len(parts) - 1 else b"")
+            try:
+                pcm += tts(t, voice, key, style, force) + (silence if i < len(parts) - 1 else b"")
+            except ChunkSkipped:
+                print("    Gemini returned no audio twice for this part; skipping it for now so the quota isn't wasted")
+                skipped = True
+        if locals().get("skipped"):
+            print("  some parts were skipped; the lesson will be finished in a later run")
+            return None
     except QuotaExhausted:
         done = sum(os.path.exists(os.path.join(CACHE, hashlib.sha1(f"{MODELS[0]}|{voice}|{style}|{t}".encode()).hexdigest() + ".pcm")) for t in parts)
         global QUOTA_HIT; QUOTA_HIT = True
@@ -225,7 +243,7 @@ def main():
         print(f"{len(todo)} lesson(s)/episode(s) waiting for audio")
         try:
             for s, l, out in todo:
-                if not make_lesson(s, l, a.voice, key, style, silence, out):
+                if make_lesson(s, l, a.voice, key, style, silence, out) is False:
                     break
         finally:
             write_progress(todo, a.voice, style)
@@ -246,7 +264,7 @@ def main():
     os.makedirs(out, exist_ok=True)
     for l in content["lessons"]:
         if want and l["id"] not in want: continue
-        if not make_lesson(a.surah, l, a.voice, key, style, silence):
+        if make_lesson(a.surah, l, a.voice, key, style, silence) is False:
             break
 
 
