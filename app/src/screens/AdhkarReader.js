@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { View, Text, Pressable, ScrollView, StyleSheet, Animated, Platform, PanResponder } from 'react-native';
+import { View, Text, Pressable, ScrollView, StyleSheet, Animated, Platform, PanResponder, Easing, useWindowDimensions } from 'react-native';
+import { Blob } from '../DailyHero';
 import { LinearGradient } from 'expo-linear-gradient';
 import Svg, { Circle, Defs, RadialGradient, Stop } from 'react-native-svg';
 import * as Haptics from 'expo-haptics';
@@ -17,6 +18,33 @@ const buzz = (kind) => {
   if (kind === 'done') Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
   else Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
 };
+
+// Noor: one soft light rises from a random spot at the bottom of the counter on each count.
+function Noor({ count }) {
+  const [lights, setLights] = useState([]);
+  const prev = useRef(count);
+  useEffect(() => {
+    if (count > prev.current) {
+      const id = Date.now() + Math.random();
+      const v = new Animated.Value(0);
+      setLights((l) => [...l.slice(-6), { id, v, x: 30 + Math.random() * 100, dx: Math.random() * 16 - 8, warm: count % 2 }]);
+      Animated.timing(v, { toValue: 1, duration: 2600, easing: Easing.out(Easing.cubic), useNativeDriver: native })
+        .start(() => setLights((l) => l.filter((x) => x.id !== id)));
+    }
+    prev.current = count;
+  }, [count]);
+  return (
+    <View pointerEvents="none" style={[StyleSheet.absoluteFill, { borderRadius: 80, overflow: 'hidden' }]}>
+      {lights.map(({ id, v, x, dx, warm }) => (
+        <Animated.View key={id} style={{ position: 'absolute', bottom: -4, left: x - 3.5, width: 7, height: 7, borderRadius: 4,
+          backgroundColor: C.status === 'dark' ? (warm ? '#E2A93B' : '#F2C65A') : (warm ? '#FFE6A8' : '#FFF6DD'), shadowColor: C.status === 'dark' ? '#E2A93B' : '#FFE6A8', shadowOpacity: 1, shadowRadius: 8, shadowOffset: { width: 0, height: 0 },
+          opacity: v.interpolate({ inputRange: [0, 0.15, 1], outputRange: [0, 1, 0] }),
+          transform: [{ translateY: v.interpolate({ inputRange: [0, 1], outputRange: [0, -150] }) }, { translateX: v.interpolate({ inputRange: [0, 1], outputRange: [0, dx] }) },
+            { scale: v.interpolate({ inputRange: [0, 1], outputRange: [0.6, 1.15] }) }] }} />
+      ))}
+    </View>
+  );
+}
 
 // Tasbeeh: a ring of beads, one per count (100 small beads, or fewer larger beads for short counts).
 function BeadRing({ count, target, size = 260, pulse }) {
@@ -50,6 +78,7 @@ function BeadRing({ count, target, size = 260, pulse }) {
       </Svg>
       <Animated.View style={[st.core, { left: size / 2 - 80, top: size / 2 - 80, transform: [{ scale }] }]}>
         <LinearGradient colors={C.core} start={{ x: 0.2, y: 0 }} end={{ x: 0.8, y: 1 }} style={st.coreInner}>
+          <Noor count={count} />
           <Text style={st.num}>{count}</Text>
           <View style={st.rule} />
           <Text style={st.of}>of {target}</Text>
@@ -60,6 +89,7 @@ function BeadRing({ count, target, size = 260, pulse }) {
 }
 
 export default function AdhkarReader({ nav, params }) {
+  const gw = Math.min(useWindowDimensions().width, 520);
   const session = sessions[params.session || 'morning'];
   const fajrTime = new Date().getHours() < 10;
   const items = session.items.filter((x) => !x.fajrOnly || fajrTime);
@@ -143,6 +173,11 @@ export default function AdhkarReader({ nav, params }) {
   const ty = slide.interpolate({ inputRange: [0, 1], outputRange: [16, 0] });
   return (
     <View style={{ flex: 1 }}>
+      <View pointerEvents="none" style={{ position: 'absolute', left: 0, right: 0, top: 0, height: 460, overflow: 'hidden' }}>
+        <Blob color={C.glow[0]} opacity={0.85} size={gw * 1.05} x={-gw * 0.3} y={-gw * 0.35} dx={30} dy={22} dur={7000} />
+        <Blob color={C.glow[2]} opacity={0.7} size={gw * 0.9} x={gw * 0.4} y={-gw * 0.1} dx={-36} dy={-14} dur={8500} />
+        <LinearGradient colors={[C.clear, C.bg]} style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 260 }} />
+      </View>
       <View style={st.top}>
         <IconButton name="back" label="Back" onPress={nav.back} style={st.ring} size={20} />
         <View style={{ alignItems: 'center' }}>
@@ -190,17 +225,17 @@ export default function AdhkarReader({ nav, params }) {
 }
 const st = StyleSheet.create({
   top: { paddingHorizontal: 16, paddingTop: 10, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  ring: { borderWidth: 1, borderColor: C.line, backgroundColor: C.surface },
+  ring: { borderWidth: 1, borderColor: C.cardLine, backgroundColor: C.card },
   dots: { flexDirection: 'row', gap: 3, paddingHorizontal: 20, paddingTop: 12 },
   dot: { flex: 1, height: 3, borderRadius: 2 },
-  card: { borderRadius: 24, padding: 20, backgroundColor: C.surface, borderWidth: 1, borderColor: C.line },
+  card: { borderRadius: 28, padding: 20, backgroundColor: C.card, borderWidth: 1, borderColor: C.cardLine, ...(Platform.OS === 'web' ? { backdropFilter: 'blur(18px)' } : null) },
   tapZone: { alignItems: 'center', paddingTop: 6, paddingBottom: 18, cursor: 'pointer' },
   core: { position: 'absolute', width: 160, height: 160, borderRadius: 80, shadowColor: '#000', shadowOpacity: 0.5, shadowRadius: 20, shadowOffset: { width: 0, height: 14 }, elevation: 12 },
   coreInner: { flex: 1, borderRadius: 80, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: 'rgba(255,255,255,0.05)' },
   num: { fontFamily: 'Fraunces_500Medium', fontSize: 56, color: C.numInk, lineHeight: 62 },
   rule: { width: 36, height: 1, backgroundColor: 'rgba(230,193,122,0.4)', marginTop: 8, marginBottom: 8 },
   of: { fontFamily: F.body, fontSize: 12, letterSpacing: 2, textTransform: 'uppercase', color: C.muted },
-  side: { position: 'absolute', bottom: 22, width: 48, height: 48, borderRadius: 24, borderWidth: 1, borderColor: C.line, backgroundColor: C.surface, alignItems: 'center', justifyContent: 'center' },
+  side: { position: 'absolute', bottom: 22, width: 48, height: 48, borderRadius: 24, borderWidth: 1, borderColor: C.cardLine, backgroundColor: C.card, alignItems: 'center', justifyContent: 'center' },
   check: { width: 120, height: 120, borderRadius: 60, backgroundColor: C.gold, alignItems: 'center', justifyContent: 'center', shadowColor: C.gold, shadowOpacity: 0.5, shadowRadius: 40, elevation: 20 },
   stat: { flex: 1, borderRadius: 16, backgroundColor: 'rgba(255,255,255,0.05)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.08)', paddingVertical: 14, alignItems: 'center' },
 });

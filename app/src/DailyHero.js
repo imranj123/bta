@@ -17,7 +17,7 @@ import ShareCard from './ShareCard';
 const native = Platform.OS !== 'web';
 
 // One soft colour cloud that drifts and breathes.
-function Blob({ color, size, x, y, dx, dy, dur, opacity }) {
+export function Blob({ color, size, x, y, dx, dy, dur, opacity }) {
   const t = useRef(new Animated.Value(0)).current;
   useEffect(() => {
     Animated.loop(Animated.sequence([
