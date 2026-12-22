@@ -111,7 +111,11 @@ def _tts(text, voice, key, style):
             except Exception as e:
                 last = e
                 code = getattr(e, "code", "")
-                msg = " ".join(e.read().decode().split())[:200] if hasattr(e, "read") else str(e)
+                raw = e.read().decode() if hasattr(e, "read") else str(e)
+                msg = " ".join(raw.split())[:200]
+                if code == 429 and attempt == 0:
+                    import re as _re
+                    print("    quota detail: " + "; ".join(sorted(set(_re.findall(r'"(?:quotaId|quotaMetric|quotaValue|retryDelay)": ?"?([^",}]+)', raw)))))
                 print(f"    attempt {attempt+1} failed {code}: {msg}")
                 if code == 429 and attempt >= 3:
                     raise QuotaExhausted()
