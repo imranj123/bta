@@ -14,8 +14,8 @@ if not os.path.exists(ref): ref = 'art-upload/seerah-s1e01-1.jpg'
 STYLE = ('\nUse the reference image ONLY for its painting style, palette and brushwork. Create a completely different composition and viewpoint: '
          'do not reuse its sunset sky, mountain skyline, town layout or framing. Paint the scene described above. '
          'Portrait. No text or lettering, no faces in detail, no depiction of any prophet or angel.')
-if season == 1:  # before Islam: keep Makkah as it was
-    STYLE += (' Historically accurate 6th-century Arabia: no mosques, minarets, domes, arched halls, marble floors or any modern '
+if season in (1, 2):  # Makkah before the Hijrah: keep it as it was
+    STYLE += (' Historically accurate 6th–7th-century Arabia: no mosques, minarets, domes, arched halls, marble floors or any modern '
               'building, no enclosure walls or colonnades around the Kaaba; the Kaaba is a plain stone building among low mud-brick houses, '
               'with a plain dark cloth covering and NO gold embroidered band or calligraphy.')
 MODELS = ['gpt-image-2.5-sunburst', 'gpt-image-2.5-flare', 'gpt-image-2', 'gpt-image-1.5', 'chatgpt-image-latest']

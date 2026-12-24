@@ -1,5 +1,5 @@
 {
- "version": 1797774275,
+ "version": 1798073868,
  "audioBase": "https://pub-b733805ea310402eaacba76cf02e66da.r2.dev/audio",
  "surahs": [
   {
@@ -963,6 +963,157 @@
       {
        "n": 9,
        "at": 0.7816
+      }
+     ],
+     "hasAudio": false
+    }
+   ],
+   "music": "desert-whale.mp3"
+  },
+  {
+   "series": "seerah",
+   "season": 2,
+   "title": "The Revelation",
+   "episodes": [
+    {
+     "id": "01",
+     "label": "Episode 1",
+     "title": "The Cave of Hira",
+     "summary": "Retreats on the mountain, the first words “Read!”, and the walk home trembling.",
+     "slides": [
+      {
+       "n": 1,
+       "at": 0.0
+      }
+     ],
+     "hasAudio": false
+    },
+    {
+     "id": "02",
+     "label": "Episode 2",
+     "title": "Wrap Me Up",
+     "summary": "Khadijah’s comfort, the visit to Waraqah ibn Nawfal, and the pause in revelation.",
+     "slides": [
+      {
+       "n": 1,
+       "at": 0.0
+      }
+     ],
+     "hasAudio": false
+    },
+    {
+     "id": "03",
+     "label": "Episode 3",
+     "title": "The First Believers",
+     "summary": "Khadijah, Ali, Zayd and Abu Bakr; the quiet years of inviting in secret.",
+     "slides": [
+      {
+       "n": 1,
+       "at": 0.0
+      }
+     ],
+     "hasAudio": false
+    },
+    {
+     "id": "04",
+     "label": "Episode 4",
+     "title": "On Mount Safa",
+     "summary": "The open call to Quraysh, Abu Lahab’s reply and Surah al-Masad.",
+     "slides": [
+      {
+       "n": 1,
+       "at": 0.0
+      }
+     ],
+     "hasAudio": false
+    },
+    {
+     "id": "05",
+     "label": "Episode 5",
+     "title": "The Price of Faith",
+     "summary": "Bilal under the rock, the family of Yasir, and Sumayyah, the first martyr.",
+     "slides": [
+      {
+       "n": 1,
+       "at": 0.0
+      }
+     ],
+     "hasAudio": false
+    },
+    {
+     "id": "06",
+     "label": "Episode 6",
+     "title": "The Just King",
+     "summary": "The emigration to Abyssinia and Ja’far’s speech before the Negus.",
+     "slides": [
+      {
+       "n": 1,
+       "at": 0.0
+      }
+     ],
+     "hasAudio": false
+    },
+    {
+     "id": "07",
+     "label": "Episode 7",
+     "title": "Two Strong Men",
+     "summary": "Hamzah and Umar ibn al-Khattab accept Islam.",
+     "slides": [
+      {
+       "n": 1,
+       "at": 0.0
+      }
+     ],
+     "hasAudio": false
+    },
+    {
+     "id": "08",
+     "label": "Episode 8",
+     "title": "The Valley of Abu Talib",
+     "summary": "The three-year boycott and the eaten parchment.",
+     "slides": [
+      {
+       "n": 1,
+       "at": 0.0
+      }
+     ],
+     "hasAudio": false
+    },
+    {
+     "id": "09",
+     "label": "Episode 9",
+     "title": "The Year of Sorrow",
+     "summary": "The deaths of Abu Talib and Khadijah.",
+     "slides": [
+      {
+       "n": 1,
+       "at": 0.0
+      }
+     ],
+     "hasAudio": false
+    },
+    {
+     "id": "10",
+     "label": "Episode 10",
+     "title": "The Road to Ta’if",
+     "summary": "Rejection in Ta’if, the du’a in the orchard, and Addas the servant.",
+     "slides": [
+      {
+       "n": 1,
+       "at": 0.0
+      }
+     ],
+     "hasAudio": false
+    },
+    {
+     "id": "11",
+     "label": "Episode 11",
+     "title": "The Night Journey",
+     "summary": "Al-Isra wal-Mi’raj and the gift of the five prayers.",
+     "slides": [
+      {
+       "n": 1,
+       "at": 0.0
       }
      ],
      "hasAudio": false
