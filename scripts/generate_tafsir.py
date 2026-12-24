@@ -23,6 +23,7 @@ class QuotaExhausted(Exception):
     pass
 GAP = 0.7  # seconds of silence between chunks
 MAX_CHARS = 600
+MIN_CHARS = 160
 
 
 def chunks(script):
@@ -33,7 +34,15 @@ def chunks(script):
         else:
             cur = f"{cur}\n\n{p}" if cur else p
     if cur: out.append(cur)
-    return out
+    # A very short part sent alone is sometimes refused by Gemini ("PROHIBITED_CONTENT") or returns no audio,
+    # so it is read together with the part before it (or after it, if it comes first).
+    joined = []
+    for c in out:
+        if joined and (len(c) < MIN_CHARS or len(joined[-1]) < MIN_CHARS):
+            joined[-1] += "\n\n" + c
+        else:
+            joined.append(c)
+    return joined
 
 
 # Sent with every chunk (not part of the cache key, so finished chunks stay valid).
