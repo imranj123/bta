@@ -1,5 +1,5 @@
 {
- "version": 1798101748,
+ "version": 1798114334,
  "audioBase": "https://pub-b733805ea310402eaacba76cf02e66da.r2.dev/audio",
  "surahs": [
   {
@@ -345,6 +345,90 @@
      "translit": "Wa bashshiril-ladheena aamanoo wa 'amilus-saalihaati anna lahum jannaatin tajree min tahtihal-anhaar, kullamaa ruziqoo minhaa min thamaratir-rizqan qaaloo haadhal-ladhee ruziqnaa min qablu wa utoo bihee mutashaabihaa, wa lahum feehaa azwaajum-mutahharatunw-wa hum feehaa khaalidoon",
      "translation": "And give good tidings to those who believe and do righteous deeds that they will have gardens beneath which rivers flow. Whenever they are provided with a fruit therefrom, they will say, 'This is what we were provided with before,' and it is given to them in likeness. And they will have purified spouses therein, and they will abide therein eternally.",
      "arabic": "وَبَشِّرِ ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ أَنَّ لَهُمْ جَنَّٰتٍۢ تَجْرِى مِن تَحْتِهَا ٱلْأَنْهَٰرُ ۖ كُلَّمَا رُزِقُوا۟ مِنْهَا مِن ثَمَرَةٍۢ رِّزْقًۭا ۙ قَالُوا۟ هَٰذَا ٱلَّذِى رُزِقْنَا مِن قَبْلُ ۖ وَأُتُوا۟ بِهِۦ مُتَشَٰبِهًۭا ۖ وَلَهُمْ فِيهَآ أَزْوَٰجٌۭ مُّطَهَّرَةٌۭ ۖ وَهُمْ فِيهَا خَٰلِدُونَ"
+    },
+    {
+     "n": 26,
+     "translit": "Innallaha la yastahyee an yadriba mathalan ma ba'oodatan fama fawqaha …",
+     "translation": "Indeed, Allah is not timid to present an example, that of a mosquito, or something even smaller. As for those who believe, they know that it is the truth from their Lord. But those who disbelieve say, what does Allah intend by this example? Through it He lets many go astray, and guides many. But He does not let anyone go astray through it, except the defiantly disobedient.",
+     "arabic": "۞ إِنَّ ٱللَّهَ لَا يَسْتَحْىِۦٓ أَن يَضْرِبَ مَثَلًۭا مَّا بَعُوضَةًۭ فَمَا فَوْقَهَا ۚ فَأَمَّا ٱلَّذِينَ ءَامَنُوا۟ فَيَعْلَمُونَ أَنَّهُ ٱلْحَقُّ مِن رَّبِّهِمْ ۖ وَأَمَّا ٱلَّذِينَ كَفَرُوا۟ فَيَقُولُونَ مَاذَآ أَرَادَ ٱللَّهُ بِهَٰذَا مَثَلًۭا ۘ يُضِلُّ بِهِۦ كَثِيرًۭا وَيَهْدِى بِهِۦ كَثِيرًۭا ۚ وَمَا يُضِلُّ بِهِۦٓ إِلَّا ٱلْفَٰسِقِينَ"
+    },
+    {
+     "n": 27,
+     "translit": "Alladheena yanqudoona 'ahdallahi min ba'di meethaqih …",
+     "translation": "Those who break Allah's covenant after accepting it, sever what Allah has ordered to be joined, and spread corruption on earth. It is they who are the losers.",
+     "arabic": "ٱلَّذِينَ يَنقُضُونَ عَهْدَ ٱللَّهِ مِنۢ بَعْدِ مِيثَٰقِهِۦ وَيَقْطَعُونَ مَآ أَمَرَ ٱللَّهُ بِهِۦٓ أَن يُوصَلَ وَيُفْسِدُونَ فِى ٱلْأَرْضِ ۚ أُو۟لَٰٓئِكَ هُمُ ٱلْخَٰسِرُونَ"
+    },
+    {
+     "n": 28,
+     "translit": "Kayfa takfuroona billahi wa kuntum amwatan fa-ahyakum, thumma yumeetukum thumma yuhyeekum, thumma ilayhi turja'oon",
+     "translation": "How can you disbelieve in Allah, when you were lifeless and He gave you life? Then He will cause you to die, then He will bring you to life again, and then to Him you will be returned.",
+     "arabic": "كَيْفَ تَكْفُرُونَ بِٱللَّهِ وَكُنتُمْ أَمْوَٰتًۭا فَأَحْيَٰكُمْ ۖ ثُمَّ يُمِيتُكُمْ ثُمَّ يُحْيِيكُمْ ثُمَّ إِلَيْهِ تُرْجَعُونَ"
+    },
+    {
+     "n": 29,
+     "translit": "Huwal-ladhee khalaqa lakum ma fil-ardi jamee'a, thummas-tawa ilas-sama'i fasawwahunna sab'a samawat, wa huwa bikulli shay'in 'aleem",
+     "translation": "He is the One who created everything on earth for you. Then He turned towards the heaven, and formed it into seven heavens. And He has perfect knowledge of all things.",
+     "arabic": "هُوَ ٱلَّذِى خَلَقَ لَكُم مَّا فِى ٱلْأَرْضِ جَمِيعًۭا ثُمَّ ٱسْتَوَىٰٓ إِلَى ٱلسَّمَآءِ فَسَوَّىٰهُنَّ سَبْعَ سَمَٰوَٰتٍۢ ۚ وَهُوَ بِكُلِّ شَىْءٍ عَلِيمٌۭ"
+    },
+    {
+     "n": 30,
+     "translit": "Wa idh qala rabbuka lil-mala'ikati innee ja'ilun fil-ardi khaleefah …",
+     "translation": "And when your Lord said to the angels: indeed, I will make upon the earth a successive authority. They said: will You place upon it one who causes corruption and sheds blood, while we declare Your praise and sanctify You? Allah said: indeed, I know that which you do not know.",
+     "arabic": "وَإِذْ قَالَ رَبُّكَ لِلْمَلَٰٓئِكَةِ إِنِّى جَاعِلٌۭ فِى ٱلْأَرْضِ خَلِيفَةًۭ ۖ قَالُوٓا۟ أَتَجْعَلُ فِيهَا مَن يُفْسِدُ فِيهَا وَيَسْفِكُ ٱلدِّمَآءَ وَنَحْنُ نُسَبِّحُ بِحَمْدِكَ وَنُقَدِّسُ لَكَ ۖ قَالَ إِنِّىٓ أَعْلَمُ مَا لَا تَعْلَمُونَ"
+    },
+    {
+     "n": 31,
+     "translit": "Wa 'allama adamal-asma'a kullaha …",
+     "translation": "And He taught Adam the names, all of them. Then He showed them to the angels and said: inform Me of the names of these, if you are truthful.",
+     "arabic": "وَعَلَّمَ ءَادَمَ ٱلْأَسْمَآءَ كُلَّهَا ثُمَّ عَرَضَهُمْ عَلَى ٱلْمَلَٰٓئِكَةِ فَقَالَ أَنۢبِـُٔونِى بِأَسْمَآءِ هَٰٓؤُلَآءِ إِن كُنتُمْ صَٰدِقِينَ"
+    },
+    {
+     "n": 32,
+     "translit": "Qaloo subhanaka la 'ilma lana illa ma 'allamtana, innaka antal-'aleemul-hakeem",
+     "translation": "They said: exalted are You. We have no knowledge except what You have taught us. Indeed, it is You who is the Knowing, the Wise.",
+     "arabic": "قَالُوا۟ سُبْحَٰنَكَ لَا عِلْمَ لَنَآ إِلَّا مَا عَلَّمْتَنَآ ۖ إِنَّكَ أَنتَ ٱلْعَلِيمُ ٱلْحَكِيمُ"
+    },
+    {
+     "n": 33,
+     "translit": "Qala ya adamu anbi'hum bi-asma'ihim …",
+     "translation": "He said: O Adam, inform them of their names. And when he had informed them of their names, He said: did I not tell you that I know the unseen of the heavens and the earth? And I know what you reveal, and what you have concealed.",
+     "arabic": "قَالَ يَٰٓـَٔادَمُ أَنۢبِئْهُم بِأَسْمَآئِهِمْ ۖ فَلَمَّآ أَنۢبَأَهُم بِأَسْمَآئِهِمْ قَالَ أَلَمْ أَقُل لَّكُمْ إِنِّىٓ أَعْلَمُ غَيْبَ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ وَأَعْلَمُ مَا تُبْدُونَ وَمَا كُنتُمْ تَكْتُمُونَ"
+    },
+    {
+     "n": 34,
+     "translit": "Wa idh qulna lil-mala'ikatis-judoo li-adama fasajadoo illa iblees, aba wastakbara wa kana minal-kafireen",
+     "translation": "And when We said to the angels, prostrate before Adam, they prostrated, except for Iblees. He refused, and was arrogant, and became of the disbelievers.",
+     "arabic": "وَإِذْ قُلْنَا لِلْمَلَٰٓئِكَةِ ٱسْجُدُوا۟ لِءَادَمَ فَسَجَدُوٓا۟ إِلَّآ إِبْلِيسَ أَبَىٰ وَٱسْتَكْبَرَ وَكَانَ مِنَ ٱلْكَٰفِرِينَ"
+    },
+    {
+     "n": 35,
+     "translit": "Wa qulna ya adamuskun anta wa zawjukal-jannah …",
+     "translation": "And We said: O Adam, dwell, you and your wife, in Paradise, and eat from it in abundance from wherever you will. But do not approach this tree, lest you be among the wrongdoers.",
+     "arabic": "وَقُلْنَا يَٰٓـَٔادَمُ ٱسْكُنْ أَنتَ وَزَوْجُكَ ٱلْجَنَّةَ وَكُلَا مِنْهَا رَغَدًا حَيْثُ شِئْتُمَا وَلَا تَقْرَبَا هَٰذِهِ ٱلشَّجَرَةَ فَتَكُونَا مِنَ ٱلظَّٰلِمِينَ"
+    },
+    {
+     "n": 36,
+     "translit": "Fa-azallahumash-shaytanu 'anha fa-akhrajahuma mimma kana feeh …",
+     "translation": "But Shaytan caused them to slip out of it, and removed them from the state they had been in. And We said: go down, as enemies to one another, and you will have upon the earth a place of settlement, and provision for a time.",
+     "arabic": "فَأَزَلَّهُمَا ٱلشَّيْطَٰنُ عَنْهَا فَأَخْرَجَهُمَا مِمَّا كَانَا فِيهِ ۖ وَقُلْنَا ٱهْبِطُوا۟ بَعْضُكُمْ لِبَعْضٍ عَدُوٌّۭ ۖ وَلَكُمْ فِى ٱلْأَرْضِ مُسْتَقَرٌّۭ وَمَتَٰعٌ إِلَىٰ حِينٍۢ"
+    },
+    {
+     "n": 37,
+     "translit": "Fatalaqqa adamu min rabbihi kalimatin fataba 'alayh, innahu huwat-tawwabur-raheem",
+     "translation": "Then Adam received from his Lord words, and He accepted his repentance. Indeed, it is He who is the Accepting of repentance, the Merciful.",
+     "arabic": "فَتَلَقَّىٰٓ ءَادَمُ مِن رَّبِّهِۦ كَلِمَٰتٍۢ فَتَابَ عَلَيْهِ ۚ إِنَّهُۥ هُوَ ٱلتَّوَّابُ ٱلرَّحِيمُ"
+    },
+    {
+     "n": 38,
+     "translit": "Qulnah-bitoo minha jamee'a …",
+     "translation": "We said: go down from it, all of you. And when guidance comes to you from Me, whoever follows My guidance, there will be no fear concerning them, nor will they grieve.",
+     "arabic": "قُلْنَا ٱهْبِطُوا۟ مِنْهَا جَمِيعًۭا ۖ فَإِمَّا يَأْتِيَنَّكُم مِّنِّى هُدًۭى فَمَن تَبِعَ هُدَاىَ فَلَا خَوْفٌ عَلَيْهِمْ وَلَا هُمْ يَحْزَنُونَ"
+    },
+    {
+     "n": 39,
+     "translit": "Walladheena kafaroo wa kadhdhaboo bi-ayatina ula'ika as-habun-nar, hum feeha khalidoon",
+     "translation": "But those who disbelieve and deny Our signs, those will be the companions of the Fire. They will abide in it forever.",
+     "arabic": "وَٱلَّذِينَ كَفَرُوا۟ وَكَذَّبُوا۟ بِـَٔايَٰتِنَآ أُو۟لَٰٓئِكَ أَصْحَٰبُ ٱلنَّارِ ۖ هُمْ فِيهَا خَٰلِدُونَ"
     }
    ],
    "lessons": [
