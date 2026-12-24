@@ -1,5 +1,5 @@
 {
- "version": 1798100977,
+ "version": 1798101461,
  "audioBase": "https://pub-b733805ea310402eaacba76cf02e66da.r2.dev/audio",
  "surahs": [
   {
@@ -451,7 +451,8 @@
      "01",
      "02",
      "03",
-     "04"
+     "04",
+     "05"
     ]
    },
    "hasRecitation": true
