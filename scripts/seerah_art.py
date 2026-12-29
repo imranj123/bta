@@ -18,6 +18,10 @@ if season in (1, 2):  # Makkah before the Hijrah: keep it as it was
     STYLE += (' Historically accurate 6th–7th-century Arabia: no mosques, minarets, domes, arched halls, marble floors or any modern '
               'building, no enclosure walls or colonnades around the Kaaba; the Kaaba is a plain stone building among low mud-brick houses, '
               'with a plain dark cloth covering and NO gold embroidered band or calligraphy.')
+if season >= 3:  # Madinah in the Prophet's lifetime
+    STYLE += (' Historically accurate 7th-century Arabia: no minarets, domes, arched halls, marble or any modern building. Houses are low mud-brick. '
+              'If the Prophet\'s mosque appears it is a simple mud-brick courtyard with palm-trunk pillars and a palm-frond roof. '
+              'If the Kaaba appears it is a plain stone building with a plain dark cloth and NO gold band or calligraphy.')
 MODELS = ['gpt-image-2.5-sunburst', 'gpt-image-2.5-flare', 'gpt-image-2', 'gpt-image-1.5', 'chatgpt-image-latest']
 made = []
 problem = None

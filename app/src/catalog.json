@@ -1,5 +1,5 @@
 {
- "version": 1798552209,
+ "version": 1798566841,
  "audioBase": "https://pub-b733805ea310402eaacba76cf02e66da.r2.dev/audio",
  "surahs": [
   {
@@ -1216,6 +1216,157 @@
     }
    ],
    "music": "desert-whale.mp3"
+  },
+  {
+   "series": "seerah",
+   "season": 3,
+   "title": "The Hijrah",
+   "music": "desert-whale.mp3",
+   "episodes": [
+    {
+     "id": "01",
+     "label": "Episode 1",
+     "title": "The Pledges of Aqabah",
+     "summary": "Six men from Yathrib, then twelve, then seventy-five; Mus’ab ibn Umayr sent as teacher.",
+     "slides": [
+      {
+       "n": 1,
+       "at": 0.0
+      }
+     ],
+     "hasAudio": false
+    },
+    {
+     "id": "02",
+     "label": "Episode 2",
+     "title": "The Night of the Plot",
+     "summary": "Quraysh plan to kill him, Ali sleeps in his bed, and he walks out past them.",
+     "slides": [
+      {
+       "n": 1,
+       "at": 0.0
+      }
+     ],
+     "hasAudio": false
+    },
+    {
+     "id": "03",
+     "label": "Episode 3",
+     "title": "Two in the Cave",
+     "summary": "Three nights in the Cave of Thawr with Abu Bakr; “Allah is with us”.",
+     "slides": [
+      {
+       "n": 1,
+       "at": 0.0
+      }
+     ],
+     "hasAudio": false
+    },
+    {
+     "id": "04",
+     "label": "Episode 4",
+     "title": "Suraqah’s Horse",
+     "summary": "The bounty hunter whose horse sinks in the sand, and the tent of Umm Ma’bad.",
+     "slides": [
+      {
+       "n": 1,
+       "at": 0.0
+      }
+     ],
+     "hasAudio": false
+    },
+    {
+     "id": "05",
+     "label": "Episode 5",
+     "title": "The City of Light",
+     "summary": "Quba, the arrival in Yathrib, the camel that chose a place, and the house of Abu Ayyub.",
+     "slides": [
+      {
+       "n": 1,
+       "at": 0.0
+      }
+     ],
+     "hasAudio": false
+    },
+    {
+     "id": "06",
+     "label": "Episode 6",
+     "title": "Brothers",
+     "summary": "Building the mosque by hand and the brotherhood of the Muhajirun and the Ansar.",
+     "slides": [
+      {
+       "n": 1,
+       "at": 0.0
+      }
+     ],
+     "hasAudio": false
+    },
+    {
+     "id": "07",
+     "label": "Episode 7",
+     "title": "Facing the Kaaba",
+     "summary": "The covenant of Madinah and the change of the qiblah.",
+     "slides": [
+      {
+       "n": 1,
+       "at": 0.0
+      }
+     ],
+     "hasAudio": false
+    },
+    {
+     "id": "08",
+     "label": "Episode 8",
+     "title": "The Road to Badr",
+     "summary": "The caravan, the council, and the answers of al-Miqdad and Sa’d ibn Mu’adh.",
+     "slides": [
+      {
+       "n": 1,
+       "at": 0.0
+      }
+     ],
+     "hasAudio": false
+    },
+    {
+     "id": "09",
+     "label": "Episode 9",
+     "title": "The Day of Criterion",
+     "summary": "The Battle of Badr, 2 AH.",
+     "slides": [
+      {
+       "n": 1,
+       "at": 0.0
+      }
+     ],
+     "hasAudio": false
+    },
+    {
+     "id": "10",
+     "label": "Episode 10",
+     "title": "The Archers on the Hill",
+     "summary": "Uhud: the plan, the hill, and the moment the order was left.",
+     "slides": [
+      {
+       "n": 1,
+       "at": 0.0
+      }
+     ],
+     "hasAudio": false
+    },
+    {
+     "id": "11",
+     "label": "Episode 11",
+     "title": "After Uhud",
+     "summary": "Hamzah, the wounded Prophet, and “do not weaken and do not grieve”.",
+     "slides": [
+      {
+       "n": 1,
+       "at": 0.0
+      }
+     ],
+     "hasAudio": false
+    }
+   ]
   }
  ]
 }
