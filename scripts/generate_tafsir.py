@@ -23,7 +23,7 @@ class QuotaExhausted(Exception):
     pass
 GAP = 0.7  # seconds of silence between chunks
 MAX_CHARS = 600
-MIN_CHARS = 160
+MIN_CHARS = 195
 
 
 def chunks(script):
