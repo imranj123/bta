@@ -74,6 +74,26 @@ const MOTES = Array.from({ length: 18 }, (_, i) => ({ x: (i * 97) % 100 / 100, s
 
 const hash = (s) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
 const dayKey = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
+// The moving light from the home page, for the top of other screens. lift moves the glow up behind the heading.
+export function HeroGlow({ height = 420, lift = 130 }) {
+  const { width } = useWindowDimensions();
+  const w = Math.min(width, 520), dark = C.status === 'light';
+  return (
+    <View pointerEvents="none" style={{ position: 'absolute', left: 0, right: 0, top: 0, height, overflow: 'hidden' }}>
+      {!dark && <Blob color={C.glow[2]} opacity={1} size={w * 1.3} x={-w * 0.62} y={-w * 0.58} dx={14} dy={10} dur={9000} />}
+      <Blob color={C.glow[0]} opacity={0.95} size={w * 1.25} x={-w * 0.35} y={-lift - 40} dx={36} dy={22} dur={7000} />
+      <Blob color={C.glow[1]} opacity={dark ? 0.6 : 0.8} size={w * 1.05} x={w * 0.35} y={-lift} dx={-44} dy={-18} dur={8500} />
+      <Blob color={C.glow[2]} opacity={0.85} size={w * 0.95} x={w * 0.05} y={-lift + 60} dx={24} dy={-20} dur={6000} />
+      {[[0.42, 90, -16, 3500], [0.52, 70, -2, 4500], [0.62, 100, 12, 4000]].map(([x, rw, r, du]) => <Ray key={x} x={w * x} w={rw} rot={r} dur={du} />)}
+      {MOTES.slice(0, 12).map((m, i) => <Mote key={i} x={m.x * w} size={m.size} dur={m.dur} delay={m.delay} />)}
+      <Svg width="100%" height={height * 0.55} style={{ position: 'absolute', left: 0, bottom: 0 }} preserveAspectRatio="none" viewBox="0 0 10 10">
+        <Defs><LinearGradient id={`glowfade${height}`} x1="0" y1="0" x2="0" y2="1"><Stop offset="0" stopColor={C.bg} stopOpacity="0" /><Stop offset="1" stopColor={C.bg} stopOpacity="1" /></LinearGradient></Defs>
+        <Rect width="10" height="10" fill={`url(#glowfade${height})`} />
+      </Svg>
+    </View>
+  );
+}
+
 export default function DailyHero({ top }) {
   const { width } = useWindowDimensions();
   const p = usePlayer();

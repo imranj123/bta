@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { ScrollView, View, Text, Pressable, StyleSheet } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
+import { HeroGlow } from '../DailyHero';
 import Svg, { Circle, Path } from 'react-native-svg';
 import { C, F } from '../theme';
 import { T, Icon } from '../ui';
@@ -41,9 +42,10 @@ export default function Adhkar({ nav }) {
   const warm = main === 'morning';
   return (
     <ScrollView contentContainerStyle={{ paddingBottom: 32 }}>
+      <HeroGlow height={520} />
       <FadeIn style={{ paddingHorizontal: 20, paddingTop: 16 }}>
-        <Text style={T.h1}>Adhkar</Text>
-        <Text style={[T.muted, { marginTop: 4 }]}>Daily remembrance · Shaykh Abdul Aziz At-Tarefe</Text>
+        <Text style={[T.h1, { color: '#FFFFFF' }]}>Adhkar</Text>
+        <Text style={[T.muted, { marginTop: 4, color: 'rgba(255,255,255,0.88)' }]}>Daily remembrance · Shaykh Abdul Aziz At-Tarefe</Text>
       </FadeIn>
       <FadeIn delay={120}>
         <PressScale onPress={() => nav.push('AdhkarReader', { session: main })} scale={0.985} accessibilityRole="button">
@@ -147,7 +149,7 @@ export default function Adhkar({ nav }) {
 const st_ = StyleSheet.create({
   hero: { marginHorizontal: 20, marginTop: 18, borderRadius: 24, padding: 18, borderWidth: 1 },
   cta: { height: 40, paddingHorizontal: 16, borderRadius: 20, backgroundColor: C.gold, justifyContent: 'center' },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 14, marginHorizontal: 20, marginTop: 12, borderRadius: 20, padding: 16, backgroundColor: C.surface, borderWidth: 1, borderColor: C.line },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 14, marginHorizontal: 20, marginTop: 12, borderRadius: 20, padding: 16, backgroundColor: C.status === 'light' ? 'rgba(20,21,30,0.72)' : 'rgba(255,255,255,0.94)', borderWidth: 1, borderColor: C.cardLine },
   badge: { width: 44, height: 44, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
   pchip: { flex: 1, height: 28, borderRadius: 14, borderWidth: 1, borderColor: '#2C4A42', alignItems: 'center', justifyContent: 'center' },
   bar: { width: 30, height: 10, borderRadius: 5 },
