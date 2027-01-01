@@ -9,10 +9,9 @@ import { deviceId } from './analytics';
 import AYAHS from './daily-ayahs.json';
 import MOODS from './mood-ayahs.json';
 
-// Ayah by mood — early access only until released.
-const MOOD_ACCESS = ['imranjiffry96@gmail.com'];
 const BY_REF = Object.fromEntries(AYAHS.map((a) => [a.ref, a]));
 import ShareCard from './ShareCard';
+import { hijriDate, loadShift, saveShift, defaultShift } from './hijri';
 
 const native = Platform.OS !== 'web';
 
@@ -75,20 +74,16 @@ const MOTES = Array.from({ length: 18 }, (_, i) => ({ x: (i * 97) % 100 / 100, s
 
 const hash = (s) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
 const dayKey = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
-function lineFor(h) {
-  if (h >= 4 && h < 12) return 'A calm start to your morning. Here is an ayah for your day.';
-  if (h >= 12 && h < 16) return 'A moment of stillness in your afternoon.';
-  if (h >= 16 && h < 19) return 'As the day softens, a reminder for your heart.';
-  return 'A peaceful night. Something to carry with you.';
-}
-
 export default function DailyHero({ top }) {
   const { width } = useWindowDimensions();
   const p = usePlayer();
   const [name, setName] = useState('');
   const [ayah, setAyah] = useState(null);
   const [daily, setDaily] = useState(null);
-  const [moodOn, setMoodOn] = useState(false);
+  const [shift, setShift] = useState(defaultShift());
+  const [adjust, setAdjust] = useState(false);
+  useEffect(() => { loadShift().then(setShift); }, []);
+  const move = (n) => { const v = Math.max(-2, Math.min(2, shift + n)); setShift(v); saveShift(v); };
   const [mood, setMood] = useState(-1);
   const [mi, setMi] = useState(0);
   const swap = useRef(new Animated.Value(1)).current;
@@ -103,7 +98,7 @@ export default function DailyHero({ top }) {
   const cur = mood >= 0 ? MOODS[mood] : null;
   const rise = useRef(new Animated.Value(0)).current;
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => { const u = data.session?.user; setName((u?.user_metadata?.full_name || '').split(' ')[0]); setMoodOn(!!u?.email && MOOD_ACCESS.includes(u.email.trim().toLowerCase())); }).catch(() => {});
+    supabase.auth.getSession().then(({ data }) => { const u = data.session?.user; setName((u?.user_metadata?.full_name || '').split(' ')[0]); }).catch(() => {});
     // A different ayah for each person, changing every day.
     const setD = (a) => { setDaily(a); setAyah(a); };
     deviceId().then((id) => AYAHS.length && setD(AYAHS[hash(id + dayKey()) % AYAHS.length])).catch(() => AYAHS.length && setD(AYAHS[0]));
@@ -111,6 +106,7 @@ export default function DailyHero({ top }) {
   }, []);
   const now = new Date();
   const date = now.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' }).toUpperCase();
+  const hijri = hijriDate(now, shift);
   const dark = C.status === 'light';
   const w = Math.min(width, 520);
   const fade = (d) => ({ opacity: rise, transform: [{ translateY: rise.interpolate({ inputRange: [0, 1], outputRange: [14 + d, 0] }) }] });
@@ -134,22 +130,34 @@ export default function DailyHero({ top }) {
       <View style={{ height: 190 }} />
       <Animated.View style={[{ alignItems: 'center', paddingHorizontal: 24 }, fade(0)]}>
         <Text style={[T.eyebrow, { color: 'rgba(255,255,255,0.85)' }]}>{date}</Text>
+        {hijri && (
+          <Pressable onPress={() => setAdjust(!adjust)} hitSlop={8} accessibilityRole="button" accessibilityLabel={`Islamic date, ${hijri}. Tap to adjust`} style={{ minHeight: 30, justifyContent: 'center' }}>
+            <Text style={{ fontFamily: F.semi, fontSize: 15, color: '#FFFFFF' }}>{hijri}</Text>
+          </Pressable>
+        )}
+        {adjust && (
+          <View style={{ alignItems: 'center', marginTop: 4 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+              <Pressable onPress={() => move(-1)} disabled={shift <= -2} style={[st.step, shift <= -2 && { opacity: 0.4 }]} accessibilityRole="button" accessibilityLabel="One day earlier"><Text style={st.stepText}>−</Text></Pressable>
+              <Text style={{ fontFamily: F.medium, fontSize: 13, color: '#FFFFFF' }}>Match your local moon sighting</Text>
+              <Pressable onPress={() => move(1)} disabled={shift >= 2} style={[st.step, shift >= 2 && { opacity: 0.4 }]} accessibilityRole="button" accessibilityLabel="One day later"><Text style={st.stepText}>+</Text></Pressable>
+            </View>
+          </View>
+        )}
         <Text style={{ fontFamily: F.display, fontSize: 34, color: '#FFFFFF', marginTop: 10, textAlign: 'center' }}>Assalamu Alaikum{name ? `, ${name}` : ''}</Text>
-        <Text style={[T.muted, { marginTop: 8, textAlign: 'center', fontSize: 15, color: 'rgba(255,255,255,0.88)' }]}>{moodOn ? 'How are you feeling right now?' : lineFor(now.getHours())}</Text>
+        <Text style={[T.muted, { marginTop: 8, textAlign: 'center', fontSize: 15, color: 'rgba(255,255,255,0.88)' }]}>{'How are you feeling right now?'}</Text>
       </Animated.View>
-      {moodOn && (
-        <Animated.ScrollView horizontal showsHorizontalScrollIndicator={false} style={[{ marginTop: 16 }, fade(6)]} contentContainerStyle={{ paddingHorizontal: 20, gap: 8 }}>
+      <Animated.ScrollView horizontal showsHorizontalScrollIndicator={false} style={[{ marginTop: 16 }, fade(6)]} contentContainerStyle={{ paddingHorizontal: 20, gap: 8 }}>
           {MOODS.map((m, n) => (
             <Pressable key={m.mood} onPress={() => pickMood(n)} accessibilityRole="button" accessibilityState={{ selected: n === mood }}
               style={[st.chip, n === mood && { backgroundColor: C.gold, borderColor: C.gold }]}>
               <Text style={{ fontSize: 15 }}>{m.emoji}</Text>
-              <Text style={{ fontFamily: F.semi, fontSize: 14, color: n === mood ? C.onGold : '#FFFFFF' }}>{m.mood}</Text>
+              <Text style={{ fontFamily: F.semi, fontSize: 14, color: n === mood ? C.onGold : C.text }}>{m.mood}</Text>
             </Pressable>
           ))}
         </Animated.ScrollView>
-      )}
       {ayah && (
-        <Animated.View style={[st.card, { backgroundColor: C.card }, moodOn && { marginTop: 18 }, fade(10)]}>
+        <Animated.View style={[st.card, { backgroundColor: C.card }, { marginTop: 18 }, fade(10)]}>
           <Animated.View style={{ opacity: swap, transform: [{ translateY: swap.interpolate({ inputRange: [0, 1], outputRange: [10, 0] }) }] }}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
             <Text style={[st.tag, { color: C.text }]} numberOfLines={1}>{cur ? `For when you feel ${cur.mood.toLowerCase()}` : 'Ayah for today'}</Text>
@@ -188,7 +196,9 @@ const st = StyleSheet.create({
   divider: { height: 1, backgroundColor: C.line, marginTop: 14, marginBottom: 10 },
   bar: { flexDirection: 'row', alignItems: 'center', gap: 8, padding: 6, borderRadius: 30, backgroundColor: C.status === 'light' ? 'rgba(0,0,0,0.35)' : 'rgba(0,0,0,0.05)' },
   round: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
-  chip: { flexDirection: 'row', alignItems: 'center', gap: 6, height: 38, paddingHorizontal: 14, borderRadius: 19, backgroundColor: 'rgba(255,255,255,0.14)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.22)' },
+  step: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(255,255,255,0.14)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.3)' },
+  stepText: { fontFamily: F.semi, fontSize: 20, color: '#FFFFFF' },
+  chip: { flexDirection: 'row', alignItems: 'center', gap: 6, height: 38, paddingHorizontal: 14, borderRadius: 19, backgroundColor: C.status === 'light' ? 'rgba(255,255,255,0.14)' : 'rgba(255,255,255,0.94)', borderWidth: 1, borderColor: C.status === 'light' ? 'rgba(255,255,255,0.22)' : C.cardLine },
   why: { fontFamily: F.medium, fontSize: 13.5, lineHeight: 19, color: C.gold, marginTop: 12, padding: 12, borderRadius: 14, overflow: 'hidden', backgroundColor: 'rgba(230,193,122,0.10)' },
   dua: { marginTop: 12, padding: 14, borderRadius: 18, borderWidth: 1, backgroundColor: C.status === 'light' ? 'rgba(120,150,255,0.10)' : 'rgba(0,0,0,0.04)' },
   duaLabel: { fontFamily: F.semi, fontSize: 11, letterSpacing: 1.2 },
