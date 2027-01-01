@@ -97,7 +97,54 @@ def tts(text, voice, key, style, force=False):
 
 
 class ChunkSkipped(Exception):
+    """Gemini would not voice this part. str(e) says why: refused, length or noaudio."""
+
+
+class KeyProblem(Exception):
     pass
+
+
+# ---- Health check -------------------------------------------------------------------------------
+# Remembers which parts Gemini refused, so they are not tried again on every run (each try uses up the daily limit).
+# A refused part is joined to its neighbour once; if that is refused too it is "stuck": reported on the dashboard with
+# its text, and tried again only every few days or when the text changes.
+STATE = os.path.join(CACHE, "health.json")
+RETRY_AFTER = 3 * 86400
+
+
+def health():
+    try: return json.load(open(STATE))
+    except Exception: return {"refused": {}, "last_voiced": 0}
+
+
+def save_health(st):
+    os.makedirs(CACHE, exist_ok=True)
+    json.dump(st, open(STATE, "w"))
+
+
+def tkey(t): return hashlib.sha1(t.encode()).hexdigest()
+
+
+def note_refusal(t, why):
+    st = health(); st["refused"][tkey(t)] = {"why": why, "at": int(time.time())}; save_health(st)
+
+
+def is_stuck(t, st):
+    e = st["refused"].get(tkey(t))
+    return bool(e) and time.time() - e["at"] < RETRY_AFTER
+
+
+def plan(parts, st):
+    """The parts to voice, with any refused part read together with the one before it (or after it, if it is first)."""
+    out, carry = [], None
+    for t in parts:
+        refused = tkey(t) in st["refused"]
+        if carry is not None: t, carry, refused = carry + "\n\n" + t, None, False
+        if not refused: out.append(t)
+        elif out: out[-1] += "\n\n" + t
+        else: carry = t
+    if carry is not None: out.append(carry)
+    return out
 
 
 def _tts(text, voice, key, style):
@@ -105,6 +152,7 @@ def _tts(text, voice, key, style):
             "generationConfig": {"responseModalities": ["AUDIO"], "temperature": 0.6,
                                  "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}
     last = None
+    blocked = odd = 0
     for model in MODELS:
         for attempt in range(12):
             req = urllib.request.Request(
@@ -113,18 +161,24 @@ def _tts(text, voice, key, style):
             try:
                 with urllib.request.urlopen(req, timeout=300) as r:
                     data = json.load(r)
-                if "candidates" not in data:
-                    blocked = locals().get("blocked", 0) + 1
-                    print(f"    no audio returned: {json.dumps(data.get('promptFeedback', data))[:300]}")
+                cand = (data.get("candidates") or [{}])[0]
+                if not any("inlineData" in x for x in cand.get("content", {}).get("parts", [])):
+                    blocked += 1
+                    info = data.get("promptFeedback") or {"finishReason": cand.get("finishReason")}
+                    print(f"    no audio returned: {json.dumps(info)[:300]}")
                     if blocked >= 2:
-                        raise ChunkSkipped()
+                        raise ChunkSkipped("refused" if "PROHIBITED" in json.dumps(info) or "SAFETY" in json.dumps(info) else "noaudio")
+                    continue
                 pcm = base64.b64decode(data["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
                 secs = len(pcm) / (RATE * 2)
                 words = len(text.split())
                 # Guard against cut-off or runaway audio: expect roughly 1.7–4.5 words per second.
                 if not (words / 4.5 <= secs <= words / 1.1 + 8):  # Gemini reads transliterated Arabic slowly, so allow slower pacing
+                    odd += 1
+                    if odd >= 3: raise ChunkSkipped("length")
                     raise ValueError(f"suspicious length {secs:.1f}s for {words} words")
                 print(f"    ok via {model} ({secs:.1f}s)")
+                st = health(); st["last_voiced"] = int(time.time()); save_health(st)
                 return pcm
             except ChunkSkipped:
                 raise
@@ -137,6 +191,8 @@ def _tts(text, voice, key, style):
                     import re as _re
                     print("    quota detail: " + "; ".join(sorted(set(_re.findall(r'"(?:quotaId|quotaMetric|quotaValue|retryDelay)": ?"?([^",}]+)', raw)))))
                 print(f"    attempt {attempt+1} failed {code}: {msg}")
+                if code in (401, 403) or code == 400 and "API key" in raw:
+                    raise KeyProblem(msg)
                 if code == 429 and attempt >= 3:
                     raise QuotaExhausted()
                 time.sleep(min(30 * (attempt + 1), 180) if code in (429, 500, 503) else 8)
@@ -173,39 +229,57 @@ def add_music_bed(path, music):
 
 
 QUOTA_HIT = False
+KEY_PROBLEM = None
+
+
+def cached(t, voice, style):
+    return os.path.exists(os.path.join(CACHE, hashlib.sha1(f"{MODELS[0]}|{voice}|{style}|{t}".encode()).hexdigest() + ".pcm"))
 
 
 def write_progress(todo, voice, style):
     """Record how many voice parts of each waiting lesson are done, for the dashboard's progress bars."""
-    prog = {}
+    prog, issues, st = {}, [], health()
     for s, l, out in todo:
         if out and os.path.exists(out) or not out and os.path.exists(f"public/audio/{s}/tafsir/{l['id']}.mp3"):
             continue
-        parts = chunks(l["script"])
+        parts = plan(chunks(l["script"]), st)
+        for t in parts:
+            if is_stuck(t, st) and not cached(t, voice, style):
+                issues.append({"kind": st["refused"][tkey(t)]["why"], "where": f"{'Al-Fatihah' if s == '001' else 'Al-Baqarah' if s == '002' else s} · {l.get('label', l['id'])}", "title": l["title"],
+                               "text": t[:700], "since": st["refused"][tkey(t)]["at"]})
         done = sum(os.path.exists(os.path.join(CACHE, hashlib.sha1(f"{MODELS[0]}|{voice}|{style}|{t}".encode()).hexdigest() + ".pcm")) for t in parts)
         key = out.replace("public/audio/", "") if out else f"{s}/tafsir/{l['id']}.mp3"
         prog[key] = {"done": done, "total": len(parts)}
-    json.dump({"updated": int(time.time()), "quota": QUOTA_HIT, "items": prog}, open("progress.json", "w"))
+    if KEY_PROBLEM: issues.insert(0, {"kind": "key", "where": "Gemini", "title": "", "text": KEY_PROBLEM, "since": int(time.time())})
+    for x in issues: print("ISSUE:", x["kind"], x["where"], x["text"][:120])
+    json.dump({"updated": int(time.time()), "quota": QUOTA_HIT, "items": prog, "issues": issues, "lastVoiced": st.get("last_voiced") or None}, open("progress.json", "w"))
     print("progress:", prog)
 
 
 def make_lesson(s, l, voice, key, style, silence, out=None):
     """Voice one lesson. Returns False if the daily quota ran out (finished chunks stay cached)."""
-    parts = chunks(l["script"])
-    print(f"Surah {s} lesson {l['id']}: {l['title']} ({len(parts)} chunks)")
-    pcm = b""
+    whole = chunks(l["script"])
+    print(f"Surah {s} lesson {l['id']}: {l['title']} ({len(whole)} chunks)")
+    parts, pcm = whole, b""
     try:
-        for i, t in enumerate(parts):
-            print(f"  chunk {i+1}/{len(parts)}")
-            force = any(snip in t for snip in l.get("revoice", []))  # parts a listener reported as misread
-            if force: print("    re-voicing this part")
-            try:
-                pcm += tts(t, voice, key, style, force) + (silence if i < len(parts) - 1 else b"")
-            except ChunkSkipped:
-                print("    Gemini returned no audio twice for this part; skipping it for now so the quota isn't wasted")
-                skipped = True
-        if locals().get("skipped"):
-            print("  some parts were skipped; the lesson will be finished in a later run")
+        while True:  # starts over (finished parts come from the cache) when a refused part is joined to its neighbour
+            parts, pcm, skipped, again = plan(whole, health()), b"", False, False
+            for i, t in enumerate(parts):
+                print(f"  chunk {i+1}/{len(parts)}")
+                if is_stuck(t, health()) and not cached(t, voice, style):
+                    print("    Gemini refused this part before; waiting before trying again"); skipped = True; continue
+                force = any(snip in t for snip in l.get("revoice", []))  # parts a listener reported as misread
+                if force: print("    re-voicing this part")
+                try:
+                    pcm += tts(t, voice, key, style, force) + (silence if i < len(parts) - 1 else b"")
+                except ChunkSkipped as e:
+                    note_refusal(t, str(e)); skipped = True
+                    if t in whole and len(whole) > 1:
+                        print(f"    Gemini would not voice this part ({e}); trying it together with its neighbour"); again = True; break
+                    print(f"    still not voiced ({e}); reported on the dashboard")
+            if not again: break
+        if skipped:
+            print("  some parts are stuck; the lesson will be finished once they are voiced")
             return None
     except QuotaExhausted:
         done = sum(os.path.exists(os.path.join(CACHE, hashlib.sha1(f"{MODELS[0]}|{voice}|{style}|{t}".encode()).hexdigest() + ".pcm")) for t in parts)
@@ -254,6 +328,8 @@ def main():
             for s, l, out in todo:
                 if make_lesson(s, l, a.voice, key, style, silence, out) is False:
                     break
+        except KeyProblem as e:
+            global KEY_PROBLEM; KEY_PROBLEM = str(e); print("Gemini did not accept the key:", e)
         finally:
             write_progress(todo, a.voice, style)
         return
